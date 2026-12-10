@@ -1,0 +1,21 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "extends": ["./config/oxlint/rules-base.json", "./config/oxlint/overrides.json"],
+  "env": {
+    "browser": true,
+    "es2022": true,
+    "node": true
+  },
+  "globals": {},
+  "ignorePatterns": [
+    "node_modules",
+    "dist",
+    "build",
+    ".next",
+    "*.config.js",
+    "*.config.ts",
+    "coverage"
+  ],
+  "plugins": ["react", "jsx-a11y", "unicorn"],
+  "rules": {}
+}

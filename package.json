@@ -1,0 +1,60 @@
+{
+  "name": "hyle-monorepo",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Hylē monorepo — copy-paste React components on Park UI tokens. Panda CSS or Tailwind CSS.",
+  "license": "MIT",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "format": "oxfmt .",
+    "format:check": "oxfmt --check .",
+    "check": "turbo run lint check-types",
+    "check-types": "turbo run check-types",
+    "test": "turbo run test"
+  },
+  "devDependencies": {
+    "oxfmt": "catalog:",
+    "oxlint": "catalog:",
+    "turbo": "catalog:",
+    "typescript": "catalog:"
+  },
+  "engines": {
+    "bun": ">=1.3.0",
+    "node": ">=20.0.0"
+  },
+  "packageManager": "bun@1.4.5",
+  "catalog": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "typescript": "^5.9.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/node": "^24.0.0",
+    "@types/bun": "latest",
+    "@radix-ui/colors": "^3.0.0",
+    "@ark-ui/react": "latest",
+    "@kenos-ui/react-button": "latest",
+    "@kenos-ui/react-combobox": "latest",
+    "@kenos-ui/react-datepicker": "latest",
+    "@kenos-ui/react-select": "latest",
+    "@pandacss/dev": "^1.11.4",
+    "tailwindcss": "^4.3.1",
+    "@tailwindcss/vite": "^4.3.1",
+    "@tailwindcss/postcss": "^4.3.1",
+    "tailwind-variants": "latest",
+    "tailwind-merge": "^3.6.0",
+    "postcss": "^8.5.16",
+    "vite": "latest",
+    "@vitejs/plugin-react": "latest",
+    "turbo": "latest",
+    "oxlint": "latest",
+    "oxfmt": "latest",
+    "vitest": "latest"
+  }
+}

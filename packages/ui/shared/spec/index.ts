@@ -1,0 +1,14 @@
+/**
+ * Shared component specs (slots, variants, defaults, palette, states) consumed by both engines.
+ */
+export * from "./common";
+export * from "./badge.spec";
+export * from "./button.spec";
+export * from "./card.spec";
+export * from "./combobox.spec";
+export * from "./date-picker.spec";
+export * from "./dialog.spec";
+export * from "./field.spec";
+export * from "./input.spec";
+export * from "./scroll-area.spec";
+export * from "./select.spec";

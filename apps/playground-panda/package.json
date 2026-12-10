@@ -1,0 +1,28 @@
+{
+  "name": "@hyle-ui/playground-panda",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "codegen": "cd ../../packages/ui/panda && panda codegen",
+    "dev": "bun run codegen && vite",
+    "build": "bun run codegen && tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "check-types": "bun run codegen && tsc --noEmit",
+    "lint": "oxlint -c ../../.oxlintrc.json src"
+  },
+  "dependencies": {
+    "@hyle-ui/react": "workspace:*",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "devDependencies": {
+    "@pandacss/dev": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "postcss": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  }
+}

@@ -1,0 +1,22 @@
+node_modules/
+dist/
+build/
+coverage/
+.turbo/
+.next/
+out/
+.source/
+next-env.d.ts
+*.tsbuildinfo
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+
+# Panda CSS codegen
+packages/ui/panda/styled-system/
+
+# CLI smoke test fixtures (generated)
+packages/ui/.smoke/
