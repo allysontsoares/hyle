@@ -1,0 +1,3 @@
+[install]
+# Isolated linker nests paths past Windows MAX_PATH (fumadocs-ui ships deep files).
+linker = "hoisted"

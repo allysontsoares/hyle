@@ -19,3 +19,18 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+Third-party notices
+
+Hylē derives its design tokens and component visual specifications from the
+following MIT-licensed projects. Their license terms apply to those portions.
+
+Park UI — https://github.com/chakra-ui/park-ui
+Copyright (c) Park UI contributors
+Licensed under the MIT License.
+
+Radix Colors — https://github.com/radix-ui/colors
+Copyright (c) 2021 Radix
+Licensed under the MIT License.

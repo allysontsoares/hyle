@@ -1,1 +1,51 @@
-# hyle
+# Hylē
+
+Copy-paste React components on Park UI tokens. **Panda CSS** or **Tailwind CSS v4** — same API, same pixels.
+
+> _hylē_ (ὕλη): Aristotle's word for matter — the material a form is made from.
+
+- **Copy-paste, not a dependency.** `hyle add button` copies the source into your repo.
+- **Two engines, one token source.** Colors, spacing, radii, typography, shadows and motion are defined once and generated into a Panda preset and a Tailwind v4 theme with the same CSS variables.
+- **Park UI's look, your colors.** Radix Colors in Park UI's semantic layers; any Radix scale as accent or gray (default: indigo on neutral).
+- **Headless underneath.** Behavior and accessibility from [Kenos UI](https://kenos-ui.vercel.app/) primitives, and [Ark UI](https://ark-ui.com/) where Kenos has none.
+
+## Status
+
+Early development (v0.1 in progress). Planned components: badge, button, card, combobox, date-picker, dialog, field, input, scroll-area, select.
+
+## Usage (planned)
+
+```bash
+bunx @hyle-ui/react init --engine tailwind   # or --engine panda
+bunx @hyle-ui/react add button
+```
+
+## Monorepo
+
+| Path                       | What                                                         |
+| -------------------------- | ------------------------------------------------------------ |
+| `packages/ui`              | `@hyle-ui/react`: tokens, specs, both engines, CLI, registry |
+| `apps/playground-panda`    | Vite playground for the Panda engine                         |
+| `apps/playground-tailwind` | Vite playground for the Tailwind engine                      |
+| `apps/site`                | Landing + docs (Next.js + Fumadocs)                          |
+
+```bash
+bun install
+bun run check   # lint + types
+bun run build
+bun run test
+```
+
+Requires Bun ≥ 1.3 (workspace `catalog:` support).
+
+See [PRODUCT.md](PRODUCT.md) and [DESIGN.md](DESIGN.md).
+
+## Credits
+
+- [Park UI](https://park-ui.com/) — design tokens and component recipes (MIT)
+- [Radix Colors](https://www.radix-ui.com/colors) — color scales (MIT)
+- [Kenos UI](https://kenos-ui.vercel.app/) and [Ark UI](https://ark-ui.com/) — headless primitives
+
+## License
+
+MIT. See [LICENSE](LICENSE), including third-party notices.

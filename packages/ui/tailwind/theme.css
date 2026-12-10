@@ -1,0 +1,2 @@
+/* Hylē Tailwind v4 theme. Generated from shared/tokens in stage 2. */
+@custom-variant dark (&:where(.dark, .dark *));

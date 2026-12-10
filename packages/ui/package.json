@@ -1,0 +1,60 @@
+{
+  "name": "@hyle-ui/react",
+  "version": "0.0.0",
+  "description": "Hylē — copy-paste React components on Park UI tokens. Panda CSS or Tailwind CSS.",
+  "license": "MIT",
+  "bin": {
+    "hyle": "./cli/bin.ts"
+  },
+  "files": [
+    "cli",
+    "registry",
+    "shared",
+    "panda/components",
+    "panda/preset-hyle.ts",
+    "tailwind/components",
+    "tailwind/theme.css",
+    "LICENSE",
+    "README.md"
+  ],
+  "type": "module",
+  "exports": {
+    "./shared/tokens": "./shared/tokens/index.ts",
+    "./shared/tokens/*": "./shared/tokens/*",
+    "./shared/spec": "./shared/spec/index.ts",
+    "./shared/spec/*": "./shared/spec/*",
+    "./panda/components/*": "./panda/components/*",
+    "./panda/styled-system/*": "./panda/styled-system/*",
+    "./tailwind/components/*": "./tailwind/components/*"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc --noEmit",
+    "check-types": "tsc --noEmit",
+    "lint": "oxlint -c ../../.oxlintrc.json shared/ cli/ panda/ tailwind/ scripts/",
+    "test": "vitest run --passWithNoTests",
+    "codegen:panda": "cd panda && panda codegen"
+  },
+  "dependencies": {
+    "@ark-ui/react": "catalog:",
+    "@radix-ui/colors": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "tailwind-merge": "catalog:",
+    "tailwind-variants": "catalog:"
+  },
+  "devDependencies": {
+    "@pandacss/dev": "catalog:",
+    "@types/bun": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "engines": {
+    "bun": ">=1.3.0"
+  }
+}
