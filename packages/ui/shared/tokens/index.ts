@@ -1,5 +1,7 @@
 /**
- * Canonical token source (colors, non-color tokens, keyframes).
- * Generated in stage 2 from @radix-ui/colors + the Park UI semantic layer.
+ * Canonical token source: Radix Colors in Park UI's layers, Park's non-color tokens and
+ * keyframes. The Panda preset and the Tailwind theme are both generated from here.
  */
-export {};
+export * from "./scales";
+export * from "./theme";
+export type * from "./types";

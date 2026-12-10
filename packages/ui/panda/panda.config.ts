@@ -1,9 +1,12 @@
 import { defineConfig } from "@pandacss/dev";
 
+import { hylePreset } from "./preset-hyle";
+
 export default defineConfig({
   preflight: true,
-  // The Hylē preset (generated from shared/tokens) replaces preset-panda in stage 2.
-  presets: ["@pandacss/preset-panda"],
+  // Listing presets replaces preset-panda: Park UI's tokens are the whole theme.
+  // preset-base (utilities, conditions) is always injected.
+  presets: [hylePreset],
   include: ["./components/**/*.{ts,tsx}", "../../../apps/playground-panda/src/**/*.{ts,tsx}"],
   exclude: [],
   jsxFramework: "react",

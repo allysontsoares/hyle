@@ -57,6 +57,8 @@ Hylē keeps Park's three color layers. Names are Park's CSS variables, identical
 - **Scale layer** comes from `@radix-ui/colors`, not from Park's CSS. Park's `neutral` scale has the same values as Radix `gray`, so it is an alias.
 - **Light/dark** switches on the `.dark` class: scale variables point at their light or dark Radix values; role and semantic layers follow.
 - **Role layer** is configurable: `accent` and `gray` can be any Radix scale.
+- **Dark accent follows the Park CSS:** under `.dark` the accent role points at the neutral scale (`accent-default` white, `accent-fg` black), whatever accent is configured. Park's plugin injects the configured accent only in `:root`, and `.dark` comes from its neutral base theme; Hylē keeps that behavior deliberately. The gray role follows the configured gray in both modes.
+- **`.dark` goes on `<html>`.** Role and semantic variables resolve where they are declared (`:root`), so a `.dark` class on an inner element does not switch them — same as Park.
 
 ### Semantic roles (light)
 

@@ -25,7 +25,9 @@
     "./shared/spec/*": "./shared/spec/*",
     "./panda/components/*": "./panda/components/*",
     "./panda/styled-system/*": "./panda/styled-system/*",
-    "./tailwind/components/*": "./tailwind/components/*"
+    "./tailwind/components/*": "./tailwind/components/*",
+    "./panda/preset-hyle": "./panda/preset-hyle.ts",
+    "./tailwind/theme.css": "./tailwind/theme.css"
   },
   "publishConfig": {
     "access": "public"
@@ -35,7 +37,9 @@
     "check-types": "tsc --noEmit",
     "lint": "oxlint -c ../../.oxlintrc.json shared/ cli/ panda/ tailwind/ scripts/",
     "test": "vitest run --passWithNoTests",
-    "codegen:panda": "cd panda && panda codegen"
+    "codegen:panda": "cd panda && panda codegen",
+    "extract:park": "bun scripts/extract-park-tokens.ts",
+    "generate:tokens": "bun scripts/generate-tokens.ts"
   },
   "dependencies": {
     "@ark-ui/react": "catalog:",
@@ -51,6 +55,7 @@
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
+    "tailwindcss": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
   },

@@ -1,13 +1,61 @@
 /**
  * Hylē Playground — Panda CSS engine.
- * Components land here in stage 4, side by side with the Tailwind playground.
+ * Token check for now; components land here in stage 4, mirrored in the Tailwind playground.
  */
+import { useEffect, useState } from "react";
+
 import { css } from "@hyle-ui/react/panda/styled-system/css";
 
+const SURFACES = ["canvas", "default", "subtle", "muted", "emphasized"] as const;
+
 export default function App() {
+  const [dark, setDark] = useState(false);
+
+  // `.dark` must sit on <html>: role variables resolve where they are declared (:root).
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", dark);
+  }, [dark]);
+
   return (
-    <main className={css({ p: "8", fontFamily: "sans" })}>
-      <h1 className={css({ fontSize: "2xl", fontWeight: "semibold" })}>Hylē — Panda</h1>
+    <main className={css({ bg: "bg.canvas", color: "fg.default", minH: "100vh", p: "8" })}>
+      <h1 className={css({ fontSize: "2xl", fontWeight: "semibold", mb: "6" })}>Hylē — Panda</h1>
+      <button
+        type="button"
+        onClick={() => setDark((d) => !d)}
+        className={css({
+          bg: "accent.default",
+          color: "accent.fg",
+          px: "4",
+          h: "10",
+          borderRadius: "l2",
+          fontWeight: "semibold",
+          cursor: "pointer",
+          _hover: { bg: "accent.emphasized" },
+        })}
+      >
+        {dark ? "Light" : "Dark"}
+      </button>
+      <div className={css({ display: "flex", gap: "3", mt: "6" })}>
+        {SURFACES.map((surface) => (
+          <div
+            key={surface}
+            className={css({
+              w: "24",
+              h: "16",
+              borderWidth: "1px",
+              borderColor: "border.default",
+              borderRadius: "l3",
+              boxShadow: "sm",
+              fontSize: "xs",
+              color: "fg.muted",
+              p: "2",
+            })}
+            style={{ background: `var(--colors-bg-${surface})` }}
+          >
+            {surface}
+          </div>
+        ))}
+      </div>
     </main>
   );
 }
