@@ -43,6 +43,10 @@
   },
   "dependencies": {
     "@ark-ui/react": "catalog:",
+    "@kenos-ui/react-button": "catalog:",
+    "@kenos-ui/react-combobox": "catalog:",
+    "@kenos-ui/react-datepicker": "catalog:",
+    "@kenos-ui/react-select": "catalog:",
     "@radix-ui/colors": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
