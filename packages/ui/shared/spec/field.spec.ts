@@ -10,7 +10,7 @@ export const formLabelSpec = defineSpec({
   parkRecipe: "formLabel",
   variants: { size: ["sm", "md", "lg", "xl"] },
   defaultVariants: { size: "md" },
-  colorPalette: "accent",
+  colorPalette: null,
   states: [],
 });
 

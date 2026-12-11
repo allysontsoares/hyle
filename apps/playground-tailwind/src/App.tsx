@@ -1,8 +1,12 @@
 /**
  * Hylē Playground — Tailwind CSS engine.
- * Token check for now; components land here in stage 4, mirrored in the Panda playground.
+ * Tokens and components, mirrored in the Panda playground.
  */
 import { useEffect, useState } from "react";
+
+import { Button, IconButton } from "@hyle-ui/react/tailwind/components/button";
+
+import { ButtonShowcase } from "./showcase";
 
 const SURFACES = ["canvas", "default", "subtle", "muted", "emphasized"] as const;
 
@@ -35,6 +39,7 @@ export default function App() {
           </div>
         ))}
       </div>
+      <ButtonShowcase Button={Button} IconButton={IconButton} />
     </main>
   );
 }

@@ -54,6 +54,8 @@ export interface ComponentSpec {
   defaultVariants: Readonly<Record<string, string>>;
   /** Palette the recipe sets on its root, or `null` when it sets none. */
   colorPalette: ColorPalette | null;
+  /** Palettes set by variant classes (variant key → value → palette); a `colorPalette` prop overrides them. */
+  variantPalettes?: Readonly<Record<string, Readonly<Record<string, ColorPalette>>>>;
   /** States the recipe styles. */
   states: readonly StateName[];
   /** Slots rendered with another component, as in Park's reference compositions. */

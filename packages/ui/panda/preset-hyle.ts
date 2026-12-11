@@ -7,6 +7,7 @@
  */
 import { definePreset } from "@pandacss/dev";
 
+import { COLOR_PALETTES } from "../shared/spec/common";
 import { createTokenVars, DEFAULT_THEME, keyframes, type ThemeConfig } from "../shared/tokens";
 
 type TokenTree = { [key: string]: TokenTree | { value: unknown } };
@@ -93,6 +94,10 @@ export function createHylePreset(config: ThemeConfig = DEFAULT_THEME) {
       extend: {
         dark: ".dark &",
       },
+    },
+    // Components pick a palette at runtime (`css({ colorPalette })`): emit every palette.
+    staticCss: {
+      css: [{ properties: { colorPalette: [...COLOR_PALETTES] } }],
     },
     theme: {
       extend: {

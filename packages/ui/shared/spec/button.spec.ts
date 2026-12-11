@@ -11,7 +11,10 @@ export const buttonSpec = defineSpec({
   parkRecipe: "button",
   variants,
   defaultVariants: { variant: "solid", size: "md" },
-  colorPalette: "accent",
+  colorPalette: null,
+  variantPalettes: {
+    variant: { solid: "accent", outline: "gray", ghost: "gray", subtle: "gray" },
+  },
   states: ["disabled", "focusVisible", "hover", "selected", "hidden"],
 });
 

@@ -27,7 +27,7 @@ export const comboboxSpec = defineSpec({
   ],
   variants: { size: ["sm", "md", "lg"] },
   defaultVariants: { size: "md" },
-  colorPalette: "accent",
+  colorPalette: null,
   states: ["disabled", "focusVisible", "hover", "highlighted", "open", "closed", "hidden"],
   composes: {
     input: { component: "input", variants: {} },

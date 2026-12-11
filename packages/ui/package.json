@@ -55,6 +55,7 @@
   },
   "devDependencies": {
     "@pandacss/dev": "catalog:",
+    "@pandacss/preset-base": "1.12.3",
     "@types/bun": "catalog:",
     "@types/node": "catalog:",
     "@types/react": "catalog:",

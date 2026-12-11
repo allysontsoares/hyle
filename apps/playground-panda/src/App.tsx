@@ -1,8 +1,12 @@
 /**
  * Hylē Playground — Panda CSS engine.
- * Token check for now; components land here in stage 4, mirrored in the Tailwind playground.
+ * Tokens and components, mirrored in the Tailwind playground.
  */
 import { useEffect, useState } from "react";
+
+import { Button, IconButton } from "@hyle-ui/react/panda/components/button";
+
+import { ButtonShowcase } from "./showcase";
 
 import { css } from "@hyle-ui/react/panda/styled-system/css";
 
@@ -56,6 +60,7 @@ export default function App() {
           </div>
         ))}
       </div>
+      <ButtonShowcase Button={Button} IconButton={IconButton} />
     </main>
   );
 }

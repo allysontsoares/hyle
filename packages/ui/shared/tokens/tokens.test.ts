@@ -12,6 +12,7 @@ import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 
+import { preset as pandaBase } from "@pandacss/preset-base";
 import { compile } from "tailwindcss";
 import { beforeAll, describe, expect, it } from "vitest";
 
@@ -19,16 +20,27 @@ import {
   collectKeyframes,
   collectVars,
   normalizeValue,
+  parseDeclarations,
   parseRules,
   resolveVars,
   type VarMap,
 } from "../../scripts/lib/css";
 import { createTailwindThemeCss } from "../../tailwind/create-theme-css";
+import { COLOR_PALETTES, STATE_SELECTORS } from "../spec/common";
 import reference from "./__fixtures__/park-reference.json";
 import { STEP_KEYS } from "./scales";
 import { createTokenVars, DEFAULT_THEME, PARK_REFERENCE_THEME } from "./theme";
 
 const uiRoot = path.resolve(import.meta.dirname, "../..");
+
+const kebab = (name: string) => name.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
+
+/** Top-level rules plus those nested in at-rules (`@layer`, `@media`). */
+function flattenRules(css: string): { selector: string; body: string }[] {
+  return parseRules(css).flatMap((rule) =>
+    rule.selector.startsWith("@") ? flattenRules(rule.body) : [rule],
+  );
+}
 
 function resolveModes(base: VarMap, dark: VarMap) {
   return { light: resolveVars(base), dark: resolveVars({ ...base, ...dark }) };
@@ -81,6 +93,8 @@ describe("Panda × Tailwind parity (default theme)", () => {
   let panda: { light: VarMap; dark: VarMap; keyframes: ReturnType<typeof collectKeyframes> };
   let tailwind: { light: VarMap; dark: VarMap; keyframes: ReturnType<typeof collectKeyframes> };
   let tailwindUtilities = "";
+  let pandaRules: { selector: string; body: string }[] = [];
+  let tailwindRules: { selector: string; body: string }[] = [];
 
   beforeAll(async () => {
     const outfile = path.join(mkdtempSync(path.join(tmpdir(), "hyle-panda-")), "panda.css");
@@ -91,6 +105,7 @@ describe("Panda × Tailwind parity (default theme)", () => {
     });
     if (result.status !== 0) throw new Error(`panda cssgen failed:\n${result.stderr}`);
     const pandaCss = readFileSync(outfile, "utf8");
+    pandaRules = flattenRules(pandaCss);
     const tokensLayer =
       parseRules(pandaCss).find((r) => r.selector === "@layer tokens")?.body ?? "";
     panda = {
@@ -109,8 +124,10 @@ describe("Panda × Tailwind parity (default theme)", () => {
       "rounded-l2",
       "shadow-md",
       "dark:bg-bg-default",
+      ...Object.keys(STATE_SELECTORS).map((state) => `${kebab(state)}:bg-palette-a3`),
     ]);
     tailwindUtilities = tailwindCss;
+    tailwindRules = flattenRules(tailwindCss);
     tailwind = {
       ...resolveModes(
         collectVars(tailwindCss, ":where(:root, :host)"),
@@ -156,6 +173,26 @@ describe("Panda × Tailwind parity (default theme)", () => {
       );
     expect(Object.keys(panda.keyframes).length).toBe(13);
     expect(normalize(tailwind.keyframes)).toEqual(normalize(panda.keyframes));
+  });
+
+  it("every palette utility sets the same variables as Panda's colorPalette", () => {
+    const declarationsOf = (rules: typeof pandaRules, selector: string) => {
+      const rule = rules.find((r) => r.selector === selector);
+      return rule ? parseDeclarations(rule.body) : undefined;
+    };
+    for (const palette of COLOR_PALETTES) {
+      const pandaVars = declarationsOf(pandaRules, `.color-palette_${palette}`);
+      expect(pandaVars, palette).toBeDefined();
+      expect(declarationsOf(tailwindRules, `.palette-${palette}`), palette).toEqual(pandaVars);
+    }
+  });
+
+  it("state variants use Panda's condition selectors", () => {
+    const conditions = pandaBase.conditions as Record<string, string>;
+    for (const state of Object.keys(STATE_SELECTORS)) {
+      const selector = (conditions[state] ?? "").replace("&", "");
+      expect(tailwindUtilities, state).toContain(`.${kebab(state)}\\:bg-palette-a3${selector} {`);
+    }
   });
 
   it("Tailwind utilities point at the Park variables", () => {
