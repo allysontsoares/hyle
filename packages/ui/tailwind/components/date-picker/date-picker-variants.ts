@@ -16,10 +16,15 @@ export const datePickerClasses = {
       "flex items-center cursor-text focus-within:[box-shadow:0_0_0_1px_var(--colors-color-palette-default)] focus-within:border-palette-default",
   }),
   trigger: iconButtonVariants({ variant: "outline" }),
-  content: [
-    "bg-bg-default rounded-l3 [box-shadow:var(--shadows-lg)] flex flex-col gap-3 p-4 w-[344px] z-(--z-index-dropdown)",
-    "open:animate-[fadeIn_0.25s_ease-out] closed:animate-[fadeOut_0.2s_ease-out] hidden:hidden",
-  ].join(" "),
+  /**
+   * Kenos' content is the floating element: Floating UI positions it with `transform`. Park's
+   * box and its `fadeIn` (which animates `transform` too) go on a div inside, as Ark's
+   * positioner / content pair, so the animation does not undo the position.
+   */
+  positioner: "z-(--z-index-dropdown)",
+  // Kenos mounts the content on open and unmounts it on close: fade in on mount.
+  content:
+    "bg-bg-default rounded-l3 [box-shadow:var(--shadows-lg)] flex flex-col gap-3 p-4 w-[344px] animate-[fadeIn_0.25s_ease-out]",
   view: "flex flex-col gap-3",
   viewControl: "flex gap-2 justify-between",
   navTrigger: iconButtonVariants({ variant: "ghost", size: "sm" }),

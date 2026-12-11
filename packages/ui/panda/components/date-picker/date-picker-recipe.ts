@@ -32,6 +32,12 @@ export const datePickerClasses = {
     }),
   ),
   trigger: buttonClassName({ variant: "outline" }, iconButtonRecipe),
+  /**
+   * Kenos' content is the floating element: Floating UI positions it with `transform`. Park's
+   * box and its `fadeIn` (which animates `transform` too) go on a div inside, as Ark's
+   * positioner / content pair, so the animation does not undo the position.
+   */
+  positioner: css({ zIndex: "dropdown" }),
   content: css({
     background: "bg.default",
     borderRadius: "l3",
@@ -41,10 +47,8 @@ export const datePickerClasses = {
     gap: "3",
     padding: "4",
     width: "344px",
-    zIndex: "dropdown",
-    _open: { animation: "fadeIn 0.25s ease-out" },
-    _closed: { animation: "fadeOut 0.2s ease-out" },
-    _hidden: { display: "none" },
+    // Kenos mounts the content on open and unmounts it on close: fade in on mount.
+    animation: "fadeIn 0.25s ease-out",
   }),
   view: css({ display: "flex", flexDirection: "column", gap: "3" }),
   viewControl: css({ display: "flex", gap: "2", justifyContent: "space-between" }),

@@ -311,8 +311,8 @@ const PRESSABLE = /^(button|icon-button|dp-(prev|next|view-trigger|trigger|day))
  */
 const SKIP: Record<string, string[]> = {
   "dp-input": ["display", "align-items"],
-  // Kenos sets `transition: none` inline until the popover has been positioned.
-  "dp-content": ["height", "min-width", "transition-property"],
+  // Same box, different parent: computed `min-width` reads `auto` only for flex items.
+  "dp-content": ["height", "min-width"],
   "dp-table": ["height"],
   "dp-day-outside": ["color", "border-top-color", "outline-color"],
 };
@@ -331,7 +331,7 @@ const HYLE_TARGETS: [key: string, selector: string][] = [
   ["dp-label", '[data-showcase="date-picker"] [data-kenos="date-picker-label"]'],
   ["dp-input", '[data-showcase="date-picker"] [data-kenos="date-picker-input"]'],
   ["dp-trigger", '[data-showcase="date-picker"] [data-kenos="date-picker-trigger"]'],
-  ["dp-content", '[data-showcase="date-picker"] [data-kenos="date-picker-content"]'],
+  ["dp-content", '[data-showcase="date-picker"] [data-kenos="date-picker-content"] > div'],
   ["dp-view-control", '[data-showcase="date-picker"] [data-kenos="date-picker-view-control"]'],
   ["dp-prev", '[data-showcase="date-picker"] [data-kenos="date-picker-prev-trigger"]'],
   ["dp-view-trigger", '[data-showcase="date-picker"] [data-kenos="date-picker-view-trigger"]'],

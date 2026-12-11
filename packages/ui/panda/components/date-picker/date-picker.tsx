@@ -71,8 +71,10 @@ export function DatePickerTrigger({
   );
 }
 
+/** The popover: Kenos' floating element (positioned) around Park's box (`className` goes here). */
 export function DatePickerContent({
   className,
+  children,
   portal = true,
   sideOffset = 4,
   align = "start",
@@ -80,12 +82,14 @@ export function DatePickerContent({
 }: ComponentProps<typeof Kenos.Content>) {
   return (
     <Kenos.Content
-      className={cx(classes.content, className)}
+      className={classes.positioner}
       portal={portal}
       sideOffset={sideOffset}
       align={align}
       {...props}
-    />
+    >
+      <div className={cx(classes.content, className)}>{children}</div>
+    </Kenos.Content>
   );
 }
 
