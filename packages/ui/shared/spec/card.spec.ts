@@ -7,7 +7,7 @@ export const cardSpec = defineSpec({
   slots: ["root", "header", "body", "footer", "title", "description"],
   variants: {},
   defaultVariants: {},
-  colorPalette: "accent",
+  colorPalette: null,
   states: [],
 });
 

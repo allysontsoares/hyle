@@ -45,7 +45,7 @@
     "@ark-ui/react": "catalog:",
     "@kenos-ui/react-button": "catalog:",
     "@kenos-ui/react-combobox": "catalog:",
-    "@kenos-ui/react-datepicker": "catalog:",
+    "@kenos-ui/react-datepicker": "file:../../vendor/kenos-ui-react-datepicker-0.5.3-3ff52e9.tgz",
     "@kenos-ui/react-select": "catalog:",
     "@radix-ui/colors": "catalog:",
     "react": "catalog:",
@@ -55,6 +55,7 @@
   },
   "devDependencies": {
     "@pandacss/dev": "catalog:",
+    "@pandacss/preset-base": "1.12.3",
     "@types/bun": "catalog:",
     "@types/node": "catalog:",
     "@types/react": "catalog:",

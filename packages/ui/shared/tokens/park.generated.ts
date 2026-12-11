@@ -6,7 +6,7 @@ import type { Keyframes, ModeVars, VarMap } from "./types";
 
 /** Semantic color layer: bg/fg/border, per-scale default/emphasized/fg/text, base accent. */
 export const parkColors: ModeVars = {
-  base: {
+  "base": {
     "--colors-current": "currentColor",
     "--colors-transparent": "rgb(0 0 0 / 0)",
     "--colors-amber-default": "var(--colors-amber-9)",
@@ -155,9 +155,9 @@ export const parkColors: ModeVars = {
     "--colors-border-muted": "var(--colors-gray-6)",
     "--colors-border-subtle": "var(--colors-gray-4)",
     "--colors-border-disabled": "var(--colors-gray-5)",
-    "--colors-border-outline": "var(--colors-gray-a9)",
+    "--colors-border-outline": "var(--colors-gray-a9)"
   },
-  dark: {
+  "dark": {
     "--colors-neutral-default": "white",
     "--colors-neutral-fg": "black",
     "--colors-neutral-text": "white",
@@ -171,8 +171,8 @@ export const parkColors: ModeVars = {
     "--colors-bg-subtle": "var(--colors-gray-3)",
     "--colors-bg-muted": "var(--colors-gray-4)",
     "--colors-bg-emphasized": "var(--colors-gray-5)",
-    "--colors-bg-disabled": "var(--colors-gray-4)",
-  },
+    "--colors-bg-disabled": "var(--colors-gray-4)"
+  }
 };
 
 /** Accent role under `.dark`, as the Park CSS defines it (neutral scale). */
@@ -200,12 +200,12 @@ export const parkAccentDark: VarMap = {
   "--colors-accent-a9": "var(--colors-neutral-dark-a9)",
   "--colors-accent-a10": "var(--colors-neutral-dark-a10)",
   "--colors-accent-a11": "var(--colors-neutral-dark-a11)",
-  "--colors-accent-a12": "var(--colors-neutral-dark-a12)",
+  "--colors-accent-a12": "var(--colors-neutral-dark-a12)"
 };
 
 /** Tokens that are not colors: spacing, sizes, radii, fonts, shadows, motion, z-index… */
 export const parkTokens: ModeVars = {
-  base: {
+  "base": {
     "--animations-backdrop-in": "fade-in 250ms var(--easings-emphasized-in)",
     "--animations-backdrop-out": "fade-out 200ms var(--easings-emphasized-out)",
     "--animations-dialog-in": "slide-in 400ms var(--easings-emphasized-in)",
@@ -237,11 +237,9 @@ export const parkTokens: ModeVars = {
     "--easings-default": "cubic-bezier(0.2, 0.0, 0, 1.0)",
     "--easings-emphasized-in": "cubic-bezier(0.05, 0.7, 0.1, 1.0)",
     "--easings-emphasized-out": "cubic-bezier(0.3, 0.0, 0.8, 0.15)",
-    "--fonts-sans":
-      'ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"',
-    "--fonts-serif": 'ui-serif, Georgia, Cambria, "Times New Roman", Times, serif',
-    "--fonts-mono":
-      'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
+    "--fonts-sans": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+    "--fonts-serif": "ui-serif, Georgia, Cambria, \"Times New Roman\", Times, serif",
+    "--fonts-mono": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
     "--font-sizes-2xs": "0.5rem",
     "--font-sizes-xs": "0.75rem",
     "--font-sizes-sm": "0.875rem",
@@ -403,128 +401,126 @@ export const parkTokens: ModeVars = {
     "--shadows-2xl": "0px 24px 40px var(--colors-gray-a3), 0px 0px 1px var(--colors-gray-a7)",
     "--radii-l1": "var(--radii-xs)",
     "--radii-l2": "var(--radii-sm)",
-    "--radii-l3": "var(--radii-md)",
+    "--radii-l3": "var(--radii-md)"
   },
-  dark: {
+  "dark": {
     "--shadows-xs": "0px 1px 1px var(--colors-black-a12), 0px 0px 1px inset var(--colors-gray-a7)",
     "--shadows-sm": "0px 2px 4px var(--colors-black-a10), 0px 0px 1px inset var(--colors-gray-a7)",
     "--shadows-md": "0px 4px 8px var(--colors-black-a10), 0px 0px 1px inset var(--colors-gray-a7)",
     "--shadows-lg": "0px 8px 16px var(--colors-black-a10), 0px 0px 1px inset var(--colors-gray-a7)",
-    "--shadows-xl":
-      "0px 16px 24px var(--colors-black-a10), 0px 0px 1px inset var(--colors-gray-a7)",
-    "--shadows-2xl":
-      "0px 24px 40px var(--colors-black-a10), 0px 0px 1px inset var(--colors-gray-a7)",
-  },
+    "--shadows-xl": "0px 16px 24px var(--colors-black-a10), 0px 0px 1px inset var(--colors-gray-a7)",
+    "--shadows-2xl": "0px 24px 40px var(--colors-black-a10), 0px 0px 1px inset var(--colors-gray-a7)"
+  }
 };
 
 export const parkKeyframes: Keyframes = {
   "fade-in": {
-    from: {
-      opacity: "0",
+    "from": {
+      "opacity": "0"
     },
-    to: {
-      opacity: "1",
-    },
+    "to": {
+      "opacity": "1"
+    }
   },
   "fade-out": {
-    from: {
-      opacity: "1",
+    "from": {
+      "opacity": "1"
     },
-    to: {
-      opacity: "0",
-    },
+    "to": {
+      "opacity": "0"
+    }
   },
   "slide-in": {
     "0%": {
-      opacity: "0",
-      transform: "translateY(64px)",
+      "opacity": "0",
+      "transform": "translateY(64px)"
     },
     "100%": {
-      opacity: "1",
-      transform: "translateY(0)",
-    },
+      "opacity": "1",
+      "transform": "translateY(0)"
+    }
   },
   "slide-out": {
     "0%": {
-      opacity: "1",
-      transform: "translateY(0)",
+      "opacity": "1",
+      "transform": "translateY(0)"
     },
     "100%": {
-      opacity: "0",
-      transform: "translateY(64px)",
-    },
+      "opacity": "0",
+      "transform": "translateY(64px)"
+    }
   },
   "slide-in-left": {
     "0%": {
-      transform: "translateX(-100%)",
+      "transform": "translateX(-100%)"
     },
     "100%": {
-      transform: "translateX(0%)",
-    },
+      "transform": "translateX(0%)"
+    }
   },
   "slide-out-left": {
     "0%": {
-      transform: "translateX(0%)",
+      "transform": "translateX(0%)"
     },
     "100%": {
-      transform: "translateX(-100%)",
-    },
+      "transform": "translateX(-100%)"
+    }
   },
   "slide-in-right": {
     "0%": {
-      transform: "translateX(100%)",
+      "transform": "translateX(100%)"
     },
     "100%": {
-      transform: "translateX(0%)",
-    },
+      "transform": "translateX(0%)"
+    }
   },
   "slide-out-right": {
     "0%": {
-      transform: "translateX(0%)",
+      "transform": "translateX(0%)"
     },
     "100%": {
-      transform: "translateX(100%)",
-    },
+      "transform": "translateX(100%)"
+    }
   },
   "collapse-in": {
     "0%": {
-      height: "var(--sizes-0)",
+      "height": "var(--sizes-0)"
     },
     "100%": {
-      height: "var(--height)",
-    },
+      "height": "var(--height)"
+    }
   },
   "collapse-out": {
     "0%": {
-      height: "var(--height)",
+      "height": "var(--height)"
     },
     "100%": {
-      height: "var(--sizes-0)",
-    },
+      "height": "var(--sizes-0)"
+    }
   },
-  fadeIn: {
+  "fadeIn": {
     "0%": {
-      opacity: "0",
-      transform: "translateY(-4px)",
+      "opacity": "0",
+      "transform": "translateY(-4px)"
     },
     "100%": {
-      opacity: "1",
-      transform: "translateY(0)",
-    },
+      "opacity": "1",
+      "transform": "translateY(0)"
+    }
   },
-  fadeOut: {
+  "fadeOut": {
     "0%": {
-      opacity: "1",
-      transform: "translateY(0)",
+      "opacity": "1",
+      "transform": "translateY(0)"
     },
     "100%": {
-      opacity: "0",
-      transform: "translateY(-4px)",
-    },
+      "opacity": "0",
+      "transform": "translateY(-4px)"
+    }
   },
   "skeleton-pulse": {
     "50%": {
-      opacity: "0.5",
-    },
-  },
+      "opacity": "0.5"
+    }
+  }
 };

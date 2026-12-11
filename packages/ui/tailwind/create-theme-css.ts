@@ -6,7 +6,14 @@
  * - `@theme inline` maps Tailwind's namespaces onto them (`bg-accent-default`,
  *   `rounded-l2`, `shadow-md`…). The default theme is reset so the vocabulary is Park's.
  * - Spacing uses Tailwind's multiplier: every Park spacing step is a multiple of 0.25rem.
+ * - State variants (`hover:`, `disabled:`, `selected:`…) use Panda's condition selectors,
+ *   read from `@pandacss/preset-base`, so both engines match the same elements.
+ * - `palette-<name>` utilities set `--colors-color-palette-*` like Panda's `colorPalette`;
+ *   `bg-palette-default` and friends read them.
  */
+import { preset as pandaBase } from "@pandacss/preset-base";
+
+import { COLOR_PALETTES, STATE_SELECTORS } from "../shared/spec/common";
 import {
   createTokenVars,
   DEFAULT_THEME,
@@ -50,6 +57,39 @@ function themeMapping(base: VarMap): string[] {
   return lines;
 }
 
+/** Steps and semantic keys a palette exposes (`bg-palette-default`, `border-palette-a8`…). */
+const PALETTE_KEYS = [
+  ...Array.from({ length: 12 }, (_, i) => String(i + 1)),
+  ...Array.from({ length: 12 }, (_, i) => `a${i + 1}`),
+  "default",
+  "emphasized",
+  "fg",
+  "text",
+];
+
+const kebab = (name: string) => name.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
+
+/** `@custom-variant` for each spec state, with Panda's selector for that condition. */
+function stateVariants(): string[] {
+  const conditions = pandaBase.conditions as Record<string, string>;
+  return Object.keys(STATE_SELECTORS).map((state) => {
+    const selector = conditions[state];
+    if (!selector) throw new Error(`Panda has no condition for state "${state}"`);
+    return `@custom-variant ${kebab(state)} (${selector});`;
+  });
+}
+
+/** `palette-<name>`: every `--colors-<name>-*` token re-exposed as `--colors-color-palette-*`. */
+function paletteUtilities(base: VarMap): string[] {
+  return COLOR_PALETTES.map((palette) => {
+    const prefix = `--colors-${palette}-`;
+    const decls = Object.keys(base)
+      .filter((name) => name.startsWith(prefix))
+      .map((name) => `--colors-color-palette-${name.slice(prefix.length)}: var(${name});`);
+    return block(`@utility palette-${palette}`, decls);
+  });
+}
+
 function block(selector: string, declarations: string[]): string {
   return `${selector} {\n${declarations.map((d) => `  ${d}`).join("\n")}\n}`;
 }
@@ -85,15 +125,29 @@ export function createTailwindThemeCss(config: ThemeConfig = DEFAULT_THEME): str
     " */",
     "",
     "@custom-variant dark (&:where(.dark, .dark *));",
+    ...stateVariants(),
+    "",
+    `@source inline("palette-{${COLOR_PALETTES.join(",")}}");`,
     "",
     block("@theme", ["--*: initial;", `--spacing: ${SPACING_UNIT};`, ...breakpoints]),
     "",
-    block("@theme inline", themeMapping(base)),
+    block("@theme inline", [
+      ...themeMapping(base),
+      ...PALETTE_KEYS.map((key) => `--color-palette-${key}: var(--colors-color-palette-${key});`),
+    ]),
+    "",
+    ...paletteUtilities(base).flatMap((b) => [b, ""]),
     "",
     block(":where(:root, :host)", declarations(base)),
     "",
     block(".dark", declarations(dark)),
     "",
     ...keyframeBlocks.flatMap((b) => [b, ""]),
+    // Panda's preflight placeholder, through a custom property: Tailwind's own
+    // `color-mix(currentcolor …)` is not recomputed by Chrome when `.dark` toggles.
+    block("@layer base", [
+      "::placeholder { --placeholder-fallback: color-mix(in oklab, currentcolor 50%, transparent); color: var(--global-color-placeholder, var(--placeholder-fallback)); }",
+    ]),
+    "",
   ].join("\n");
 }
