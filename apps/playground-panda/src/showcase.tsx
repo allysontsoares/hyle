@@ -128,6 +128,7 @@ const PROPS = [
   "transition-property",
   "transition-duration",
   "transition-timing-function",
+  "scale",
 ];
 
 /** States driven by the data attributes every engine's selectors also match. */
@@ -139,9 +140,20 @@ const STATES: Record<string, string[]> = {
   selectedHover: ["data-selected", "data-hover"],
   disabled: ["data-disabled"],
   disabledHover: ["data-disabled", "data-hover"],
+  pressed: ["data-pressed"],
+  pressedDisabled: ["data-pressed", "data-disabled"],
 };
 
+/** What Hylē adds on purpose over Park: a 95% scale while pressed, and its transition. */
+function expectedHyle(prop: string, state: string, park: string): string {
+  if (prop === "transition-property") return `${park}, scale`;
+  if (prop === "scale" && state === "pressed") return "0.95";
+  return park;
+}
+
 function styleOf(el: Element): Record<string, string> {
+  // Read end values, not the first frame of a running transition.
+  for (const animation of el.getAnimations({ subtree: true })) animation.finish();
   const own = getComputedStyle(el);
   const svg = el.querySelector("svg");
   const svgStyle = svg ? getComputedStyle(svg) : null;
@@ -166,8 +178,9 @@ function compareWithPark() {
       const p = styleOf(park);
       const h = styleOf(hyle);
       for (const prop of Object.keys(p)) {
-        if (p[prop] !== h[prop])
-          diffs.push(`${key} [${state}] ${prop}: park=${p[prop]} hyle=${h[prop]}`);
+        const expected = expectedHyle(prop, state, p[prop] ?? "");
+        if (expected !== h[prop])
+          diffs.push(`${key} [${state}] ${prop}: expected=${expected} hyle=${h[prop]}`);
       }
       for (const a of attrs) [park, hyle].forEach((el) => el.removeAttribute(a));
     }

@@ -21,12 +21,16 @@ const base: SystemStyleObject = {
   minWidth: "0",
   outline: "none",
   transitionDuration: "normal",
-  transitionProperty: "background, border-color, color, box-shadow",
+  transitionProperty: "background, border-color, color, box-shadow, scale",
   transitionTimingFunction: "default",
   userSelect: "none",
   verticalAlign: "middle",
   whiteSpace: "nowrap",
   _hidden: { display: "none" },
+  // Hylē addition (not in Park): shrink while pressed — mouse, touch or keyboard (Kenos' data-pressed).
+  "&:is(:active, [data-pressed]):not(:disabled, [data-disabled], [aria-disabled=true])": {
+    scale: "0.95",
+  },
 };
 
 const focusRing: SystemStyleObject = {

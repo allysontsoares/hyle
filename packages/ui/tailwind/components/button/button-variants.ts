@@ -46,8 +46,10 @@ const variant = {
 const base = [
   "appearance-none inline-flex items-center justify-center align-middle",
   "rounded-l2 cursor-pointer min-w-0 outline-none select-none whitespace-nowrap font-semibold",
-  "transition-[background,border-color,color,box-shadow] duration-(--durations-normal) ease-default",
+  "transition-[background,border-color,color,box-shadow,scale] duration-(--durations-normal) ease-default",
   "hidden:hidden",
+  // Hylē addition (not in Park): shrink while pressed — mouse, touch or keyboard (Kenos' data-pressed).
+  "[&:is(:active,[data-pressed]):not(:disabled,[data-disabled],[aria-disabled=true])]:scale-95",
 ];
 
 /** Height = min-width, font size, line height, gap and icon size; inline padding apart. */
