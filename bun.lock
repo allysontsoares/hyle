@@ -80,7 +80,7 @@
         "@ark-ui/react": "catalog:",
         "@kenos-ui/react-button": "catalog:",
         "@kenos-ui/react-combobox": "catalog:",
-        "@kenos-ui/react-datepicker": "catalog:",
+        "@kenos-ui/react-datepicker": "file:../../vendor/kenos-ui-react-datepicker-0.5.3-3ff52e9.tgz",
         "@kenos-ui/react-select": "catalog:",
         "@radix-ui/colors": "catalog:",
         "react": "catalog:",
@@ -294,7 +294,7 @@
 
     "@kenos-ui/react-combobox": ["@kenos-ui/react-combobox@0.3.2", "", { "dependencies": { "@kenos-ui/utils": "1.0.2" }, "peerDependencies": { "react": ">=19.0.0", "react-dom": ">=19.0.0" } }, "sha512-cD95MDZtLz8S4Wk6XJXBZJQJKQDk9S+2+YVgDDrUDXk6mHAYHmWA2CMI8c1nlVjioj17Nq1OWQYkq1ll+9Ybqw=="],
 
-    "@kenos-ui/react-datepicker": ["@kenos-ui/react-datepicker@0.5.3", "", { "dependencies": { "@floating-ui/react-dom": "^2.1.8", "@kenos-ui/utils": "1.0.2", "timescape": "^0.8.0" }, "peerDependencies": { "react": ">=19.0.0", "react-dom": ">=19.0.0" } }, "sha512-Obexk15qT0T5ovnpsLAR1pL4c0+SCoDvMxTBaZeOF5b/trOKbzGdNgu1criT/aSkOb6bOTjksQQCt78bmeBpFQ=="],
+    "@kenos-ui/react-datepicker": ["@kenos-ui/react-datepicker@../../vendor/kenos-ui-react-datepicker-0.5.3-3ff52e9.tgz", { "dependencies": { "@floating-ui/react-dom": "^2.1.8", "@kenos-ui/utils": "1.0.2", "timescape": "^0.8.0" }, "peerDependencies": { "react": ">=19.0.0", "react-dom": ">=19.0.0" } }, "sha512-T2X2vRmRdx1tBKCPUbcjn5qJCP6VjZIlHiJzatUHyY5IoHzhtYqgKdhwycMmZ/cflgtWI6TQ6cu/MOWB7SaQew=="],
 
     "@kenos-ui/react-select": ["@kenos-ui/react-select@0.3.1", "", { "dependencies": { "@kenos-ui/utils": "1.0.2" }, "peerDependencies": { "react": ">=19.0.0", "react-dom": ">=19.0.0" } }, "sha512-44GgvU6hQ9T/9+0WTzq+qjIkQYISEMGlEO68b/nYMJRR4y5jbpc1F8kwhMgSc+teuIiubxgttoxLekRUvwH2Og=="],
 

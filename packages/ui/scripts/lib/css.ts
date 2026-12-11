@@ -32,7 +32,10 @@ export function parseRules(css: string): CssRule[] {
       else if (ch === quote) quote = null;
       continue;
     }
-    if (ch === '"' || ch === "'") {
+    // An escaped character (`.content_\"−\"` in a class name) is never a delimiter.
+    if (ch === "\\") {
+      i++;
+    } else if (ch === '"' || ch === "'") {
       quote = ch;
     } else if (ch === "{") {
       if (depth === 0) {

@@ -5,8 +5,9 @@
 import { useEffect, useState } from "react";
 
 import { Button, IconButton } from "@hyle-ui/react/panda/components/button";
+import * as dp from "@hyle-ui/react/panda/components/date-picker";
 
-import { ButtonShowcase } from "./showcase";
+import { ButtonShowcase, DatePickerShowcase } from "./showcase";
 
 import { css } from "@hyle-ui/react/panda/styled-system/css";
 
@@ -61,6 +62,7 @@ export default function App() {
         ))}
       </div>
       <ButtonShowcase Button={Button} IconButton={IconButton} />
+      <DatePickerShowcase dp={dp} />
     </main>
   );
 }

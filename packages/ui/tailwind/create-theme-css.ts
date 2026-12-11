@@ -143,5 +143,11 @@ export function createTailwindThemeCss(config: ThemeConfig = DEFAULT_THEME): str
     block(".dark", declarations(dark)),
     "",
     ...keyframeBlocks.flatMap((b) => [b, ""]),
+    // Panda's preflight placeholder, through a custom property: Tailwind's own
+    // `color-mix(currentcolor …)` is not recomputed by Chrome when `.dark` toggles.
+    block("@layer base", [
+      "::placeholder { --placeholder-fallback: color-mix(in oklab, currentcolor 50%, transparent); color: var(--global-color-placeholder, var(--placeholder-fallback)); }",
+    ]),
+    "",
   ].join("\n");
 }

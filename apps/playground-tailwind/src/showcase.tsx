@@ -3,7 +3,7 @@
  * <button> with Park UI's own recipe classes (from the extracted fixture), tagged with
  * `data-compare` so `window.compareWithPark()` can diff their computed styles.
  */
-import type { ComponentType, ReactNode } from "react";
+import { useState, type ComponentType, type ReactNode } from "react";
 
 import "@hyle-ui/react/shared/tokens/__fixtures__/park-recipes.css";
 import { BUTTON_SIZES, BUTTON_VARIANTS } from "@hyle-ui/react/shared/spec/button.spec";
@@ -97,6 +97,159 @@ export function ButtonShowcase({
   );
 }
 
+type DatePickerModule = typeof import("@hyle-ui/react/panda/components/date-picker");
+
+const ChevronLeft = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+    <path d="m15 18-6-6 6-6" />
+  </svg>
+);
+
+const addDays = (date: Date, days: number) =>
+  new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
+
+/**
+ * Live pickers (single and range), an open range picker to compare, and Park's markup for the
+ * same parts (`data-engine="park"`), whose Hylē twins `tagHyleTargets` finds by Kenos' markers.
+ */
+export function DatePickerShowcase({ dp }: { dp: DatePickerModule }) {
+  const [range] = useState(() => {
+    const today = new Date();
+    return { start: addDays(today, 2), end: addDays(today, 5) };
+  });
+  const park = (key: string) => ({ "data-compare": key, "data-engine": "park" });
+  const day = (key: string, label: string) => (
+    <td className="datePicker__tableCell">
+      <button
+        type="button"
+        {...park(key)}
+        className="iconButton iconButton--variant_ghost iconButton--size_sm datePicker__tableCellTrigger"
+      >
+        {label}
+      </button>
+    </td>
+  );
+  return (
+    <div style={{ display: "grid", gap: 24, marginTop: 32 }}>
+      <div style={{ display: "flex", gap: 24, alignItems: "flex-start", flexWrap: "wrap" }}>
+        <div style={{ width: 280 }}>
+          <dp.DatePicker label="Date" />
+        </div>
+        <div style={{ width: 360 }}>
+          <dp.DatePicker label="Period" mode="range" />
+        </div>
+      </div>
+      <div style={{ display: "flex", gap: 24, alignItems: "flex-start" }}>
+        <div data-showcase="date-picker" style={{ width: 360, height: 460 }}>
+          <dp.DatePickerRoot mode="range" defaultValue={range} defaultOpen closeOnSelect={false}>
+            <dp.DatePickerLabel>Hylē</dp.DatePickerLabel>
+            <dp.DatePickerControl>
+              <dp.DatePickerInput index={0} />
+              <dp.DatePickerInput index={1} />
+              <dp.DatePickerTrigger />
+            </dp.DatePickerControl>
+            <dp.DatePickerContent portal={false}>
+              <dp.DatePickerCalendar />
+            </dp.DatePickerContent>
+          </dp.DatePickerRoot>
+        </div>
+        <div className="datePicker__root" style={{ width: 360 }}>
+          <label
+            htmlFor="park-date-picker-input"
+            className="datePicker__label"
+            {...park("dp-label")}
+          >
+            Park UI
+          </label>
+          <div className="datePicker__control">
+            <input
+              id="park-date-picker-input"
+              className="input input--size_md"
+              {...park("dp-input")}
+            />
+            <button
+              type="button"
+              aria-label="Open"
+              className="iconButton iconButton--variant_outline iconButton--size_md"
+              {...park("dp-trigger")}
+            >
+              <ChevronLeft />
+            </button>
+          </div>
+          <div className="datePicker__content" {...park("dp-content")}>
+            <div className="datePicker__view">
+              <div className="datePicker__viewControl" {...park("dp-view-control")}>
+                <button
+                  type="button"
+                  aria-label="Previous"
+                  className="iconButton iconButton--variant_ghost iconButton--size_sm"
+                  {...park("dp-prev")}
+                >
+                  <ChevronLeft />
+                </button>
+                <button
+                  type="button"
+                  className="button button--variant_ghost button--size_sm"
+                  {...park("dp-view-trigger")}
+                >
+                  Month
+                </button>
+                <button
+                  type="button"
+                  aria-label="Next"
+                  className="iconButton iconButton--variant_ghost iconButton--size_sm"
+                  {...park("dp-next")}
+                >
+                  <ChevronLeft />
+                </button>
+              </div>
+              <table className="datePicker__table" {...park("dp-table")}>
+                <thead>
+                  <tr>
+                    <th className="datePicker__tableHeader" {...park("dp-header")}>
+                      S
+                    </th>
+                    {[
+                      ["mon", "M"],
+                      ["tue", "T"],
+                      ["wed", "W"],
+                      ["thu", "T"],
+                      ["fri", "F"],
+                      ["sat", "S"],
+                    ].map(([key, label]) => (
+                      <th key={key} className="datePicker__tableHeader">
+                        {label}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className="datePicker__tableCell" {...park("dp-cell")}>
+                      <button
+                        type="button"
+                        className="iconButton iconButton--variant_ghost iconButton--size_sm datePicker__tableCellTrigger"
+                      >
+                        1
+                      </button>
+                    </td>
+                    {day("dp-day-plain", "2")}
+                    {day("dp-day-today", "3")}
+                    {day("dp-day-start", "4")}
+                    {day("dp-day-middle", "5")}
+                    {day("dp-day-outside", "6")}
+                    <td className="datePicker__tableCell">7</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 const PROPS = [
   "display",
   "align-items",
@@ -144,11 +297,89 @@ const STATES: Record<string, string[]> = {
   pressedDisabled: ["data-pressed", "data-disabled"],
 };
 
-/** What Hylē adds on purpose over Park: a 95% scale while pressed, and its transition. */
-function expectedHyle(prop: string, state: string, park: string): string {
+/** Hylē parts built on buttons: they shrink while pressed. */
+const PRESSABLE = /^(button|icon-button|dp-(prev|next|view-trigger|trigger|day))/;
+
+/**
+ * What Park's twin should look like in Hylē, or null to skip the property. Deliberate changes:
+ * buttons shrink to 95% while pressed (and transition it); days outside the month are faded
+ * (Park, on Ark, disables them; Kenos keeps them selectable).
+ */
+/**
+ * Not compared: Kenos' input is a group of segments, Park's markup shows one week only, and
+ * days outside the month are faded on purpose (see `expectedHyle`).
+ */
+const SKIP: Record<string, string[]> = {
+  "dp-input": ["display", "align-items"],
+  // Kenos sets `transition: none` inline until the popover has been positioned.
+  "dp-content": ["height", "min-width", "transition-property"],
+  "dp-table": ["height"],
+  "dp-day-outside": ["color", "border-top-color", "outline-color"],
+};
+
+function expectedHyle(key: string, prop: string, state: string, park: string): string | null {
+  if (SKIP[key]?.includes(prop)) return null;
+  if (!PRESSABLE.test(key)) return park;
   if (prop === "transition-property") return `${park}, scale`;
   if (prop === "scale" && state === "pressed") return "0.95";
   return park;
+}
+
+/** Date picker parts, found by Kenos' markers inside the open comparison picker. */
+const DAY = '[data-showcase="date-picker"] [data-kenos="date-picker-day"] > span';
+const HYLE_TARGETS: [key: string, selector: string][] = [
+  ["dp-label", '[data-showcase="date-picker"] [data-kenos="date-picker-label"]'],
+  ["dp-input", '[data-showcase="date-picker"] [data-kenos="date-picker-input"]'],
+  ["dp-trigger", '[data-showcase="date-picker"] [data-kenos="date-picker-trigger"]'],
+  ["dp-content", '[data-showcase="date-picker"] [data-kenos="date-picker-content"]'],
+  ["dp-view-control", '[data-showcase="date-picker"] [data-kenos="date-picker-view-control"]'],
+  ["dp-prev", '[data-showcase="date-picker"] [data-kenos="date-picker-prev-trigger"]'],
+  ["dp-view-trigger", '[data-showcase="date-picker"] [data-kenos="date-picker-view-trigger"]'],
+  ["dp-next", '[data-showcase="date-picker"] [data-kenos="date-picker-next-trigger"]'],
+  ["dp-table", '[data-showcase="date-picker"] [data-kenos="date-picker-grid"]'],
+  ["dp-header", '[data-showcase="date-picker"] [data-kenos="date-picker-week-day"]'],
+  ["dp-cell", '[data-showcase="date-picker"] [data-kenos="date-picker-day"]'],
+  [
+    "dp-day-plain",
+    `${DAY}:not([data-selected], [data-in-range], [data-today], [data-outside-month])`,
+  ],
+  ["dp-day-today", `${DAY}[data-today]:not([data-selected], [data-in-range])`],
+  ["dp-day-start", `${DAY}[data-selected]`],
+  ["dp-day-middle", `${DAY}[data-in-range]:not([data-selected])`],
+  ["dp-day-outside", `${DAY}[data-outside-month]:not([data-selected], [data-in-range])`],
+];
+const DAY_ATTRIBUTES = [
+  "data-selected",
+  "data-in-range",
+  "data-today",
+  "data-disabled",
+  "data-outside-month",
+];
+
+/** Tag the Hylē twins, and give each Park day the same data attributes as its Hylē twin. */
+function tagHyleTargets() {
+  for (const [key, selector] of HYLE_TARGETS) {
+    const hyle = document.querySelector(selector);
+    const park = document.querySelector(`[data-engine="park"][data-compare="${key}"]`);
+    if (!hyle || !park) continue;
+    hyle.setAttribute("data-engine", "hyle");
+    hyle.setAttribute("data-compare", key);
+    if (!key.startsWith("dp-day-")) continue;
+    for (const a of DAY_ATTRIBUTES) {
+      if (hyle.hasAttribute(a)) park.setAttribute(a, "");
+      else park.removeAttribute(a);
+    }
+  }
+}
+
+/** Set state attributes; returns how to remove the ones that were not there before. */
+function setStateAttributes(el: Element, attrs: string[]): (() => void)[] {
+  return attrs
+    .filter((a) => !el.hasAttribute(a))
+    .map((a) => {
+      el.setAttribute(a, "");
+      return () => el.removeAttribute(a);
+    });
 }
 
 function styleOf(el: Element): Record<string, string> {
@@ -165,6 +396,7 @@ function styleOf(el: Element): Record<string, string> {
 
 /** Diff each Hylē button against its Park twin, in every state. Empty array = identical. */
 function compareWithPark() {
+  tagHyleTargets();
   const diffs: string[] = [];
   for (const park of document.querySelectorAll('[data-engine="park"][data-compare]')) {
     const key = park.getAttribute("data-compare");
@@ -174,15 +406,15 @@ function compareWithPark() {
       continue;
     }
     for (const [state, attrs] of Object.entries(STATES)) {
-      for (const a of attrs) [park, hyle].forEach((el) => el.setAttribute(a, ""));
+      const undo = [park, hyle].flatMap((el) => setStateAttributes(el, attrs));
       const p = styleOf(park);
       const h = styleOf(hyle);
       for (const prop of Object.keys(p)) {
-        const expected = expectedHyle(prop, state, p[prop] ?? "");
-        if (expected !== h[prop])
+        const expected = expectedHyle(key ?? "", prop, state, p[prop] ?? "");
+        if (expected !== null && expected !== h[prop])
           diffs.push(`${key} [${state}] ${prop}: expected=${expected} hyle=${h[prop]}`);
       }
-      for (const a of attrs) [park, hyle].forEach((el) => el.removeAttribute(a));
+      undo.forEach((fn) => fn());
     }
   }
   return diffs;
@@ -190,12 +422,13 @@ function compareWithPark() {
 
 /** Computed styles of every Hylē button in every state, to diff one engine against the other. */
 function snapshotHyle() {
+  tagHyleTargets();
   const out: Record<string, Record<string, string>> = {};
   for (const el of document.querySelectorAll('[data-engine="hyle"][data-compare]')) {
     for (const [state, attrs] of Object.entries(STATES)) {
-      for (const a of attrs) el.setAttribute(a, "");
+      const undo = setStateAttributes(el, attrs);
       out[`${el.getAttribute("data-compare")} [${state}]`] = styleOf(el);
-      for (const a of attrs) el.removeAttribute(a);
+      undo.forEach((fn) => fn());
     }
   }
   return out;
