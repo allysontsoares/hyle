@@ -3,6 +3,7 @@
  */
 export * from "./common";
 export * from "./angle-slider.spec";
+export * from "./avatar.spec";
 export * from "./badge.spec";
 export * from "./button.spec";
 export * from "./card.spec";

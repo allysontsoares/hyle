@@ -96,6 +96,7 @@ describe("specs follow Park UI recipes", () => {
   it("covers every Park recipe behind Hylē's components", () => {
     expect(parkSpecs.map((spec) => spec.parkRecipe).sort()).toEqual(
       [
+        "avatar",
         "badge",
         "button",
         "card",
