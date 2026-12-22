@@ -100,6 +100,7 @@ describe("specs follow Park UI recipes", () => {
         "badge",
         "button",
         "card",
+        "clipboard",
         "combobox",
         "datePicker",
         "dialog",

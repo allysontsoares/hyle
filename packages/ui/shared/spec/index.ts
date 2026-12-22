@@ -7,6 +7,7 @@ export * from "./avatar.spec";
 export * from "./badge.spec";
 export * from "./button.spec";
 export * from "./card.spec";
+export * from "./clipboard.spec";
 export * from "./combobox.spec";
 export * from "./date-picker.spec";
 export * from "./dialog.spec";

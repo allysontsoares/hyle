@@ -123,6 +123,7 @@ const RECIPES = [
   "menu",
   "drawer",
   "avatar",
+  "clipboard",
 ];
 const recipeClass = new RegExp(`\\.(${RECIPES.join("|")})(?![a-zA-Z])`);
 
