@@ -9,6 +9,7 @@ export * from "./combobox.spec";
 export * from "./date-picker.spec";
 export * from "./dialog.spec";
 export * from "./field.spec";
+export * from "./fieldset.spec";
 export * from "./input.spec";
 export * from "./menu.spec";
 export * from "./scroll-area.spec";
