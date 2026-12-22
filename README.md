@@ -11,7 +11,7 @@ Copy-paste React components on Park UI tokens. **Panda CSS** or **Tailwind CSS v
 
 ## Status
 
-Early development (v0.1 in progress). Planned components: badge, button, card, combobox, date-picker, dialog, drawer, field, fieldset, input, menu, scroll-area, select.
+Early development (v0.1 in progress). Planned components: angle-slider, badge, button, card, combobox, date-picker, dialog, drawer, field, fieldset, input, menu, scroll-area, select.
 
 ## Usage (planned)
 

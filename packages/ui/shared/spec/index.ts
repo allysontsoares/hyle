@@ -2,6 +2,7 @@
  * Shared component specs (slots, variants, defaults, palette, states) consumed by both engines.
  */
 export * from "./common";
+export * from "./angle-slider.spec";
 export * from "./badge.spec";
 export * from "./button.spec";
 export * from "./card.spec";
