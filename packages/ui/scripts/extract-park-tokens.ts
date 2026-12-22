@@ -121,6 +121,7 @@ const RECIPES = [
   "combobox",
   "datePicker",
   "menu",
+  "drawer",
 ];
 const recipeClass = new RegExp(`\\.(${RECIPES.join("|")})(?![a-zA-Z])`);
 

@@ -102,6 +102,7 @@ describe("specs follow Park UI recipes", () => {
         "combobox",
         "datePicker",
         "dialog",
+        "drawer",
         "formLabel",
         "iconButton",
         "input",
