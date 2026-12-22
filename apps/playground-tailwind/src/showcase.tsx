@@ -6,11 +6,13 @@
 import { useState, type ComponentType, type ReactNode } from "react";
 
 import "@hyle-ui/react/shared/tokens/__fixtures__/park-recipes.css";
+import { AVATAR_SIZES } from "@hyle-ui/react/shared/spec/avatar.spec";
 import { BADGE_SIZES, BADGE_VARIANTS } from "@hyle-ui/react/shared/spec/badge.spec";
 import type { BadgeSpecProps } from "@hyle-ui/react/shared/spec/badge.spec";
 import { BUTTON_SIZES, BUTTON_VARIANTS } from "@hyle-ui/react/shared/spec/button.spec";
 import type { ButtonSpecProps } from "@hyle-ui/react/shared/spec/button.spec";
 import { COMBOBOX_SIZES } from "@hyle-ui/react/shared/spec/combobox.spec";
+import { DRAWER_VARIANTS } from "@hyle-ui/react/shared/spec/drawer.spec";
 import { FORM_LABEL_SIZES, TEXTAREA_SIZES } from "@hyle-ui/react/shared/spec/field.spec";
 import { INPUT_SIZES } from "@hyle-ui/react/shared/spec/input.spec";
 import { MENU_SIZES } from "@hyle-ui/react/shared/spec/menu.spec";
@@ -826,6 +828,285 @@ export function MenuShowcase({
   );
 }
 
+type FieldsetModule = typeof import("@hyle-ui/react/panda/components/fieldset/fieldset");
+
+/** Fieldsets around fields: plain, invalid and disabled. Park has no recipe to compare with. */
+export function FieldsetShowcase({
+  fieldset: fs,
+  field: f,
+}: {
+  fieldset: FieldsetModule;
+  field: FieldModule;
+}) {
+  const field = (label: string) => (
+    <f.Field>
+      <f.FieldLabel>{label}</f.FieldLabel>
+      <f.FieldInput />
+    </f.Field>
+  );
+  return (
+    <div
+      data-showcase="fieldset"
+      style={{
+        display: "grid",
+        gridTemplateColumns: "repeat(3, 1fr)",
+        gap: 32,
+        marginTop: 32,
+        maxWidth: 900,
+      }}
+    >
+      <fs.Fieldset>
+        <fs.FieldsetLegend>Contact</fs.FieldsetLegend>
+        <fs.FieldsetHelperText>How we reach you.</fs.FieldsetHelperText>
+        {field("Email")}
+        {field("Phone")}
+      </fs.Fieldset>
+      <fs.Fieldset invalid>
+        <fs.FieldsetLegend>Address</fs.FieldsetLegend>
+        {field("Street")}
+        {field("City")}
+        <fs.FieldsetErrorText>Fill in the address.</fs.FieldsetErrorText>
+      </fs.Fieldset>
+      <fs.Fieldset disabled>
+        <fs.FieldsetLegend>Billing</fs.FieldsetLegend>
+        {field("Company")}
+        {field("Tax ID")}
+      </fs.Fieldset>
+    </div>
+  );
+}
+
+type DrawerModule = typeof import("@hyle-ui/react/panda/components/drawer/drawer");
+
+/** Live drawers on both sides, then open ones next to Park's markup, hidden. */
+export function DrawerShowcase({
+  drawer: d,
+  Button,
+}: {
+  drawer: DrawerModule;
+  Button: ButtonLike;
+}) {
+  const park = (key: string) => ({ "data-compare": `drawer-${key}`, "data-engine": "park" });
+  return (
+    <div style={{ ...row, marginTop: 32 }}>
+      {DRAWER_VARIANTS.map((variant) => (
+        <d.Drawer key={variant} variant={variant}>
+          <d.DrawerTrigger variant="outline">Drawer {variant}</d.DrawerTrigger>
+          <d.DrawerContent>
+            <d.DrawerHeader>
+              <d.DrawerTitle>Notifications</d.DrawerTitle>
+              <d.DrawerDescription>What happened while you were away.</d.DrawerDescription>
+              <d.DrawerCloseTrigger />
+            </d.DrawerHeader>
+            <d.DrawerBody>
+              {Array.from({ length: 30 }, (_, i) => (
+                <p key={i} style={{ paddingBlock: 6 }}>
+                  Notification {i + 1}
+                </p>
+              ))}
+            </d.DrawerBody>
+            <d.DrawerFooter>
+              <d.DrawerCloseTrigger asChild>
+                <Button variant="outline">Close</Button>
+              </d.DrawerCloseTrigger>
+            </d.DrawerFooter>
+          </d.DrawerContent>
+        </d.Drawer>
+      ))}
+      <div style={{ visibility: "hidden", position: "fixed", top: 0 }}>
+        {DRAWER_VARIANTS.map((variant) => (
+          <div key={variant}>
+            <div data-showcase={`drawer-${variant}`}>
+              <d.Drawer
+                variant={variant}
+                defaultOpen
+                modal={false}
+                trapFocus={false}
+                preventScroll={false}
+                closeOnEscape={false}
+                closeOnInteractOutside={false}
+                initialFocusEl={() => false}
+              >
+                <d.DrawerContent portal={false}>
+                  <d.DrawerHeader data-part="header">
+                    <d.DrawerTitle>Title</d.DrawerTitle>
+                    <d.DrawerDescription>Description</d.DrawerDescription>
+                    <d.DrawerCloseTrigger />
+                  </d.DrawerHeader>
+                  <d.DrawerBody data-part="body">Body</d.DrawerBody>
+                  <d.DrawerFooter data-part="footer">Footer</d.DrawerFooter>
+                </d.DrawerContent>
+              </d.Drawer>
+            </div>
+            <div className="drawer__backdrop" data-state="open" {...park(`${variant}-backdrop`)} />
+            <div
+              className={`drawer__positioner drawer__positioner--variant_${variant}`}
+              {...park(`${variant}-positioner`)}
+            >
+              <div
+                className={`drawer__content drawer__content--variant_${variant}`}
+                data-state="open"
+                {...park(`${variant}-content`)}
+              >
+                <div className="drawer__header" {...park(`${variant}-header`)}>
+                  <h2 className="drawer__title" {...park(`${variant}-title`)}>
+                    Title
+                  </h2>
+                  <div className="drawer__description" {...park(`${variant}-description`)}>
+                    Description
+                  </div>
+                  <button
+                    type="button"
+                    aria-label="Close"
+                    className="iconButton iconButton--variant_ghost iconButton--size_md"
+                    style={{ position: "absolute", top: 12, right: 16 }}
+                    {...park(`${variant}-close-trigger`)}
+                  >
+                    <Icon />
+                  </button>
+                </div>
+                <div className="drawer__body" {...park(`${variant}-body`)}>
+                  Body
+                </div>
+                <div className="drawer__footer" {...park(`${variant}-footer`)}>
+                  Footer
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+type AngleSliderModule = typeof import("@hyle-ui/react/panda/components/angle-slider/angle-slider");
+
+export function AngleSliderShowcase({ angleSlider: a }: { angleSlider: AngleSliderModule }) {
+  return (
+    <div data-showcase="angle-slider" style={{ ...row, gap: 32, marginTop: 32 }}>
+      <a.AngleSlider label="Rotation" name="rotation" defaultValue={45} />
+      <a.AngleSlider label="Steps of 15" step={15} defaultValue={90} />
+      <a.AngleSlider label="Invalid" invalid defaultValue={200} />
+      <a.AngleSlider label="Read-only" readOnly defaultValue={270} />
+      <a.AngleSlider label="Disabled" disabled defaultValue={135} />
+    </div>
+  );
+}
+
+type AvatarModule = typeof import("@hyle-ui/react/panda/components/avatar/avatar");
+
+const PICTURE = `data:image/svg+xml,${encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8"><path fill="#30a46c" d="M0 0h8v8H0z"/><circle cx="4" cy="3" r="1.5" fill="#fff"/><path fill="#fff" d="M1 8a3 3 0 0 1 6 0"/></svg>',
+)}`;
+
+/** Picture, initials, icon and a broken picture; then every size next to Park's. */
+export function AvatarShowcase({ avatar: a }: { avatar: AvatarModule }) {
+  const twin = (key: string, engine: "park" | "hyle") => ({
+    "data-compare": `avatar-${key}`,
+    "data-engine": engine,
+  });
+  return (
+    <div style={{ display: "grid", gap: 16, marginTop: 32 }}>
+      <div data-showcase="avatar" style={row}>
+        <a.Avatar name="Ada Lovelace" src={PICTURE} />
+        <a.Avatar name="Ada Lovelace" />
+        <a.Avatar />
+        <a.Avatar name="Broken Picture" src="/missing.png" />
+      </div>
+      <div style={row}>
+        {AVATAR_SIZES.map((size) => (
+          <div key={size} style={pair}>
+            <div
+              className={`avatar__root avatar__root--size_${size}`}
+              {...twin(`${size}-root`, "park")}
+            >
+              <div
+                className={`avatar__fallback avatar__fallback--size_${size}`}
+                {...twin(`${size}-fallback`, "park")}
+              >
+                <Icon />
+              </div>
+            </div>
+            <a.AvatarRoot size={size} {...twin(`${size}-root`, "hyle")}>
+              <a.AvatarFallback {...twin(`${size}-fallback`, "hyle")}>
+                <Icon />
+              </a.AvatarFallback>
+            </a.AvatarRoot>
+            <img
+              alt=""
+              src={PICTURE}
+              className={`avatar__image avatar__image--size_${size}`}
+              {...twin(`${size}-image`, "park")}
+            />
+            <a.AvatarRoot size={size}>
+              <a.AvatarImage alt="" src={PICTURE} {...twin(`${size}-image`, "hyle")} />
+            </a.AvatarRoot>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+type ClipboardModule = typeof import("@hyle-ui/react/panda/components/clipboard/clipboard");
+
+/** Park's markup, then Hylē's from the same parts, and the trigger alone. */
+export function ClipboardShowcase({ clipboard: c }: { clipboard: ClipboardModule }) {
+  const twin = (key: string, engine: "park" | "hyle") => ({
+    "data-compare": `clipboard-${key}`,
+    "data-engine": engine,
+  });
+  const value = "https://hyle.dev/invite/7f3a";
+  return (
+    <div
+      data-showcase="clipboard"
+      style={{
+        display: "grid",
+        gridTemplateColumns: "1fr 1fr",
+        gap: 24,
+        marginTop: 32,
+        maxWidth: 700,
+      }}
+    >
+      <div className="clipboard__root" {...twin("root", "park")}>
+        <label
+          htmlFor="park-clipboard"
+          className="formLabel formLabel--size_md"
+          {...twin("label", "park")}
+        >
+          Invite link
+        </label>
+        <div className="clipboard__control" {...twin("control", "park")}>
+          <input
+            id="park-clipboard"
+            readOnly
+            defaultValue={value}
+            className="input input--size_md"
+            {...twin("input", "park")}
+          />
+          <button
+            type="button"
+            aria-label="Copy"
+            className="iconButton iconButton--variant_outline iconButton--size_md"
+            {...twin("trigger", "park")}
+          >
+            <Icon />
+          </button>
+        </div>
+      </div>
+      <c.ClipboardRoot value={value} {...twin("root", "hyle")}>
+        <c.ClipboardLabel {...twin("label", "hyle")}>Invite link</c.ClipboardLabel>
+        <c.ClipboardControl {...twin("control", "hyle")}>
+          <c.ClipboardInput {...twin("input", "hyle")} />
+          <c.ClipboardTrigger {...twin("trigger", "hyle")} />
+        </c.ClipboardControl>
+      </c.ClipboardRoot>
+      <c.Clipboard label="API key" defaultValue="key-1234" />
+    </div>
+  );
+}
+
 const ChevronLeft = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
     <path d="m15 18-6-6 6-6" />
@@ -1041,7 +1322,7 @@ const STATES: Record<string, string[]> = {
 
 /** Hylē parts built on buttons: they shrink while pressed. */
 const PRESSABLE =
-  /^(button|icon-button|dialog-close|combobox-.*-trigger|dp-(prev|next|view-trigger|trigger|day))/;
+  /^(button|icon-button|dialog-close|drawer-(left|right)-close|clipboard-trigger|combobox-.*-trigger|dp-(prev|next|view-trigger|trigger|day))/;
 
 /**
  * What Park's twin should look like in Hylē, or null to skip the property. Deliberate changes:
@@ -1082,6 +1363,22 @@ const MENU_CHANGES: [key: RegExp, props: string[]][] = [
   [/-trigger-item$/, ["font-weight", "background-color"]],
 ];
 
+/** Hylē's drawer: the panel sets the text color and slides back in place; a scroll area scrolls. */
+const DRAWER_CHANGES: [key: RegExp, props: string[]][] = [
+  [
+    /^drawer-.*-content$/,
+    [
+      "transition-property",
+      "transition-duration",
+      "transition-timing-function",
+      "outline-style",
+      "outline-width",
+    ],
+  ],
+  [/^drawer-.*-(content|header|footer|body)$/, ["color", "border-top-color", "outline-color"]],
+  [/^drawer-.*-body$/, ["height", "width", "overflow-x", "border-top-width", "min-width"]],
+];
+
 function expectedHyle(key: string, prop: string, state: string, park: string): string | null {
   if (key.startsWith("menu-")) {
     if (MENU_CHANGES.some(([re, props]) => re.test(key) && props.includes(prop))) return null;
@@ -1090,6 +1387,12 @@ function expectedHyle(key: string, prop: string, state: string, park: string): s
         return null;
   }
   if (SKIP[key]?.includes(prop)) return null;
+  if (DRAWER_CHANGES.some(([re, props]) => re.test(key) && props.includes(prop))) return null;
+  // Computed `min-width` reads `auto` only for flex items: the reference image is one.
+  if (/^avatar-.*-image$/.test(key) && prop === "min-width") return null;
+  if (/^avatar-.*-fallback$/.test(key) && prop === "border-top-color") return null;
+  // Park leaves the picture square inside a round box.
+  if (/^avatar-.*-image$/.test(key) && prop === "border-top-left-radius") return "9999px";
   if (prop === "z-index" && LIST_CONTENT.test(key)) return null;
   // Hylē's root contains the hidden native select; the reference's root also holds its list.
   if (prop === "height" && /^combobox-.*-root$/.test(key)) return null;
@@ -1169,6 +1472,47 @@ for (const size of COMBOBOX_SIZES) {
     );
   });
 }
+/** Drawer parts, likewise; header, body and footer are tagged by the showcase. */
+for (const variant of DRAWER_VARIANTS)
+  for (const part of [
+    "backdrop",
+    "positioner",
+    "content",
+    "header",
+    "title",
+    "description",
+    "close-trigger",
+    "body",
+    "footer",
+  ])
+    HYLE_TARGETS.push([
+      `drawer-${variant}-${part}`,
+      `[data-showcase="drawer-${variant}"] [data-part="${part}"]`,
+    ]);
+/** Parts without a Park recipe, for the snapshot only. */
+for (const part of ["root", "legend", "helper-text", "error-text"])
+  HYLE_TARGETS.push([
+    `fieldset-own-${part}`,
+    `[data-showcase="fieldset"] [data-scope="fieldset"][data-part="${part}"]`,
+  ]);
+HYLE_TARGETS.push([
+  "fieldset-own-legend-disabled",
+  '[data-showcase="fieldset"] legend[data-disabled]',
+]);
+for (const part of ["root", "label", "control", "thumb", "marker-group", "marker"])
+  HYLE_TARGETS.push([
+    `angle-slider-own-${part}`,
+    `[data-showcase="angle-slider"] [data-scope="angle-slider"][data-part="${part}"]`,
+  ]);
+// Ark gives the value no `data-part`.
+HYLE_TARGETS.push([
+  "angle-slider-own-value-text",
+  '[data-showcase="angle-slider"] [data-part="control"] > :last-child',
+]);
+HYLE_TARGETS.push([
+  "angle-slider-own-invalid",
+  '[data-showcase="angle-slider"] [data-part="control"][data-invalid]',
+]);
 /** Menu parts, found by Ark's markers; the rest of Hylē's own slots go to the snapshot only. */
 for (const size of MENU_SIZES) {
   const inside = `[data-showcase="menu-${size}"]`;

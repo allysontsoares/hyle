@@ -4,25 +4,35 @@
  */
 import { useEffect, useState } from "react";
 
+import * as angleSlider from "@hyle-ui/react/panda/components/angle-slider";
+import * as avatar from "@hyle-ui/react/panda/components/avatar";
 import { Badge } from "@hyle-ui/react/panda/components/badge";
 import { Button, IconButton } from "@hyle-ui/react/panda/components/button";
 import * as card from "@hyle-ui/react/panda/components/card";
+import * as clipboard from "@hyle-ui/react/panda/components/clipboard";
 import * as combobox from "@hyle-ui/react/panda/components/combobox";
 import * as dp from "@hyle-ui/react/panda/components/date-picker";
 import * as dialog from "@hyle-ui/react/panda/components/dialog";
+import * as drawer from "@hyle-ui/react/panda/components/drawer";
 import * as field from "@hyle-ui/react/panda/components/field";
+import * as fieldset from "@hyle-ui/react/panda/components/fieldset";
 import * as menu from "@hyle-ui/react/panda/components/menu";
 import * as scrollArea from "@hyle-ui/react/panda/components/scroll-area";
 import * as select from "@hyle-ui/react/panda/components/select";
 
 import {
+  AngleSliderShowcase,
+  AvatarShowcase,
   BadgeShowcase,
   ButtonShowcase,
   CardShowcase,
+  ClipboardShowcase,
   ComboboxShowcase,
   DatePickerShowcase,
   DialogShowcase,
+  DrawerShowcase,
   FieldShowcase,
+  FieldsetShowcase,
   MenuShowcase,
   ScrollAreaShowcase,
   SelectShowcase,
@@ -85,7 +95,12 @@ export default function App() {
       <CardShowcase card={card} Button={Button} />
       <DialogShowcase dialog={dialog} Button={Button} />
       <MenuShowcase menu={menu} IconButton={IconButton} />
+      <DrawerShowcase drawer={drawer} Button={Button} />
+      <AvatarShowcase avatar={avatar} />
+      <AngleSliderShowcase angleSlider={angleSlider} />
+      <ClipboardShowcase clipboard={clipboard} />
       <FieldShowcase field={field} />
+      <FieldsetShowcase fieldset={fieldset} field={field} />
       <SelectShowcase select={select} />
       <ComboboxShowcase combobox={combobox} />
       <ScrollAreaShowcase scrollArea={scrollArea} />
