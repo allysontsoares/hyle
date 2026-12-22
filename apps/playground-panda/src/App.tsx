@@ -10,6 +10,7 @@ import * as card from "@hyle-ui/react/panda/components/card";
 import * as dp from "@hyle-ui/react/panda/components/date-picker";
 import * as dialog from "@hyle-ui/react/panda/components/dialog";
 import * as field from "@hyle-ui/react/panda/components/field";
+import * as select from "@hyle-ui/react/panda/components/select";
 
 import {
   BadgeShowcase,
@@ -18,6 +19,7 @@ import {
   DatePickerShowcase,
   DialogShowcase,
   FieldShowcase,
+  SelectShowcase,
 } from "./showcase";
 
 import { css } from "@hyle-ui/react/panda/styled-system/css";
@@ -77,6 +79,7 @@ export default function App() {
       <CardShowcase card={card} Button={Button} />
       <DialogShowcase dialog={dialog} Button={Button} />
       <FieldShowcase field={field} />
+      <SelectShowcase select={select} />
       <DatePickerShowcase dp={dp} />
     </main>
   );

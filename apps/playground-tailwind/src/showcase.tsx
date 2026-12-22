@@ -12,6 +12,7 @@ import { BUTTON_SIZES, BUTTON_VARIANTS } from "@hyle-ui/react/shared/spec/button
 import type { ButtonSpecProps } from "@hyle-ui/react/shared/spec/button.spec";
 import { FORM_LABEL_SIZES, TEXTAREA_SIZES } from "@hyle-ui/react/shared/spec/field.spec";
 import { INPUT_SIZES } from "@hyle-ui/react/shared/spec/input.spec";
+import { SELECT_SIZES } from "@hyle-ui/react/shared/spec/select.spec";
 
 type ButtonLike = ComponentType<ButtonSpecProps & { children?: ReactNode; "aria-label"?: string }>;
 
@@ -365,6 +366,149 @@ export function FieldShowcase({ field: f }: { field: FieldModule }) {
   );
 }
 
+type SelectModule = typeof import("@hyle-ui/react/panda/components/select/select");
+
+const FRUITS = [
+  { value: "apple", label: "Apple" },
+  { value: "banana", label: "Banana" },
+  { value: "cherry", label: "Cherry", disabled: true },
+  { value: "grape", label: "Grape" },
+];
+
+/**
+ * Live selects, plus open ones (every size) next to Park's markup for `compareWithPark`. Those
+ * are laid out but not visible, and fixed so their highlighted item never scrolls the page.
+ */
+export function SelectShowcase({ select: s }: { select: SelectModule }) {
+  const park = (key: string) => ({ "data-compare": `select-${key}`, "data-engine": "park" });
+  const variants = [
+    ...SELECT_SIZES.map((size) => ({ variant: "outline" as const, size })),
+    { variant: "ghost" as const, size: "md" as const },
+  ];
+  return (
+    <div style={{ marginTop: 32 }}>
+      <div style={{ display: "flex", gap: 24, flexWrap: "wrap" }}>
+        <div style={{ width: 200 }}>
+          <s.Select label="Fruit" placeholder="Pick a fruit" name="fruit" options={FRUITS} />
+        </div>
+        <div style={{ width: 200 }}>
+          <s.Select label="Several" multiple defaultValue={["apple", "grape"]} options={FRUITS} />
+        </div>
+        <div style={{ width: 200 }}>
+          <s.Select label="Ghost" variant="ghost" defaultValue="banana" options={FRUITS} />
+        </div>
+        <div style={{ width: 200 }}>
+          <s.Select label="Disabled" disabled defaultValue="apple" options={FRUITS} />
+        </div>
+        <div style={{ width: 200 }}>
+          <s.SelectRoot defaultValue="carrot">
+            <s.SelectLabel>Groups</s.SelectLabel>
+            <s.SelectTrigger>
+              <s.SelectValueText placeholder="Pick one" />
+              <s.SelectIndicator />
+            </s.SelectTrigger>
+            <s.SelectContent>
+              <s.SelectItemGroup>
+                <s.SelectItemGroupLabel>Fruits</s.SelectItemGroupLabel>
+                <s.SelectItem value="apple">
+                  <s.SelectItemText>Apple</s.SelectItemText>
+                  <s.SelectItemIndicator />
+                </s.SelectItem>
+              </s.SelectItemGroup>
+              <s.SelectItemGroup>
+                <s.SelectItemGroupLabel>Vegetables</s.SelectItemGroupLabel>
+                <s.SelectItem value="carrot">
+                  <s.SelectItemText>Carrot</s.SelectItemText>
+                  <s.SelectItemIndicator />
+                </s.SelectItem>
+              </s.SelectItemGroup>
+            </s.SelectContent>
+            <s.SelectClearTrigger style={{ position: "absolute", right: 0, top: 2 }} />
+          </s.SelectRoot>
+        </div>
+      </div>
+      <div style={{ visibility: "hidden", position: "fixed", top: 0, left: 0 }}>
+        {variants.map(({ variant, size }) => {
+          const id = `${variant}-${size}`;
+          return (
+            <div key={id} style={{ width: 240 }}>
+              <div data-showcase={`select-${id}`}>
+                <s.SelectRoot open variant={variant} size={size} defaultValue="apple">
+                  <s.SelectLabel>Label</s.SelectLabel>
+                  <s.SelectTrigger>
+                    <s.SelectValueText />
+                    <s.SelectIndicator />
+                  </s.SelectTrigger>
+                  <s.SelectContent portal={false}>
+                    <s.SelectItemGroupLabel>Fruits</s.SelectItemGroupLabel>
+                    {FRUITS.map((fruit) => (
+                      <s.SelectItem
+                        key={fruit.value}
+                        value={fruit.value}
+                        disabled={fruit.disabled ?? false}
+                      >
+                        <s.SelectItemText>{fruit.label}</s.SelectItemText>
+                        <s.SelectItemIndicator />
+                      </s.SelectItem>
+                    ))}
+                  </s.SelectContent>
+                </s.SelectRoot>
+              </div>
+              <div className="select__root" {...park(`${id}-root`)}>
+                {/* oxlint-disable-next-line jsx-a11y/label-has-associated-control -- style reference */}
+                <label
+                  className={`select__label select__label--size_${size}`}
+                  {...park(`${id}-label`)}
+                >
+                  Label
+                </label>
+                <button
+                  type="button"
+                  className={`select__trigger select__trigger--variant_${variant} select__trigger--size_${size}`}
+                  {...park(`${id}-trigger`)}
+                >
+                  Apple <Icon />
+                </button>
+                <div>
+                  <div
+                    className={`select__content select__content--size_${size}`}
+                    data-state="open"
+                    {...park(`${id}-content`)}
+                  >
+                    <div>
+                      <div
+                        className={`select__itemGroupLabel select__itemGroupLabel--size_${size}`}
+                        {...park(`${id}-group-label`)}
+                      >
+                        Fruits
+                      </div>
+                      {FRUITS.map((fruit) => (
+                        <div
+                          key={fruit.value}
+                          className={`select__item select__item--size_${size}`}
+                          {...park(`${id}-item-${fruit.value}`)}
+                        >
+                          <span>{fruit.label}</span>
+                          <span
+                            className={`select__itemIndicator select__itemIndicator--size_${size}`}
+                            {...park(`${id}-indicator-${fruit.value}`)}
+                          >
+                            <Icon />
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 type DatePickerModule = typeof import("@hyle-ui/react/panda/components/date-picker");
 
 const ChevronLeft = () => (
@@ -608,8 +752,14 @@ const SKIP: Record<string, string[]> = {
   "dp-day-outside": ["color", "border-top-color", "outline-color"],
 };
 
+/** The box is split like the date picker's: Kenos' element around it has the z-index. */
+const SELECT_CONTENT = /^select-.*-content$/;
+
 function expectedHyle(key: string, prop: string, state: string, park: string): string | null {
   if (SKIP[key]?.includes(prop)) return null;
+  if (prop === "z-index" && SELECT_CONTENT.test(key)) return null;
+  // Hylē's root contains the hidden native select; the reference's root also holds its list.
+  if (/^select-.*-root$/.test(key) && (prop === "position" || prop === "height")) return null;
   // The date picker reference has other contents (one input, a short month name).
   if (prop === "width" && key.startsWith("dp-")) return null;
   if (!PRESSABLE.test(key)) return park;
@@ -647,7 +797,26 @@ for (const part of ["backdrop", "positioner", "content", "title", "description",
     `dialog-${part}`,
     `[data-showcase="dialog"] [data-scope="dialog"][data-part="${part}"]`,
   ]);
-const DAY_ATTRIBUTES = [
+/** Select parts, found by Kenos' markers inside each open comparison select. */
+for (const id of [...SELECT_SIZES.map((size) => `outline-${size}`), "ghost-md"]) {
+  const inside = `[data-showcase="select-${id}"]`;
+  HYLE_TARGETS.push(
+    [`select-${id}-root`, `${inside} > div`],
+    [`select-${id}-label`, `${inside} [data-kenos="select-label"]`],
+    [`select-${id}-trigger`, `${inside} [data-kenos="select-trigger"]`],
+    [`select-${id}-content`, `${inside} [data-kenos="select-content"] > div`],
+    [`select-${id}-group-label`, `${inside} [data-kenos="select-group-label"]`],
+  );
+  FRUITS.forEach(({ value }, index) => {
+    const item = `${inside} [data-kenos="select-item"]:nth-of-type(${index + 1})`;
+    HYLE_TARGETS.push(
+      [`select-${id}-item-${value}`, item],
+      [`select-${id}-indicator-${value}`, `${item} [data-kenos="select-item-indicator"]`],
+    );
+  });
+}
+const MIRRORED_ATTRIBUTES = [
+  "data-highlighted",
   "data-selected",
   "data-in-range",
   "data-today",
@@ -655,7 +824,7 @@ const DAY_ATTRIBUTES = [
   "data-outside-month",
 ];
 
-/** Tag the Hylē twins, and give each Park day the same data attributes as its Hylē twin. */
+/** Tag the Hylē twins, and give each Park day or item the same data attributes as its Hylē twin. */
 function tagHyleTargets() {
   for (const [key, selector] of HYLE_TARGETS) {
     const hyle = document.querySelector(selector);
@@ -663,8 +832,8 @@ function tagHyleTargets() {
     if (!hyle || !park) continue;
     hyle.setAttribute("data-engine", "hyle");
     hyle.setAttribute("data-compare", key);
-    if (!key.startsWith("dp-day-")) continue;
-    for (const a of DAY_ATTRIBUTES) {
+    if (!/^(dp-day|select-.*-item)-/.test(key)) continue;
+    for (const a of MIRRORED_ATTRIBUTES) {
       if (hyle.hasAttribute(a)) park.setAttribute(a, "");
       else park.removeAttribute(a);
     }

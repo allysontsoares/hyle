@@ -10,6 +10,7 @@ import * as card from "@hyle-ui/react/tailwind/components/card";
 import * as dp from "@hyle-ui/react/tailwind/components/date-picker";
 import * as dialog from "@hyle-ui/react/tailwind/components/dialog";
 import * as field from "@hyle-ui/react/tailwind/components/field";
+import * as select from "@hyle-ui/react/tailwind/components/select";
 
 import {
   BadgeShowcase,
@@ -18,6 +19,7 @@ import {
   DatePickerShowcase,
   DialogShowcase,
   FieldShowcase,
+  SelectShowcase,
 } from "./showcase";
 
 const SURFACES = ["canvas", "default", "subtle", "muted", "emphasized"] as const;
@@ -56,6 +58,7 @@ export default function App() {
       <CardShowcase card={card} Button={Button} />
       <DialogShowcase dialog={dialog} Button={Button} />
       <FieldShowcase field={field} />
+      <SelectShowcase select={select} />
       <DatePickerShowcase dp={dp} />
     </main>
   );
