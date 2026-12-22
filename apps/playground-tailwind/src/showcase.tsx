@@ -6,6 +6,8 @@
 import { useState, type ComponentType, type ReactNode } from "react";
 
 import "@hyle-ui/react/shared/tokens/__fixtures__/park-recipes.css";
+import { BADGE_SIZES, BADGE_VARIANTS } from "@hyle-ui/react/shared/spec/badge.spec";
+import type { BadgeSpecProps } from "@hyle-ui/react/shared/spec/badge.spec";
 import { BUTTON_SIZES, BUTTON_VARIANTS } from "@hyle-ui/react/shared/spec/button.spec";
 import type { ButtonSpecProps } from "@hyle-ui/react/shared/spec/button.spec";
 import { FORM_LABEL_SIZES, TEXTAREA_SIZES } from "@hyle-ui/react/shared/spec/field.spec";
@@ -93,6 +95,46 @@ export function ButtonShowcase({
               Disabled
             </Button>
           </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** Every badge next to Park's, then the solid one in a few palettes. */
+export function BadgeShowcase({
+  Badge,
+}: {
+  Badge: ComponentType<BadgeSpecProps & { children?: ReactNode }>;
+}) {
+  return (
+    <div data-showcase="badge" style={{ display: "grid", gap: 16, marginTop: 32 }}>
+      {BADGE_VARIANTS.map((variant) => (
+        <div key={variant} style={row}>
+          {BADGE_SIZES.map((size) => {
+            const key = `badge-${variant}-${size}`;
+            return (
+              <span key={size} style={pair}>
+                <span
+                  data-compare={key}
+                  data-engine="park"
+                  className={`badge badge--variant_${variant} badge--size_${size}`}
+                >
+                  <Icon /> Badge
+                </span>
+                <Badge data-compare={key} data-engine="hyle" variant={variant} size={size}>
+                  <Icon /> Badge
+                </Badge>
+              </span>
+            );
+          })}
+        </div>
+      ))}
+      <div style={row}>
+        {(["accent", "gray", "red", "green", "amber"] as const).map((palette) => (
+          <Badge key={palette} variant="solid" colorPalette={palette}>
+            {palette}
+          </Badge>
         ))}
       </div>
     </div>
@@ -486,7 +528,11 @@ function styleOf(el: Element): Record<string, string> {
   const svgStyle = svg ? getComputedStyle(svg) : null;
   return {
     ...Object.fromEntries(PROPS.map((p) => [p, own.getPropertyValue(p)])),
-    ...(svgStyle && { "svg width": svgStyle.width, "svg height": svgStyle.height }),
+    ...(svgStyle && {
+      "svg width": svgStyle.width,
+      "svg height": svgStyle.height,
+      "svg color": svgStyle.color,
+    }),
   };
 }
 
