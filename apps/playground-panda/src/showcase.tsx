@@ -10,6 +10,7 @@ import { BADGE_SIZES, BADGE_VARIANTS } from "@hyle-ui/react/shared/spec/badge.sp
 import type { BadgeSpecProps } from "@hyle-ui/react/shared/spec/badge.spec";
 import { BUTTON_SIZES, BUTTON_VARIANTS } from "@hyle-ui/react/shared/spec/button.spec";
 import type { ButtonSpecProps } from "@hyle-ui/react/shared/spec/button.spec";
+import { COMBOBOX_SIZES } from "@hyle-ui/react/shared/spec/combobox.spec";
 import { FORM_LABEL_SIZES, TEXTAREA_SIZES } from "@hyle-ui/react/shared/spec/field.spec";
 import { INPUT_SIZES } from "@hyle-ui/react/shared/spec/input.spec";
 import { SELECT_SIZES } from "@hyle-ui/react/shared/spec/select.spec";
@@ -509,6 +510,159 @@ export function SelectShowcase({ select: s }: { select: SelectModule }) {
   );
 }
 
+type ComboboxModule = typeof import("@hyle-ui/react/panda/components/combobox/combobox");
+
+/** Live comboboxes, plus open ones next to Park's markup, hidden like the selects above. */
+export function ComboboxShowcase({ combobox: c }: { combobox: ComboboxModule }) {
+  const park = (key: string) => ({ "data-compare": `combobox-${key}`, "data-engine": "park" });
+  const item = (value: string, label: string) => (
+    <c.ComboboxItem value={value}>
+      <c.ComboboxItemText>{label}</c.ComboboxItemText>
+      <c.ComboboxItemIndicator />
+    </c.ComboboxItem>
+  );
+  return (
+    <div style={{ marginTop: 32 }}>
+      <div style={{ display: "flex", gap: 24, flexWrap: "wrap" }}>
+        <div style={{ width: 200 }}>
+          <c.Combobox
+            label="Fruit"
+            placeholder="Search fruits"
+            name="fruit-search"
+            emptyText="No fruit found"
+            options={FRUITS}
+          />
+        </div>
+        <div style={{ width: 200 }}>
+          <c.Combobox label="With a value" defaultValue="banana" options={FRUITS} />
+        </div>
+        <div style={{ width: 200 }}>
+          <c.Combobox label="Disabled" disabled defaultValue="apple" options={FRUITS} />
+        </div>
+        <div style={{ width: 200, position: "relative" }}>
+          <c.ComboboxRoot>
+            <c.ComboboxLabel>Groups</c.ComboboxLabel>
+            <c.ComboboxControl>
+              <c.ComboboxInput placeholder="Search food" />
+              <c.ComboboxTrigger />
+            </c.ComboboxControl>
+            <c.ComboboxContent>
+              <c.ComboboxEmpty />
+              <c.ComboboxList>
+                <c.ComboboxItemGroup>
+                  <c.ComboboxItemGroupLabel>Fruits</c.ComboboxItemGroupLabel>
+                  {item("apple", "Apple")}
+                </c.ComboboxItemGroup>
+                <c.ComboboxItemGroup>
+                  <c.ComboboxItemGroupLabel>Vegetables</c.ComboboxItemGroupLabel>
+                  {item("carrot", "Carrot")}
+                </c.ComboboxItemGroup>
+              </c.ComboboxList>
+            </c.ComboboxContent>
+            <c.ComboboxClearTrigger style={{ position: "absolute", right: 0, top: 2 }} />
+          </c.ComboboxRoot>
+        </div>
+      </div>
+      <div style={{ visibility: "hidden", position: "fixed", top: 0, left: 0 }}>
+        {COMBOBOX_SIZES.map((size) => (
+          <div key={size} style={{ width: 240 }}>
+            <div data-showcase={`combobox-${size}`}>
+              <c.ComboboxRoot
+                open
+                size={size}
+                defaultValue="apple"
+                items={{ apple: "Apple" }}
+                filter={() => true}
+              >
+                <c.ComboboxLabel>Label</c.ComboboxLabel>
+                <c.ComboboxControl>
+                  <c.ComboboxInput />
+                  <c.ComboboxTrigger />
+                </c.ComboboxControl>
+                <c.ComboboxContent portal={false}>
+                  <c.ComboboxList>
+                    <c.ComboboxItemGroupLabel>Fruits</c.ComboboxItemGroupLabel>
+                    {FRUITS.map((fruit) => (
+                      <c.ComboboxItem
+                        key={fruit.value}
+                        value={fruit.value}
+                        disabled={fruit.disabled ?? false}
+                      >
+                        <c.ComboboxItemText>{fruit.label}</c.ComboboxItemText>
+                        <c.ComboboxItemIndicator />
+                      </c.ComboboxItem>
+                    ))}
+                  </c.ComboboxList>
+                </c.ComboboxContent>
+              </c.ComboboxRoot>
+            </div>
+            <div className="combobox__root" {...park(`${size}-root`)}>
+              {/* oxlint-disable-next-line jsx-a11y/label-has-associated-control -- style reference */}
+              <label
+                className={`combobox__label combobox__label--size_${size}`}
+                {...park(`${size}-label`)}
+              >
+                Label
+              </label>
+              <div className="combobox__control" {...park(`${size}-control`)}>
+                <input
+                  aria-label={`Park combobox ${size}`}
+                  className={`input input--size_${size}`}
+                  {...park(`${size}-input`)}
+                />
+                <button
+                  type="button"
+                  aria-label="Open"
+                  className={`iconButton iconButton--variant_link iconButton--size_xs combobox__trigger combobox__trigger--size_${size}`}
+                  {...park(`${size}-trigger`)}
+                >
+                  <Icon />
+                </button>
+              </div>
+              {/* Park's recipe has no palette of its own: it takes the page's, here accent. */}
+              <div
+                style={{
+                  ["--colors-color-palette-default" as string]: "var(--colors-accent-default)",
+                }}
+              >
+                <div
+                  className={`combobox__content combobox__content--size_${size}`}
+                  data-state="open"
+                  {...park(`${size}-content`)}
+                >
+                  <div>
+                    <div
+                      className={`combobox__itemGroupLabel combobox__itemGroupLabel--size_${size}`}
+                      {...park(`${size}-group-label`)}
+                    >
+                      Fruits
+                    </div>
+                    {FRUITS.map((fruit) => (
+                      <div
+                        key={fruit.value}
+                        className={`combobox__item combobox__item--size_${size}`}
+                        {...park(`${size}-item-${fruit.value}`)}
+                      >
+                        <span>{fruit.label}</span>
+                        <span
+                          className={`combobox__itemIndicator combobox__itemIndicator--size_${size}`}
+                          {...park(`${size}-indicator-${fruit.value}`)}
+                        >
+                          <Icon />
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 type DatePickerModule = typeof import("@hyle-ui/react/panda/components/date-picker");
 
 const ChevronLeft = () => (
@@ -725,7 +879,8 @@ const STATES: Record<string, string[]> = {
 };
 
 /** Hylē parts built on buttons: they shrink while pressed. */
-const PRESSABLE = /^(button|icon-button|dialog-close|dp-(prev|next|view-trigger|trigger|day))/;
+const PRESSABLE =
+  /^(button|icon-button|dialog-close|combobox-.*-trigger|dp-(prev|next|view-trigger|trigger|day))/;
 
 /**
  * What Park's twin should look like in Hylē, or null to skip the property. Deliberate changes:
@@ -753,12 +908,13 @@ const SKIP: Record<string, string[]> = {
 };
 
 /** The box is split like the date picker's: Kenos' element around it has the z-index. */
-const SELECT_CONTENT = /^select-.*-content$/;
+const LIST_CONTENT = /^(select|combobox)-.*-content$/;
 
 function expectedHyle(key: string, prop: string, state: string, park: string): string | null {
   if (SKIP[key]?.includes(prop)) return null;
-  if (prop === "z-index" && SELECT_CONTENT.test(key)) return null;
+  if (prop === "z-index" && LIST_CONTENT.test(key)) return null;
   // Hylē's root contains the hidden native select; the reference's root also holds its list.
+  if (prop === "height" && /^combobox-.*-root$/.test(key)) return null;
   if (/^select-.*-root$/.test(key) && (prop === "position" || prop === "height")) return null;
   // The date picker reference has other contents (one input, a short month name).
   if (prop === "width" && key.startsWith("dp-")) return null;
@@ -815,6 +971,26 @@ for (const id of [...SELECT_SIZES.map((size) => `outline-${size}`), "ghost-md"])
     );
   });
 }
+/** Combobox parts, likewise. */
+for (const size of COMBOBOX_SIZES) {
+  const inside = `[data-showcase="combobox-${size}"]`;
+  HYLE_TARGETS.push(
+    [`combobox-${size}-root`, `${inside} > div`],
+    [`combobox-${size}-label`, `${inside} [data-kenos="combobox-label"]`],
+    [`combobox-${size}-control`, `${inside} div:has(> [data-kenos="combobox-input"])`],
+    [`combobox-${size}-input`, `${inside} [data-kenos="combobox-input"]`],
+    [`combobox-${size}-trigger`, `${inside} [data-kenos="combobox-trigger"]`],
+    [`combobox-${size}-content`, `${inside} [data-kenos="combobox-content"] > div`],
+    [`combobox-${size}-group-label`, `${inside} [data-kenos="combobox-list"] > div`],
+  );
+  FRUITS.forEach(({ value }, index) => {
+    const item = `${inside} [data-kenos="combobox-item"]:nth-of-type(${index + 1})`;
+    HYLE_TARGETS.push(
+      [`combobox-${size}-item-${value}`, item],
+      [`combobox-${size}-indicator-${value}`, `${item} [data-kenos="combobox-item-indicator"]`],
+    );
+  });
+}
 const MIRRORED_ATTRIBUTES = [
   "data-highlighted",
   "data-selected",
@@ -832,7 +1008,7 @@ function tagHyleTargets() {
     if (!hyle || !park) continue;
     hyle.setAttribute("data-engine", "hyle");
     hyle.setAttribute("data-compare", key);
-    if (!/^(dp-day|select-.*-item)-/.test(key)) continue;
+    if (!/^(dp-day|(select|combobox)-.*-item)-/.test(key)) continue;
     for (const a of MIRRORED_ATTRIBUTES) {
       if (hyle.hasAttribute(a)) park.setAttribute(a, "");
       else park.removeAttribute(a);

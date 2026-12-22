@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { Badge } from "@hyle-ui/react/tailwind/components/badge";
 import { Button, IconButton } from "@hyle-ui/react/tailwind/components/button";
 import * as card from "@hyle-ui/react/tailwind/components/card";
+import * as combobox from "@hyle-ui/react/tailwind/components/combobox";
 import * as dp from "@hyle-ui/react/tailwind/components/date-picker";
 import * as dialog from "@hyle-ui/react/tailwind/components/dialog";
 import * as field from "@hyle-ui/react/tailwind/components/field";
@@ -16,6 +17,7 @@ import {
   BadgeShowcase,
   ButtonShowcase,
   CardShowcase,
+  ComboboxShowcase,
   DatePickerShowcase,
   DialogShowcase,
   FieldShowcase,
@@ -59,6 +61,7 @@ export default function App() {
       <DialogShowcase dialog={dialog} Button={Button} />
       <FieldShowcase field={field} />
       <SelectShowcase select={select} />
+      <ComboboxShowcase combobox={combobox} />
       <DatePickerShowcase dp={dp} />
     </main>
   );
