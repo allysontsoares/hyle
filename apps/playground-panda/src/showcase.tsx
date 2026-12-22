@@ -200,6 +200,83 @@ export function CardShowcase({ card: c, Button }: { card: CardModule; Button: Bu
   );
 }
 
+type DialogModule = typeof import("@hyle-ui/react/panda/components/dialog/dialog");
+
+/**
+ * A live dialog, plus an open one next to Park's markup for `compareWithPark`. Those two would
+ * cover the page, so they are laid out but not visible.
+ */
+export function DialogShowcase({
+  dialog: d,
+  Button,
+}: {
+  dialog: DialogModule;
+  Button: ButtonLike;
+}) {
+  const park = (key: string) => ({ "data-compare": `dialog-${key}`, "data-engine": "park" });
+  return (
+    <div style={{ marginTop: 32 }}>
+      <d.Dialog>
+        <d.DialogTrigger>Open dialog</d.DialogTrigger>
+        <d.DialogContent>
+          <div style={{ display: "grid", gap: 32, padding: 24 }}>
+            <div style={{ display: "grid", gap: 4 }}>
+              <d.DialogTitle>Delete project</d.DialogTitle>
+              <d.DialogDescription>This cannot be undone.</d.DialogDescription>
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+              <d.DialogCloseTrigger asChild>
+                <Button variant="outline">Cancel</Button>
+              </d.DialogCloseTrigger>
+              <Button>Delete</Button>
+            </div>
+          </div>
+          <d.DialogCloseTrigger />
+        </d.DialogContent>
+      </d.Dialog>
+      <div style={{ visibility: "hidden", position: "absolute" }}>
+        <div data-showcase="dialog">
+          <d.Dialog
+            defaultOpen
+            modal={false}
+            trapFocus={false}
+            preventScroll={false}
+            closeOnEscape={false}
+            closeOnInteractOutside={false}
+            initialFocusEl={() => false}
+          >
+            <d.DialogContent portal={false}>
+              <d.DialogTitle>Title</d.DialogTitle>
+              <d.DialogDescription>Description</d.DialogDescription>
+              <d.DialogCloseTrigger />
+            </d.DialogContent>
+          </d.Dialog>
+        </div>
+        <div className="dialog__backdrop" data-state="open" {...park("backdrop")} />
+        <div className="dialog__positioner" {...park("positioner")}>
+          <div className="dialog__content" data-state="open" {...park("content")}>
+            <h2 className="dialog__title" {...park("title")}>
+              Title
+            </h2>
+            <div className="dialog__description" {...park("description")}>
+              Description
+            </div>
+            <button
+              type="button"
+              aria-label="Close"
+              className="iconButton iconButton--variant_ghost iconButton--size_sm"
+              style={{ position: "absolute", top: 8, right: 8 }}
+              {...park("close-trigger")}
+            >
+              <Icon />
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 type FieldModule = typeof import("@hyle-ui/react/panda/components/field/field");
 
 /** Live fields in each state, then every label, input and textarea size next to Park's. */
@@ -444,6 +521,11 @@ export function DatePickerShowcase({ dp }: { dp: DatePickerModule }) {
 const PROPS = [
   "display",
   "position",
+  "z-index",
+  "backdrop-filter",
+  "animation-name",
+  "animation-duration",
+  "animation-timing-function",
   "overflow-x",
   "flex-direction",
   "flex-grow",
@@ -499,7 +581,7 @@ const STATES: Record<string, string[]> = {
 };
 
 /** Hylē parts built on buttons: they shrink while pressed. */
-const PRESSABLE = /^(button|icon-button|dp-(prev|next|view-trigger|trigger|day))/;
+const PRESSABLE = /^(button|icon-button|dialog-close|dp-(prev|next|view-trigger|trigger|day))/;
 
 /**
  * What Park's twin should look like in Hylē, or null to skip the property. Deliberate changes:
@@ -513,7 +595,15 @@ const PRESSABLE = /^(button|icon-button|dp-(prev|next|view-trigger|trigger|day))
 const SKIP: Record<string, string[]> = {
   "dp-input": ["display", "align-items", "overflow-x"],
   // Same box, different parent: computed `min-width` reads `auto` only for flex items.
-  "dp-content": ["height", "min-width"],
+  // Hylē splits it: Kenos' element has the z-index, and the box fades in on mount.
+  "dp-content": [
+    "height",
+    "min-width",
+    "z-index",
+    "animation-name",
+    "animation-duration",
+    "animation-timing-function",
+  ],
   "dp-table": ["height"],
   "dp-day-outside": ["color", "border-top-color", "outline-color"],
 };
@@ -551,6 +641,12 @@ const HYLE_TARGETS: [key: string, selector: string][] = [
   ["dp-day-middle", `${DAY}[data-in-range]:not([data-selected])`],
   ["dp-day-outside", `${DAY}[data-outside-month]:not([data-selected], [data-in-range])`],
 ];
+/** Dialog parts, found by Ark's markers inside the open comparison dialog. */
+for (const part of ["backdrop", "positioner", "content", "title", "description", "close-trigger"])
+  HYLE_TARGETS.push([
+    `dialog-${part}`,
+    `[data-showcase="dialog"] [data-scope="dialog"][data-part="${part}"]`,
+  ]);
 const DAY_ATTRIBUTES = [
   "data-selected",
   "data-in-range",
