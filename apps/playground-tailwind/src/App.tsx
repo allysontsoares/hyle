@@ -6,8 +6,9 @@ import { useEffect, useState } from "react";
 
 import { Button, IconButton } from "@hyle-ui/react/tailwind/components/button";
 import * as dp from "@hyle-ui/react/tailwind/components/date-picker";
+import * as field from "@hyle-ui/react/tailwind/components/field";
 
-import { ButtonShowcase, DatePickerShowcase } from "./showcase";
+import { ButtonShowcase, DatePickerShowcase, FieldShowcase } from "./showcase";
 
 const SURFACES = ["canvas", "default", "subtle", "muted", "emphasized"] as const;
 
@@ -41,6 +42,7 @@ export default function App() {
         ))}
       </div>
       <ButtonShowcase Button={Button} IconButton={IconButton} />
+      <FieldShowcase field={field} />
       <DatePickerShowcase dp={dp} />
     </main>
   );

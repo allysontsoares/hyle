@@ -8,6 +8,8 @@ import { useState, type ComponentType, type ReactNode } from "react";
 import "@hyle-ui/react/shared/tokens/__fixtures__/park-recipes.css";
 import { BUTTON_SIZES, BUTTON_VARIANTS } from "@hyle-ui/react/shared/spec/button.spec";
 import type { ButtonSpecProps } from "@hyle-ui/react/shared/spec/button.spec";
+import { FORM_LABEL_SIZES, TEXTAREA_SIZES } from "@hyle-ui/react/shared/spec/field.spec";
+import { INPUT_SIZES } from "@hyle-ui/react/shared/spec/input.spec";
 
 type ButtonLike = ComponentType<ButtonSpecProps & { children?: ReactNode; "aria-label"?: string }>;
 
@@ -91,6 +93,94 @@ export function ButtonShowcase({
               Disabled
             </Button>
           </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+type FieldModule = typeof import("@hyle-ui/react/panda/components/field/field");
+
+/** Live fields in each state, then every label, input and textarea size next to Park's. */
+export function FieldShowcase({ field: f }: { field: FieldModule }) {
+  const twin = (key: string, engine: "park" | "hyle") => ({
+    "data-compare": key,
+    "data-engine": engine,
+  });
+  const columns = { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 } as const;
+  return (
+    <div style={{ display: "grid", gap: 24, marginTop: 32, maxWidth: 640 }}>
+      <div data-showcase="field" style={{ ...columns, gap: 24 }}>
+        <f.Field required>
+          <f.FieldLabel>
+            Name
+            <f.FieldRequiredIndicator />
+          </f.FieldLabel>
+          <f.FieldInput placeholder="Your name" />
+          <f.FieldHelperText>As it appears on your ID.</f.FieldHelperText>
+        </f.Field>
+        <f.Field invalid>
+          <f.FieldLabel>Email</f.FieldLabel>
+          <f.FieldInput defaultValue="not-an-email" />
+          <f.FieldErrorText>Enter a valid email.</f.FieldErrorText>
+        </f.Field>
+        <f.Field disabled>
+          <f.FieldLabel>Plan</f.FieldLabel>
+          <f.FieldInput defaultValue="Free" />
+          <f.FieldHelperText>Ask an admin to change it.</f.FieldHelperText>
+        </f.Field>
+        <f.Field invalid>
+          <f.FieldLabel>Notes</f.FieldLabel>
+          <f.FieldTextarea placeholder="Write something" />
+          <f.FieldErrorText>Notes are required.</f.FieldErrorText>
+        </f.Field>
+      </div>
+      <div style={columns}>
+        {FORM_LABEL_SIZES.map((size) => (
+          <f.Field key={size} style={{ display: "contents" }}>
+            {/* oxlint-disable-next-line jsx-a11y/label-has-associated-control -- style reference */}
+            <label
+              className={`formLabel formLabel--size_${size}`}
+              {...twin(`label-${size}`, "park")}
+            >
+              Label {size}
+            </label>
+            <f.FieldLabel size={size} {...twin(`label-${size}`, "hyle")}>
+              Label {size}
+            </f.FieldLabel>
+          </f.Field>
+        ))}
+        {INPUT_SIZES.map((size) => (
+          <f.Field key={size} style={{ display: "contents" }}>
+            <input
+              aria-label={`Park input ${size}`}
+              placeholder={size}
+              className={`input input--size_${size}`}
+              {...twin(`input-${size}`, "park")}
+            />
+            <f.FieldInput
+              aria-label={`Hylē input ${size}`}
+              placeholder={size}
+              size={size}
+              {...twin(`input-${size}`, "hyle")}
+            />
+          </f.Field>
+        ))}
+        {TEXTAREA_SIZES.map((size) => (
+          <f.Field key={size} style={{ display: "contents" }}>
+            <textarea
+              aria-label={`Park textarea ${size}`}
+              placeholder={size}
+              className={`textarea textarea--size_${size}`}
+              {...twin(`textarea-${size}`, "park")}
+            />
+            <f.FieldTextarea
+              aria-label={`Hylē textarea ${size}`}
+              placeholder={size}
+              size={size}
+              {...twin(`textarea-${size}`, "hyle")}
+            />
+          </f.Field>
         ))}
       </div>
     </div>
@@ -262,6 +352,9 @@ const PROPS = [
   "min-width",
   "padding-left",
   "padding-right",
+  "padding-top",
+  "padding-bottom",
+  "width",
   "column-gap",
   "font-size",
   "font-weight",
@@ -288,6 +381,7 @@ const PROPS = [
 const STATES: Record<string, string[]> = {
   rest: [],
   hover: ["data-hover"],
+  focus: ["data-focus"],
   focusVisible: ["data-focus-visible"],
   selected: ["data-selected"],
   selectedHover: ["data-selected", "data-hover"],
@@ -319,6 +413,8 @@ const SKIP: Record<string, string[]> = {
 
 function expectedHyle(key: string, prop: string, state: string, park: string): string | null {
   if (SKIP[key]?.includes(prop)) return null;
+  // The date picker reference has other contents (one input, a short month name).
+  if (prop === "width" && key.startsWith("dp-")) return null;
   if (!PRESSABLE.test(key)) return park;
   if (prop === "transition-property") return `${park}, scale`;
   if (prop === "scale" && state === "pressed") return "0.95";

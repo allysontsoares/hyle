@@ -1,7 +1,8 @@
 /**
  * Field — Ark `Field` anatomy. Park 0.20 has no field recipe: the label follows `formLabel`,
  * the controls follow `input` / `textarea`. Helper text, error text and the required
- * indicator have no Park recipe and are derived from the tokens.
+ * indicator have no Park recipe and are derived from the tokens, as are the red border and
+ * ring of an invalid control (Ark sets `data-invalid` on it).
  */
 import { defineSpec } from "./common";
 
