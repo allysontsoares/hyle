@@ -6,10 +6,17 @@ import { useEffect, useState } from "react";
 
 import { Badge } from "@hyle-ui/react/tailwind/components/badge";
 import { Button, IconButton } from "@hyle-ui/react/tailwind/components/button";
+import * as card from "@hyle-ui/react/tailwind/components/card";
 import * as dp from "@hyle-ui/react/tailwind/components/date-picker";
 import * as field from "@hyle-ui/react/tailwind/components/field";
 
-import { BadgeShowcase, ButtonShowcase, DatePickerShowcase, FieldShowcase } from "./showcase";
+import {
+  BadgeShowcase,
+  ButtonShowcase,
+  CardShowcase,
+  DatePickerShowcase,
+  FieldShowcase,
+} from "./showcase";
 
 const SURFACES = ["canvas", "default", "subtle", "muted", "emphasized"] as const;
 
@@ -44,6 +51,7 @@ export default function App() {
       </div>
       <ButtonShowcase Button={Button} IconButton={IconButton} />
       <BadgeShowcase Badge={Badge} />
+      <CardShowcase card={card} Button={Button} />
       <FieldShowcase field={field} />
       <DatePickerShowcase dp={dp} />
     </main>

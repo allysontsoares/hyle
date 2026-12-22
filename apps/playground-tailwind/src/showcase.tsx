@@ -141,6 +141,65 @@ export function BadgeShowcase({
   );
 }
 
+type CardModule = typeof import("@hyle-ui/react/panda/components/card/card");
+
+/** The same card twice: Park's classes on the left, Hylē on the right. */
+export function CardShowcase({ card: c, Button }: { card: CardModule; Button: ButtonLike }) {
+  const twin = (key: string, engine: "park" | "hyle") => ({
+    "data-compare": `card-${key}`,
+    "data-engine": engine,
+  });
+  const text = {
+    title: "Team",
+    description: "Invite people to your workspace.",
+    body: "Members can create and edit projects.",
+  };
+  const actions = (
+    <>
+      <Button variant="outline">Cancel</Button>
+      <span style={{ width: 12 }} />
+      <Button>Invite</Button>
+    </>
+  );
+  return (
+    <div
+      data-showcase="card"
+      style={{
+        display: "grid",
+        gridTemplateColumns: "1fr 1fr",
+        gap: 24,
+        marginTop: 32,
+        maxWidth: 800,
+      }}
+    >
+      <div className="card__root" {...twin("root", "park")}>
+        <div className="card__header" {...twin("header", "park")}>
+          <h3 className="card__title" {...twin("title", "park")}>
+            {text.title}
+          </h3>
+          <div className="card__description" {...twin("description", "park")}>
+            {text.description}
+          </div>
+        </div>
+        <div className="card__body" {...twin("body", "park")}>
+          {text.body}
+        </div>
+        <div className="card__footer" {...twin("footer", "park")}>
+          {actions}
+        </div>
+      </div>
+      <c.Card {...twin("root", "hyle")}>
+        <c.CardHeader {...twin("header", "hyle")}>
+          <c.CardTitle {...twin("title", "hyle")}>{text.title}</c.CardTitle>
+          <c.CardDescription {...twin("description", "hyle")}>{text.description}</c.CardDescription>
+        </c.CardHeader>
+        <c.CardBody {...twin("body", "hyle")}>{text.body}</c.CardBody>
+        <c.CardFooter {...twin("footer", "hyle")}>{actions}</c.CardFooter>
+      </c.Card>
+    </div>
+  );
+}
+
 type FieldModule = typeof import("@hyle-ui/react/panda/components/field/field");
 
 /** Live fields in each state, then every label, input and textarea size next to Park's. */
@@ -384,6 +443,11 @@ export function DatePickerShowcase({ dp }: { dp: DatePickerModule }) {
 
 const PROPS = [
   "display",
+  "position",
+  "overflow-x",
+  "flex-direction",
+  "flex-grow",
+  "flex-basis",
   "align-items",
   "justify-content",
   "vertical-align",
@@ -398,6 +462,7 @@ const PROPS = [
   "padding-bottom",
   "width",
   "column-gap",
+  "row-gap",
   "font-size",
   "font-weight",
   "line-height",
@@ -446,7 +511,7 @@ const PRESSABLE = /^(button|icon-button|dp-(prev|next|view-trigger|trigger|day))
  * days outside the month are faded on purpose (see `expectedHyle`).
  */
 const SKIP: Record<string, string[]> = {
-  "dp-input": ["display", "align-items"],
+  "dp-input": ["display", "align-items", "overflow-x"],
   // Same box, different parent: computed `min-width` reads `auto` only for flex items.
   "dp-content": ["height", "min-width"],
   "dp-table": ["height"],
