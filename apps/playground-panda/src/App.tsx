@@ -11,6 +11,7 @@ import * as combobox from "@hyle-ui/react/panda/components/combobox";
 import * as dp from "@hyle-ui/react/panda/components/date-picker";
 import * as dialog from "@hyle-ui/react/panda/components/dialog";
 import * as field from "@hyle-ui/react/panda/components/field";
+import * as scrollArea from "@hyle-ui/react/panda/components/scroll-area";
 import * as select from "@hyle-ui/react/panda/components/select";
 
 import {
@@ -21,6 +22,7 @@ import {
   DatePickerShowcase,
   DialogShowcase,
   FieldShowcase,
+  ScrollAreaShowcase,
   SelectShowcase,
 } from "./showcase";
 
@@ -83,6 +85,7 @@ export default function App() {
       <FieldShowcase field={field} />
       <SelectShowcase select={select} />
       <ComboboxShowcase combobox={combobox} />
+      <ScrollAreaShowcase scrollArea={scrollArea} />
       <DatePickerShowcase dp={dp} />
     </main>
   );

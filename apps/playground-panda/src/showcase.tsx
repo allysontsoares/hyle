@@ -663,6 +663,38 @@ export function ComboboxShowcase({ combobox: c }: { combobox: ComboboxModule }) 
   );
 }
 
+type ScrollAreaModule = typeof import("@hyle-ui/react/panda/components/scroll-area/scroll-area");
+
+/** One area per direction, one with `max-height` and one with nothing to scroll. No Park twin. */
+export function ScrollAreaShowcase({
+  scrollArea: { ScrollArea },
+}: {
+  scrollArea: ScrollAreaModule;
+}) {
+  const box = { border: "1px solid var(--colors-border-default)", borderRadius: 8, width: 200 };
+  const lines = (count: number) =>
+    Array.from({ length: count }, (_, i) => <p key={i}>Line {i + 1}</p>);
+  return (
+    <div data-showcase="scroll-area" style={{ ...row, alignItems: "flex-start", marginTop: 32 }}>
+      <ScrollArea style={{ ...box, height: 160 }}>
+        <div style={{ padding: 12 }}>{lines(20)}</div>
+      </ScrollArea>
+      <ScrollArea orientation="horizontal" style={box}>
+        <div style={{ padding: 12, width: 480 }}>A single line, wider than the box around it.</div>
+      </ScrollArea>
+      <ScrollArea orientation="both" style={{ ...box, height: 160 }}>
+        <div style={{ padding: 12, width: 480 }}>{lines(20)}</div>
+      </ScrollArea>
+      <ScrollArea style={{ ...box, maxHeight: 160 }}>
+        <div style={{ padding: 12 }}>{lines(20)}</div>
+      </ScrollArea>
+      <ScrollArea orientation="both" style={{ ...box, maxHeight: 160 }}>
+        <div style={{ padding: 12 }}>{lines(2)}</div>
+      </ScrollArea>
+    </div>
+  );
+}
+
 type DatePickerModule = typeof import("@hyle-ui/react/panda/components/date-picker");
 
 const ChevronLeft = () => (
