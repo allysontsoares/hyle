@@ -6,12 +6,6 @@ import type { InputSize } from "../../../shared/spec/input.spec";
 
 export type { InputSize };
 
-/** Focus ring; also used by composites whose focus sits on a child (`_focusWithin`). */
-export const inputFocusStyle: SystemStyleObject = {
-  boxShadow: "0 0 0 1px var(--colors-color-palette-default)",
-  borderColor: "colorPalette.default",
-};
-
 export const inputRecipe = cva({
   base: {
     colorPalette: "accent",
@@ -28,7 +22,10 @@ export const inputRecipe = cva({
     transitionProperty: "box-shadow, border-color",
     transitionTimingFunction: "default",
     _disabled: { opacity: 0.4, cursor: "not-allowed" },
-    _focus: inputFocusStyle,
+    _focus: {
+      boxShadow: "0 0 0 1px var(--colors-color-palette-default)",
+      borderColor: "colorPalette.default",
+    },
   },
   variants: {
     size: {

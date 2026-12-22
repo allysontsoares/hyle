@@ -6,7 +6,7 @@
 import { css } from "../../styled-system/css";
 
 import { buttonClassName, buttonRecipe, iconButtonRecipe } from "../button/button-recipe";
-import { inputFocusStyle, inputRecipe } from "../input/input-recipe";
+import { inputRecipe } from "../input/input-recipe";
 
 const IN_RANGE =
   "&:is(:in-range, [data-in-range]):not(:is(:disabled, [data-disabled]):is(:hover, [data-hover]))";
@@ -28,7 +28,25 @@ export const datePickerClasses = {
       display: "flex",
       alignItems: "center",
       cursor: "text",
-      _focusWithin: inputFocusStyle,
+      // Input's focus ring, written out: Panda does not extract styles imported from another file.
+      _focusWithin: {
+        boxShadow: "0 0 0 1px var(--colors-color-palette-default)",
+        borderColor: "colorPalette.default",
+      },
+      // Kenos sets width, padding and background inline on each segment, hence `!important`.
+      "& [data-segment]": {
+        borderRadius: "l1",
+        boxSizing: "content-box",
+        caretColor: "transparent",
+        paddingInline: "0.5 !important",
+        _selection: { background: "transparent" },
+      },
+      "& [data-segment]:focus": {
+        background: "colorPalette.default !important",
+        color: "colorPalette.fg",
+        "&::placeholder": { color: "colorPalette.fg" },
+      },
+      "& [data-separator]": { color: "fg.muted", userSelect: "none" },
     }),
   ),
   trigger: buttonClassName({ variant: "outline" }, iconButtonRecipe),

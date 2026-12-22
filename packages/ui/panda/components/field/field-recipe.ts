@@ -7,7 +7,7 @@ import { css, cva, type RecipeVariantProps } from "../../styled-system/css";
 import type { SystemStyleObject } from "../../styled-system/types";
 
 import type { FormLabelSize, TextareaSize } from "../../../shared/spec/field.spec";
-import { inputFocusStyle, inputRecipe, type InputRecipeProps } from "../input/input-recipe";
+import { inputRecipe, type InputRecipeProps } from "../input/input-recipe";
 
 export type { FormLabelSize, TextareaSize };
 
@@ -39,7 +39,11 @@ export const textareaRecipe = cva({
     transitionDuration: "normal",
     transitionProperty: "border-color, box-shadow",
     _disabled: { opacity: 0.4, cursor: "not-allowed" },
-    _focus: inputFocusStyle,
+    // Input's ring, written out: Panda does not extract styles imported from another file.
+    _focus: {
+      boxShadow: "0 0 0 1px var(--colors-color-palette-default)",
+      borderColor: "colorPalette.default",
+    },
   },
   variants: {
     size: {

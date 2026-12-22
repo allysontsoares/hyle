@@ -12,8 +12,15 @@ export const datePickerClasses = {
   control: "flex flex-row gap-2",
   /** Kenos' input is a group of segments: Park's input box, focused when a segment is. */
   input: inputVariants({
-    class:
+    class: [
       "flex items-center cursor-text focus-within:[box-shadow:0_0_0_1px_var(--colors-color-palette-default)] focus-within:border-palette-default",
+      // Kenos sets width, padding and background inline on each segment, hence `!`.
+      "[&_[data-segment]]:rounded-l1 [&_[data-segment]]:box-content [&_[data-segment]]:caret-transparent",
+      "[&_[data-segment]]:px-0.5! [&_[data-segment]::selection]:bg-transparent",
+      "[&_[data-segment]:focus]:bg-palette-default! [&_[data-segment]:focus]:text-palette-fg",
+      "[&_[data-segment]:focus::placeholder]:text-palette-fg",
+      "[&_[data-separator]]:text-fg-muted [&_[data-separator]]:select-none",
+    ],
   }),
   trigger: iconButtonVariants({ variant: "outline" }),
   /**
