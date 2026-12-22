@@ -13,6 +13,7 @@ import type { ButtonSpecProps } from "@hyle-ui/react/shared/spec/button.spec";
 import { COMBOBOX_SIZES } from "@hyle-ui/react/shared/spec/combobox.spec";
 import { FORM_LABEL_SIZES, TEXTAREA_SIZES } from "@hyle-ui/react/shared/spec/field.spec";
 import { INPUT_SIZES } from "@hyle-ui/react/shared/spec/input.spec";
+import { MENU_SIZES } from "@hyle-ui/react/shared/spec/menu.spec";
 import { SELECT_SIZES } from "@hyle-ui/react/shared/spec/select.spec";
 
 type ButtonLike = ComponentType<ButtonSpecProps & { children?: ReactNode; "aria-label"?: string }>;
@@ -697,6 +698,134 @@ export function ScrollAreaShowcase({
 
 type DatePickerModule = typeof import("@hyle-ui/react/panda/components/date-picker");
 
+type MenuModule = typeof import("@hyle-ui/react/panda/components/menu/menu");
+
+/** A live menu with every part, then an open one per size next to Park's markup, hidden. */
+export function MenuShowcase({
+  menu: m,
+  IconButton,
+}: {
+  menu: MenuModule;
+  IconButton: ButtonLike;
+}) {
+  const [last, setLast] = useState("none");
+  const park = (key: string) => ({ "data-compare": `menu-${key}`, "data-engine": "park" });
+  const pick = (action: string) => ({ onSelect: () => setLast(action) });
+  const items = (
+    <>
+      <m.MenuItem {...pick("details")}>
+        <Icon /> Details
+      </m.MenuItem>
+      <m.MenuItem disabled {...pick("archive")}>
+        <Icon /> Archive
+      </m.MenuItem>
+      <m.MenuSeparator />
+      <m.MenuBranch>
+        <m.MenuBranchTrigger>
+          <Icon /> Print
+        </m.MenuBranchTrigger>
+        <m.MenuBranchContent>
+          <m.MenuItem {...pick("full report")}>Full report</m.MenuItem>
+          <m.MenuItem {...pick("summary")}>Summary</m.MenuItem>
+          <m.MenuBranch>
+            <m.MenuBranchTrigger>Labels</m.MenuBranchTrigger>
+            <m.MenuBranchContent>
+              <m.MenuItem {...pick("small label")}>Small</m.MenuItem>
+              <m.MenuItem {...pick("large label")}>Large</m.MenuItem>
+            </m.MenuBranchContent>
+          </m.MenuBranch>
+        </m.MenuBranchContent>
+      </m.MenuBranch>
+      <m.MenuBranch group defaultOpen>
+        <m.MenuBranchTrigger>Status</m.MenuBranchTrigger>
+        <m.MenuBranchContent>
+          <m.MenuItem {...pick("pending")}>Pending</m.MenuItem>
+          <m.MenuItem {...pick("done")}>Done</m.MenuItem>
+        </m.MenuBranchContent>
+      </m.MenuBranch>
+      <m.MenuSeparator />
+      <m.MenuItem danger {...pick("delete")}>
+        <Icon /> Delete
+      </m.MenuItem>
+    </>
+  );
+  return (
+    <div style={{ ...row, marginTop: 32 }} data-showcase="menu">
+      <m.Menu>
+        <m.MenuTrigger variant="outline">Actions</m.MenuTrigger>
+        <m.MenuContent>{items}</m.MenuContent>
+      </m.Menu>
+      <m.Menu size="sm" positioning={{ placement: "bottom-end" }}>
+        <m.MenuTrigger asChild>
+          <IconButton variant="ghost" aria-label="More actions">
+            <Icon />
+          </IconButton>
+        </m.MenuTrigger>
+        <m.MenuContent>{items}</m.MenuContent>
+      </m.Menu>
+      <span>Last action: {last}</span>
+      <div style={{ visibility: "hidden", position: "fixed", top: 0 }}>
+        {MENU_SIZES.map((size) => (
+          <div key={size} style={{ position: "relative" }}>
+            <div data-showcase={`menu-${size}`}>
+              <m.Menu open size={size}>
+                <m.MenuContent portal={false}>
+                  <m.MenuItem value="item">
+                    <Icon /> Item
+                  </m.MenuItem>
+                  <m.MenuItemGroup>
+                    <m.MenuItemGroupLabel>Group</m.MenuItemGroupLabel>
+                    <m.MenuItem danger>Danger</m.MenuItem>
+                  </m.MenuItemGroup>
+                  <m.MenuSeparator />
+                  <m.MenuBranch defaultOpen>
+                    <m.MenuBranchTrigger>Branch</m.MenuBranchTrigger>
+                    <m.MenuBranchContent>
+                      <m.MenuItem>Child</m.MenuItem>
+                    </m.MenuBranchContent>
+                  </m.MenuBranch>
+                  <m.MenuBranch group>
+                    <m.MenuBranchTrigger>Section</m.MenuBranchTrigger>
+                    <m.MenuBranchContent>
+                      <m.MenuItem>Child</m.MenuItem>
+                    </m.MenuBranchContent>
+                  </m.MenuBranch>
+                </m.MenuContent>
+              </m.Menu>
+            </div>
+            <div
+              className={`menu__content menu__content--size_${size}`}
+              data-state="open"
+              {...park(`${size}-content`)}
+            >
+              <div className={`menu__item menu__item--size_${size}`} {...park(`${size}-item`)}>
+                <Icon /> Item
+              </div>
+              <div
+                className={`menu__itemGroup menu__itemGroup--size_${size}`}
+                {...park(`${size}-group`)}
+              >
+                <div
+                  className={`menu__itemGroupLabel menu__itemGroupLabel--size_${size}`}
+                  {...park(`${size}-group-label`)}
+                >
+                  Group
+                </div>
+              </div>
+              <div
+                className={`menu__triggerItem menu__triggerItem--size_${size}`}
+                {...park(`${size}-trigger-item`)}
+              >
+                Branch <Icon />
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 const ChevronLeft = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
     <path d="m15 18-6-6 6-6" />
@@ -942,7 +1071,24 @@ const SKIP: Record<string, string[]> = {
 /** The box is split like the date picker's: Kenos' element around it has the z-index. */
 const LIST_CONTENT = /^(select|combobox)-.*-content$/;
 
+/**
+ * Hylē's menu: rows get a gap and a disabled look, the branch row is semibold and tinted while
+ * open. The box fits its items (Park: `100% + 2rem`), sets the text color, and its list has the gap.
+ */
+const MENU_CHANGES: [key: RegExp, props: string[]][] = [
+  [/-content$/, ["width", "height", "min-width", "column-gap", "row-gap", "color"]],
+  [/-(item|group|group-label|trigger-item)$/, ["width", "height", "min-width", "color"]],
+  [/-(item|trigger-item)$/, ["column-gap", "row-gap", "outline-style", "outline-width"]],
+  [/-trigger-item$/, ["font-weight", "background-color"]],
+];
+
 function expectedHyle(key: string, prop: string, state: string, park: string): string | null {
+  if (key.startsWith("menu-")) {
+    if (MENU_CHANGES.some(([re, props]) => re.test(key) && props.includes(prop))) return null;
+    if (state.startsWith("disabled") || state === "pressedDisabled")
+      if (/^(cursor|background-color|svg color|border-top-color|outline-color)$/.test(prop))
+        return null;
+  }
   if (SKIP[key]?.includes(prop)) return null;
   if (prop === "z-index" && LIST_CONTENT.test(key)) return null;
   // Hylē's root contains the hidden native select; the reference's root also holds its list.
@@ -1023,6 +1169,25 @@ for (const size of COMBOBOX_SIZES) {
     );
   });
 }
+/** Menu parts, found by Ark's markers; the rest of Hylē's own slots go to the snapshot only. */
+for (const size of MENU_SIZES) {
+  const inside = `[data-showcase="menu-${size}"]`;
+  const part = (name: string) => `${inside} [data-scope="menu"][data-part="${name}"]`;
+  HYLE_TARGETS.push(
+    [`menu-${size}-content`, part("content")],
+    [`menu-${size}-item`, part("item")],
+    [`menu-${size}-group`, part("item-group")],
+    [`menu-${size}-group-label`, part("item-group-label")],
+    [`menu-${size}-trigger-item`, `${inside} [aria-expanded="true"]`],
+    [`menu-${size}-own-list`, `${inside} [data-scope="scroll-area"][data-part="content"]`],
+    [`menu-${size}-own-danger`, `${inside} [data-danger]`],
+    [`menu-${size}-own-separator`, part("separator")],
+    [`menu-${size}-own-section`, `${inside} [aria-expanded="false"]`],
+    [`menu-${size}-own-branch`, `${inside} [data-scope="collapsible"][data-part="root"]`],
+    [`menu-${size}-own-branch-content`, `${inside} [data-branch]`],
+    [`menu-${size}-own-branch-list`, `${inside} [data-branch] > div`],
+  );
+}
 const MIRRORED_ATTRIBUTES = [
   "data-highlighted",
   "data-selected",
@@ -1037,9 +1202,10 @@ function tagHyleTargets() {
   for (const [key, selector] of HYLE_TARGETS) {
     const hyle = document.querySelector(selector);
     const park = document.querySelector(`[data-engine="park"][data-compare="${key}"]`);
-    if (!hyle || !park) continue;
+    if (!hyle || (!park && !key.includes("-own-"))) continue;
     hyle.setAttribute("data-engine", "hyle");
     hyle.setAttribute("data-compare", key);
+    if (!park) continue;
     if (!/^(dp-day|(select|combobox)-.*-item)-/.test(key)) continue;
     for (const a of MIRRORED_ATTRIBUTES) {
       if (hyle.hasAttribute(a)) park.setAttribute(a, "");

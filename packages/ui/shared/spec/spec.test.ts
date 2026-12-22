@@ -105,6 +105,7 @@ describe("specs follow Park UI recipes", () => {
         "formLabel",
         "iconButton",
         "input",
+        "menu",
         "select",
         "textarea",
       ].sort(),

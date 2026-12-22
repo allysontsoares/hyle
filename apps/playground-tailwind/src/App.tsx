@@ -11,6 +11,7 @@ import * as combobox from "@hyle-ui/react/tailwind/components/combobox";
 import * as dp from "@hyle-ui/react/tailwind/components/date-picker";
 import * as dialog from "@hyle-ui/react/tailwind/components/dialog";
 import * as field from "@hyle-ui/react/tailwind/components/field";
+import * as menu from "@hyle-ui/react/tailwind/components/menu";
 import * as scrollArea from "@hyle-ui/react/tailwind/components/scroll-area";
 import * as select from "@hyle-ui/react/tailwind/components/select";
 
@@ -22,6 +23,7 @@ import {
   DatePickerShowcase,
   DialogShowcase,
   FieldShowcase,
+  MenuShowcase,
   ScrollAreaShowcase,
   SelectShowcase,
 } from "./showcase";
@@ -61,6 +63,7 @@ export default function App() {
       <BadgeShowcase Badge={Badge} />
       <CardShowcase card={card} Button={Button} />
       <DialogShowcase dialog={dialog} Button={Button} />
+      <MenuShowcase menu={menu} IconButton={IconButton} />
       <FieldShowcase field={field} />
       <SelectShowcase select={select} />
       <ComboboxShowcase combobox={combobox} />
