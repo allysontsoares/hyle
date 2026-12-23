@@ -134,6 +134,11 @@ const RECIPES = [
   "alert",
   "progress",
   "skeleton",
+  "tabs",
+  "accordion",
+  "table",
+  "pagination",
+  "treeView",
 ];
 const recipeClass = new RegExp(`\\.(${RECIPES.join("|")})(?![a-zA-Z])`);
 

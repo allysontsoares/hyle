@@ -1,0 +1,115 @@
+/** Park UI's `treeView` slot recipe (Park UI, MIT) as Panda atomic styles. */
+import { css } from "../../styled-system/css";
+
+/** One class name per slot. */
+export const treeViewClasses = {
+  root: css({ width: "full" }),
+  label: css({
+    // Not in Park: the form label's look.
+    color: "fg.default",
+    fontSize: "sm",
+    lineHeight: "1.25rem",
+    display: "block",
+    fontWeight: "medium",
+    marginBottom: "1.5",
+  }),
+  tree: css({ display: "flex", flexDirection: "column", gap: "3" }),
+  branch: css({
+    "&[data-depth='1'] > [data-part='branch-content']::before": {
+      background: "border.default",
+      content: '""',
+      height: "full",
+      left: "3",
+      position: "absolute",
+      width: "1px",
+      zIndex: "1",
+    },
+  }),
+  branchControl: css({
+    alignItems: "center",
+    borderRadius: "l2",
+    color: "fg.muted",
+    cursor: "pointer",
+    display: "flex",
+    fontSize: "sm",
+    lineHeight: "1.25rem",
+    fontWeight: "medium",
+    gap: "1.5",
+    paddingBlock: "1.5",
+    paddingInlineStart: "calc((var(--depth) - 1) * 22px)",
+    transitionDuration: "normal",
+    transitionTimingFunction: "default",
+    transitionProperty: "background, color",
+    "&[data-depth='1']": { paddingInlineStart: "1" },
+    "&[data-depth='1'] > [data-part='branch-text']": {
+      color: "fg.default",
+      fontWeight: "semibold",
+    },
+    _hover: { background: "gray.a2", color: "fg.default" },
+    // Not in Park: focus and disabled looks.
+    _focusVisible: {
+      outline: "2px solid",
+      outlineColor: "border.outline",
+      outlineOffset: "-2px",
+    },
+    _disabled: { cursor: "not-allowed", opacity: 0.4 },
+  }),
+  branchIndicator: css({
+    color: "accent.default",
+    transformOrigin: "center",
+    transitionDuration: "normal",
+    transitionTimingFunction: "default",
+    transitionProperty: "transform",
+    _open: { transform: "rotate(90deg)" },
+    "& svg": { fontSize: "md", width: "4", height: "4" },
+  }),
+  branchText: css({}),
+  branchContent: css({
+    position: "relative",
+    // Not in Park: opens and closes smoothly.
+    overflow: "hidden",
+    _open: { animation: "collapse-in" },
+    _closed: { animation: "collapse-out" },
+  }),
+  item: css({
+    borderRadius: "l2",
+    color: "fg.muted",
+    cursor: "pointer",
+    fontSize: "sm",
+    lineHeight: "1.25rem",
+    fontWeight: "medium",
+    paddingBlock: "1.5",
+    paddingInlineStart: "calc(((var(--depth) - 1) * 22px) + 22px)",
+    position: "relative",
+    transitionDuration: "normal",
+    transitionTimingFunction: "default",
+    transitionProperty: "background, color",
+    "&[data-depth='1']": { fontWeight: "semibold", paddingInlineStart: "6" },
+    "&[data-depth='1']:not([data-selected])": { color: "fg.default" },
+    _hover: { background: "gray.a2", color: "fg.default" },
+    _selected: {
+      background: "accent.a2",
+      color: "accent.text",
+      _hover: { background: "accent.a2", color: "accent.text" },
+      _before: {
+        background: "accent.default",
+        content: '""',
+        height: "full",
+        left: "3",
+        position: "absolute",
+        top: "0",
+        width: "2px",
+        zIndex: "1",
+      },
+    },
+    "&[data-depth='1'][data-selected]::before": { background: "transparent" },
+    // Not in Park: focus and disabled looks.
+    _focusVisible: {
+      outline: "2px solid",
+      outlineColor: "border.outline",
+      outlineOffset: "-2px",
+    },
+    _disabled: { cursor: "not-allowed", opacity: 0.4 },
+  }),
+  itemText: css({}),
+};

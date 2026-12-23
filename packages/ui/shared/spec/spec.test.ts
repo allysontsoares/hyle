@@ -96,6 +96,7 @@ describe("specs follow Park UI recipes", () => {
   it("covers every Park recipe behind Hylē's components", () => {
     expect(parkSpecs.map((spec) => spec.parkRecipe).sort()).toEqual(
       [
+        "accordion",
         "alert",
         "avatar",
         "badge",
@@ -112,15 +113,19 @@ describe("specs follow Park UI recipes", () => {
         "input",
         "menu",
         "numberInput",
+        "pagination",
         "popover",
         "progress",
         "radioGroup",
         "select",
         "skeleton",
         "switchRecipe",
+        "table",
+        "tabs",
         "textarea",
         "toast",
         "tooltip",
+        "treeView",
       ].sort(),
     );
   });
