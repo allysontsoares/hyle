@@ -139,6 +139,12 @@ const RECIPES = [
   "table",
   "pagination",
   "treeView",
+  "slider",
+  "segmentGroup",
+  "tagsInput",
+  "pinInput",
+  "fileUpload",
+  "colorPicker",
 ];
 const recipeClass = new RegExp(`\\.(${RECIPES.join("|")})(?![a-zA-Z])`);
 

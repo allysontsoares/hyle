@@ -11,7 +11,7 @@ Copy-paste React components on Park UI tokens. **Panda CSS** or **Tailwind CSS v
 
 ## Status
 
-Early development (v0.1 in progress). Planned components: accordion, alert, angle-slider, avatar, badge, button, card, checkbox, clipboard, combobox, date-picker, dialog, drawer, field, fieldset, input, menu, number-input, pagination, popover, progress, radio-group, scroll-area, select, skeleton, switch, table, tabs, textarea, toast, tooltip, tree-view.
+Early development (v0.1 in progress). Planned components: accordion, alert, angle-slider, avatar, badge, button, card, checkbox, clipboard, color-picker, combobox, date-picker, dialog, drawer, field, fieldset, file-upload, input, menu, number-input, pagination, pin-input, popover, progress, radio-group, scroll-area, segment-group, select, skeleton, slider, switch, table, tabs, tags-input, textarea, toast, tooltip, tree-view.
 
 ## Usage (planned)
 
