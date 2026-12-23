@@ -15,6 +15,9 @@
     "jsx": "react-jsx",
     "incremental": true,
     "paths": {
+      "@/components/ui/*": ["../../packages/ui/tailwind/components/*"],
+      "@/components/panda/*": ["../../packages/ui/panda/components/*"],
+      "@hyle-ui/react/*": ["../../packages/ui/*"],
       "@/*": ["./src/*"],
       "collections/*": ["./.source/*"]
     },

@@ -1,0 +1,63 @@
+---
+title: Installation
+description: Set up Hylē in a Next.js or Vite app.
+---
+
+You need [Bun](https://bun.sh/) to run the CLI. Your app can keep using npm, pnpm, yarn or Bun.
+
+## Set up the engine
+
+From the root of your app:
+
+<Tabs items={["Tailwind CSS", "Panda CSS"]}>
+
+<Tab value="Tailwind CSS">
+
+```bash
+bunx @hyle-ui/react init --engine tailwind
+```
+
+This writes the theme to `theme/theme.css`, imports it in your global stylesheet and, if your app has
+no Tailwind yet, installs Tailwind CSS v4 through PostCSS.
+
+</Tab>
+
+<Tab value="Panda CSS">
+
+```bash
+bunx @hyle-ui/react init --engine panda
+```
+
+This copies the tokens and Hylē's preset to `theme/`, creates `panda.config.ts`, adds Panda to PostCSS
+and to your global stylesheet, and runs `panda codegen` after every install.
+
+</Tab>
+
+</Tabs>
+
+When your app has a `src` folder, everything goes inside it.
+
+## Add a component
+
+```bash
+bunx @hyle-ui/react add button
+```
+
+The CLI copies the component, whatever it imports, and installs the packages it needs. Then use it:
+
+```tsx
+import { Button } from "@/components/ui/button";
+
+export default function Page() {
+  return <Button>Save</Button>;
+}
+```
+
+## Good to know in an app that already has styles
+
+- **Dark mode** follows a `dark` class on `<html>`. With Tailwind this also applies to your own
+  `dark:` utilities, which by default follow the system preference.
+- **Tailwind's default scales** for text, radius, shadow and the like are replaced by Park UI's. Its
+  colors stay, so classes such as `bg-zinc-50` keep working.
+- **An unlayered `* { margin: 0; padding: 0 }`** in your global stylesheet, as in a new Next.js app
+  without Tailwind, is moved into a layer. Outside one, it would remove the components' padding.

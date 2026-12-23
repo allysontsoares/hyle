@@ -3,8 +3,25 @@ title: Introduction
 description: Copy-paste React components on Park UI tokens, for Panda CSS or Tailwind CSS.
 ---
 
-Hylē is a collection of React components you copy into your project with the `hyle` CLI.
-Each component ships in two engines — **Panda CSS** and **Tailwind CSS v4** — with the same API,
-the same `data-*` state conventions and the same rendered output.
+Hylē is a collection of React components you copy into your project with a CLI. The files are yours:
+read them, change them, delete what you don't need.
 
-Installation, theming and component pages land as the library grows.
+Each component comes in two versions, **Panda CSS** and **Tailwind CSS v4**. Both have the same
+props, the same `data-*` state attributes and the same rendered result.
+
+<Demo name="card/basic" controls />
+
+Switch the engine above. The source changes, the card doesn't.
+
+## What it is made of
+
+- **Look:** [Park UI](https://park-ui.com/)'s tokens and recipes, on
+  [Radix Colors](https://www.radix-ui.com/colors).
+- **Behavior:** [Kenos UI](https://kenos-ui.vercel.app/) primitives, and
+  [Ark UI](https://ark-ui.com/) where Kenos has none.
+- **One token source:** colors, spacing, radii, type, shadows and motion are defined once and
+  generated for both engines, with the same CSS variables.
+
+## Next
+
+[Install it](/docs/installation) in a Next.js or Vite app, or pick a component on the left.

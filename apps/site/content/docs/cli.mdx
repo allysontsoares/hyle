@@ -1,0 +1,37 @@
+---
+title: CLI
+description: The two commands, and what they do to your files.
+---
+
+## init
+
+```bash
+bunx @hyle-ui/react init --engine tailwind
+```
+
+| Option             | What it does                                                       |
+| ------------------ | ------------------------------------------------------------------ |
+| `--engine <name>`  | `panda` or `tailwind`. Detected when your app has only one of them |
+| `--accent <scale>` | Accent scale                                                       |
+| `--gray <scale>`   | Gray scale                                                         |
+| `--radius <size>`  | `none`, `xs`, `sm`, `md`, `lg`, `xl` or `2xl`                      |
+| `--css <path>`     | Your global stylesheet, when it is not in one of the usual paths   |
+| `--no-install`     | Edits `package.json` without installing                            |
+
+It saves its choices in `hyle.json`. Edit the paths there before the first `add` to put components
+somewhere else.
+
+## add
+
+```bash
+bunx @hyle-ui/react add dialog select
+```
+
+| Option         | What it does                            |
+| -------------- | --------------------------------------- |
+| `--all`        | Adds every component                    |
+| `--overwrite`  | Replaces files you have changed         |
+| `--no-install` | Edits `package.json` without installing |
+
+`add` never touches a file you have changed. It lists the ones it kept, so you can compare them or run
+it again with `--overwrite`.

@@ -15,6 +15,9 @@ next-env.d.ts
 .DS_Store
 Thumbs.db
 
+# Site files generated from packages/ui
+apps/site/src/generated/
+
 # Panda CSS codegen
 packages/ui/panda/styled-system/
 

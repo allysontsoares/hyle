@@ -1,3 +1,53 @@
+/* Both engines on one page: Tailwind's layers and Panda's, in one order. */
+@layer theme, reset, base, tokens, recipes, components, utilities;
+
 @import "tailwindcss";
+/* Before Fumadocs: the theme resets Tailwind's scales, and Fumadocs adds its own after. */
+@import "../../../../packages/ui/tailwind/theme.css";
+@import "../generated/themes.css";
 @import "fumadocs-ui/css/neutral.css";
 @import "fumadocs-ui/css/preset.css";
+
+@source "../../../../packages/ui/tailwind/components";
+
+/* Fumadocs wears Hylē's tokens, so the accent and gray pickers reach the whole site. */
+:root,
+.dark {
+  --color-fd-background: var(--colors-bg-canvas);
+  --color-fd-foreground: var(--colors-fg-default);
+  --color-fd-muted: var(--colors-bg-subtle);
+  --color-fd-muted-foreground: var(--colors-fg-muted);
+  --color-fd-popover: var(--colors-bg-default);
+  --color-fd-popover-foreground: var(--colors-fg-default);
+  --color-fd-card: var(--colors-bg-default);
+  --color-fd-card-foreground: var(--colors-fg-default);
+  --color-fd-border: var(--colors-border-subtle);
+  --color-fd-primary: var(--colors-accent-text);
+  --color-fd-primary-foreground: var(--colors-accent-fg);
+  --color-fd-secondary: var(--colors-bg-muted);
+  --color-fd-secondary-foreground: var(--colors-fg-default);
+  --color-fd-accent: var(--colors-gray-a3);
+  --color-fd-accent-foreground: var(--colors-fg-default);
+  --color-fd-ring: var(--colors-accent-default);
+}
+
+.dark #nd-sidebar {
+  --color-fd-muted: var(--colors-bg-muted);
+  --color-fd-secondary: var(--colors-bg-emphasized);
+  --color-fd-muted-foreground: var(--colors-fg-muted);
+}
+
+@layer base {
+  body {
+    background: var(--colors-bg-canvas);
+    color: var(--colors-fg-default);
+  }
+}
+
+/* Commissioner's flared, high-volume cut: strokes that look carved rather than drawn. */
+@utility font-display {
+  font-family: var(--font-commissioner), var(--fonts-sans);
+  font-variation-settings:
+    "FLAR" 100,
+    "VOLM" 100;
+}

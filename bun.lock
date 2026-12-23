@@ -60,6 +60,7 @@
         "react-dom": "catalog:",
       },
       "devDependencies": {
+        "@pandacss/dev": "catalog:",
         "@tailwindcss/postcss": "catalog:",
         "@types/mdx": "^2.0.14",
         "@types/node": "catalog:",

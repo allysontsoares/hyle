@@ -1,0 +1,90 @@
+---
+title: Theming
+description: Choose the accent, the gray and the radius, in either engine.
+---
+
+Three choices change every component at once:
+
+| Choice | Default   | What it changes                                     |
+| ------ | --------- | --------------------------------------------------- |
+| Accent | `indigo`  | Actions, focus and selection. Any Radix color scale |
+| Gray   | `neutral` | Backgrounds, text and borders                       |
+| Radius | `sm`      | The three radius layers, `l1`, `l2` and `l3`        |
+
+Try them on this whole site: <ThemePicker />
+
+## Set them in your app
+
+Pass them to `init`. Run it again to change them later; the choices you leave out stay as they are.
+
+```bash
+bunx @hyle-ui/react init --accent teal --gray slate --radius md
+```
+
+With Panda, you can also edit the call in `panda.config.ts`:
+
+```ts
+presets: [
+  createHylePreset({
+    accentColor: "teal",
+    grayColor: "slate",
+    borderRadius: "md",
+  }),
+],
+```
+
+## Dark mode
+
+Put a `dark` class on `<html>`. It must be on that element: the variables are resolved there, so a
+`dark` class further down does not switch them.
+
+In dark mode the accent is always the neutral scale, white on black, whatever accent you choose. That
+is how Park UI does it, and Hylē keeps it.
+
+## The variables
+
+Both engines emit the same CSS variables, with the same names and values.
+
+| Layer    | Variables                                                   |
+| -------- | ----------------------------------------------------------- |
+| Scale    | `--colors-teal-1` to `12`, `--colors-teal-a1` to `a12`      |
+| Role     | `--colors-accent-*`, `--colors-gray-*`                      |
+| Semantic | `--colors-bg-*`, `--colors-fg-*`, `--colors-border-*`       |
+| Accent   | `--colors-accent-default`, `-emphasized`, `-fg` and `-text` |
+
+In your own markup, use them the way each engine does:
+
+<Tabs items={["Tailwind CSS", "Panda CSS"]}>
+
+<Tab value="Tailwind CSS">
+
+```tsx
+<p className="bg-bg-subtle text-fg-muted border border-border-default">…</p>
+```
+
+</Tab>
+
+<Tab value="Panda CSS">
+
+```tsx
+<p
+  className={css({
+    background: "bg.subtle",
+    color: "fg.muted",
+    borderWidth: "1px",
+    borderColor: "border.default",
+  })}
+>
+  …
+</p>
+```
+
+</Tab>
+
+</Tabs>
+
+## One component in another color
+
+Button and Badge take a `colorPalette` with any Radix scale, plus `accent` and `gray`.
+
+<Demo name="button/colors" controls />
