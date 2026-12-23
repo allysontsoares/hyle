@@ -11,11 +11,9 @@ Copy-paste React components on Park UI tokens. **Panda CSS** or **Tailwind CSS v
 
 ## Status
 
-Early development (v0.1 in progress). Components: accordion, action-bar, alert, angle-slider, avatar, badge, button, card, checkbox, clipboard, color-picker, combobox, date-picker, dialog, drawer, field, fieldset, file-upload, input, menu, number-input, pagination, pin-input, popover, progress, radio-group, scroll-area, segment-group, select, skeleton, slider, switch, table, tabs, tags-input, textarea, toast, tooltip, tree-view.
+Early development (v0.1). Components: accordion, action-bar, alert, angle-slider, avatar, badge, button, card, checkbox, clipboard, color-picker, combobox, date-picker, dialog, drawer, field, fieldset, file-upload, input, menu, number-input, pagination, pin-input, popover, progress, radio-group, scroll-area, segment-group, select, skeleton, slider, switch, table, tabs, tags-input, textarea, toast, tooltip, tree-view.
 
 ## Usage
-
-Not on npm yet: until then, these commands work only from a local build of the package.
 
 ```bash
 bunx @hyle-ui/react init --engine tailwind   # or --engine panda
