@@ -1,0 +1,533 @@
+{
+  "engine": "panda",
+  "foundation": {
+    "files": [
+      "panda/preset-hyle.ts",
+      "shared/spec/common.ts",
+      "shared/tokens/index.ts",
+      "shared/tokens/park.generated.ts",
+      "shared/tokens/scale-names.ts",
+      "shared/tokens/scales.ts",
+      "shared/tokens/theme.ts",
+      "shared/tokens/types.ts"
+    ],
+    "devDependencies": {
+      "@pandacss/dev": "^1.12.3",
+      "@radix-ui/colors": "^3.0.0"
+    }
+  },
+  "components": [
+    {
+      "name": "accordion",
+      "files": [
+        "panda/components/accordion/accordion-recipe.ts",
+        "panda/components/accordion/accordion.tsx",
+        "panda/components/accordion/index.ts",
+        "shared/spec/accordion.spec.ts",
+        "shared/spec/common.ts",
+        "shared/tokens/scale-names.ts"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3"
+      },
+      "registryDependencies": []
+    },
+    {
+      "name": "alert",
+      "files": [
+        "panda/components/alert/alert-recipe.ts",
+        "panda/components/alert/alert.tsx",
+        "panda/components/alert/index.ts"
+      ],
+      "dependencies": {},
+      "registryDependencies": []
+    },
+    {
+      "name": "angle-slider",
+      "files": [
+        "panda/components/angle-slider/angle-slider-recipe.ts",
+        "panda/components/angle-slider/angle-slider.tsx",
+        "panda/components/angle-slider/index.ts"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3"
+      },
+      "registryDependencies": []
+    },
+    {
+      "name": "avatar",
+      "files": [
+        "panda/components/avatar/avatar-recipe.ts",
+        "panda/components/avatar/avatar.tsx",
+        "panda/components/avatar/index.ts",
+        "shared/spec/avatar.spec.ts",
+        "shared/spec/common.ts",
+        "shared/tokens/scale-names.ts"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3"
+      },
+      "registryDependencies": []
+    },
+    {
+      "name": "badge",
+      "files": [
+        "panda/components/badge/badge-recipe.ts",
+        "panda/components/badge/badge.tsx",
+        "panda/components/badge/index.ts",
+        "shared/spec/badge.spec.ts",
+        "shared/spec/common.ts",
+        "shared/tokens/scale-names.ts"
+      ],
+      "dependencies": {},
+      "registryDependencies": []
+    },
+    {
+      "name": "button",
+      "files": [
+        "panda/components/button/button-recipe.ts",
+        "panda/components/button/button.tsx",
+        "panda/components/button/index.ts",
+        "shared/spec/button.spec.ts",
+        "shared/spec/common.ts",
+        "shared/tokens/scale-names.ts"
+      ],
+      "dependencies": {
+        "@kenos-ui/react-button": "^0.5.1"
+      },
+      "registryDependencies": []
+    },
+    {
+      "name": "card",
+      "files": [
+        "panda/components/card/card-recipe.ts",
+        "panda/components/card/card.tsx",
+        "panda/components/card/index.ts",
+        "shared/spec/card.spec.ts",
+        "shared/spec/common.ts",
+        "shared/tokens/scale-names.ts"
+      ],
+      "dependencies": {},
+      "registryDependencies": []
+    },
+    {
+      "name": "checkbox",
+      "files": [
+        "panda/components/checkbox/checkbox-recipe.ts",
+        "panda/components/checkbox/checkbox.tsx",
+        "panda/components/checkbox/index.ts",
+        "shared/spec/checkbox.spec.ts",
+        "shared/spec/common.ts",
+        "shared/tokens/scale-names.ts"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3"
+      },
+      "registryDependencies": []
+    },
+    {
+      "name": "clipboard",
+      "files": [
+        "panda/components/clipboard/clipboard-recipe.ts",
+        "panda/components/clipboard/clipboard.tsx",
+        "panda/components/clipboard/index.ts"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3"
+      },
+      "registryDependencies": ["button", "field", "input"]
+    },
+    {
+      "name": "color-picker",
+      "files": [
+        "panda/components/color-picker/color-picker-recipe.ts",
+        "panda/components/color-picker/color-picker.tsx",
+        "panda/components/color-picker/index.ts"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3"
+      },
+      "registryDependencies": ["button", "input"]
+    },
+    {
+      "name": "combobox",
+      "files": [
+        "panda/components/combobox/combobox-recipe.ts",
+        "panda/components/combobox/combobox.tsx",
+        "panda/components/combobox/index.ts",
+        "shared/spec/combobox.spec.ts",
+        "shared/spec/common.ts",
+        "shared/tokens/scale-names.ts"
+      ],
+      "dependencies": {
+        "@kenos-ui/react-combobox": "^0.3.2"
+      },
+      "registryDependencies": ["button", "input"]
+    },
+    {
+      "name": "date-picker",
+      "files": [
+        "panda/components/date-picker/date-picker-recipe.ts",
+        "panda/components/date-picker/date-picker.tsx",
+        "panda/components/date-picker/index.ts"
+      ],
+      "dependencies": {
+        "@kenos-ui/react-datepicker": "^0.5.3"
+      },
+      "registryDependencies": ["button", "input"],
+      "unavailable": "it needs a version of @kenos-ui/react-datepicker that is not on npm yet."
+    },
+    {
+      "name": "dialog",
+      "files": [
+        "panda/components/dialog/dialog-recipe.ts",
+        "panda/components/dialog/dialog.tsx",
+        "panda/components/dialog/index.ts"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3"
+      },
+      "registryDependencies": ["button"]
+    },
+    {
+      "name": "drawer",
+      "files": [
+        "panda/components/drawer/drawer-recipe.ts",
+        "panda/components/drawer/drawer.tsx",
+        "panda/components/drawer/index.ts",
+        "shared/spec/common.ts",
+        "shared/spec/drawer.spec.ts",
+        "shared/tokens/scale-names.ts"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3"
+      },
+      "registryDependencies": ["button", "scroll-area"]
+    },
+    {
+      "name": "field",
+      "files": [
+        "panda/components/field/field-recipe.ts",
+        "panda/components/field/field.tsx",
+        "panda/components/field/index.ts",
+        "shared/spec/common.ts",
+        "shared/spec/field.spec.ts",
+        "shared/spec/input.spec.ts",
+        "shared/tokens/scale-names.ts"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3"
+      },
+      "registryDependencies": ["input"]
+    },
+    {
+      "name": "fieldset",
+      "files": [
+        "panda/components/fieldset/fieldset-recipe.ts",
+        "panda/components/fieldset/fieldset.tsx",
+        "panda/components/fieldset/index.ts"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3"
+      },
+      "registryDependencies": []
+    },
+    {
+      "name": "file-upload",
+      "files": [
+        "panda/components/file-upload/file-upload-recipe.ts",
+        "panda/components/file-upload/file-upload.tsx",
+        "panda/components/file-upload/index.ts"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3"
+      },
+      "registryDependencies": ["button"]
+    },
+    {
+      "name": "input",
+      "files": [
+        "panda/components/input/index.ts",
+        "panda/components/input/input-recipe.ts",
+        "panda/components/input/input.tsx",
+        "shared/spec/common.ts",
+        "shared/spec/input.spec.ts",
+        "shared/tokens/scale-names.ts"
+      ],
+      "dependencies": {},
+      "registryDependencies": []
+    },
+    {
+      "name": "menu",
+      "files": [
+        "panda/components/menu/index.ts",
+        "panda/components/menu/menu-recipe.ts",
+        "panda/components/menu/menu.tsx",
+        "shared/spec/common.ts",
+        "shared/spec/menu.spec.ts",
+        "shared/tokens/scale-names.ts"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3"
+      },
+      "registryDependencies": ["button", "scroll-area"]
+    },
+    {
+      "name": "number-input",
+      "files": [
+        "panda/components/number-input/index.ts",
+        "panda/components/number-input/number-input-recipe.ts",
+        "panda/components/number-input/number-input.tsx",
+        "shared/spec/common.ts",
+        "shared/spec/number-input.spec.ts",
+        "shared/tokens/scale-names.ts"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3"
+      },
+      "registryDependencies": []
+    },
+    {
+      "name": "pagination",
+      "files": [
+        "panda/components/pagination/index.ts",
+        "panda/components/pagination/pagination-recipe.ts",
+        "panda/components/pagination/pagination.tsx"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3"
+      },
+      "registryDependencies": ["button"]
+    },
+    {
+      "name": "pin-input",
+      "files": [
+        "panda/components/pin-input/index.ts",
+        "panda/components/pin-input/pin-input-recipe.ts",
+        "panda/components/pin-input/pin-input.tsx",
+        "shared/spec/common.ts",
+        "shared/spec/pin-input.spec.ts",
+        "shared/tokens/scale-names.ts"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3"
+      },
+      "registryDependencies": ["input"]
+    },
+    {
+      "name": "popover",
+      "files": [
+        "panda/components/popover/index.ts",
+        "panda/components/popover/popover-recipe.ts",
+        "panda/components/popover/popover.tsx"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3"
+      },
+      "registryDependencies": ["button"]
+    },
+    {
+      "name": "progress",
+      "files": [
+        "panda/components/progress/index.ts",
+        "panda/components/progress/progress-recipe.ts",
+        "panda/components/progress/progress.tsx",
+        "shared/spec/common.ts",
+        "shared/spec/progress.spec.ts",
+        "shared/tokens/scale-names.ts"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3"
+      },
+      "registryDependencies": []
+    },
+    {
+      "name": "radio-group",
+      "files": [
+        "panda/components/radio-group/index.ts",
+        "panda/components/radio-group/radio-group-recipe.ts",
+        "panda/components/radio-group/radio-group.tsx",
+        "shared/spec/common.ts",
+        "shared/spec/radio-group.spec.ts",
+        "shared/tokens/scale-names.ts"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3"
+      },
+      "registryDependencies": []
+    },
+    {
+      "name": "scroll-area",
+      "files": [
+        "panda/components/scroll-area/index.ts",
+        "panda/components/scroll-area/scroll-area-recipe.ts",
+        "panda/components/scroll-area/scroll-area.tsx"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3"
+      },
+      "registryDependencies": []
+    },
+    {
+      "name": "segment-group",
+      "files": [
+        "panda/components/segment-group/index.ts",
+        "panda/components/segment-group/segment-group-recipe.ts",
+        "panda/components/segment-group/segment-group.tsx",
+        "shared/spec/common.ts",
+        "shared/spec/segment-group.spec.ts",
+        "shared/tokens/scale-names.ts"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3"
+      },
+      "registryDependencies": []
+    },
+    {
+      "name": "select",
+      "files": [
+        "panda/components/select/index.ts",
+        "panda/components/select/select-recipe.ts",
+        "panda/components/select/select.tsx",
+        "shared/spec/common.ts",
+        "shared/spec/select.spec.ts",
+        "shared/tokens/scale-names.ts"
+      ],
+      "dependencies": {
+        "@kenos-ui/react-select": "^0.3.1"
+      },
+      "registryDependencies": []
+    },
+    {
+      "name": "skeleton",
+      "files": [
+        "panda/components/skeleton/index.ts",
+        "panda/components/skeleton/skeleton-recipe.ts",
+        "panda/components/skeleton/skeleton.tsx"
+      ],
+      "dependencies": {},
+      "registryDependencies": []
+    },
+    {
+      "name": "slider",
+      "files": [
+        "panda/components/slider/index.ts",
+        "panda/components/slider/slider-recipe.ts",
+        "panda/components/slider/slider.tsx",
+        "shared/spec/common.ts",
+        "shared/spec/slider.spec.ts",
+        "shared/tokens/scale-names.ts"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3"
+      },
+      "registryDependencies": []
+    },
+    {
+      "name": "switch",
+      "files": [
+        "panda/components/switch/index.ts",
+        "panda/components/switch/switch-recipe.ts",
+        "panda/components/switch/switch.tsx",
+        "shared/spec/common.ts",
+        "shared/spec/switch.spec.ts",
+        "shared/tokens/scale-names.ts"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3"
+      },
+      "registryDependencies": []
+    },
+    {
+      "name": "table",
+      "files": [
+        "panda/components/table/index.ts",
+        "panda/components/table/table-recipe.ts",
+        "panda/components/table/table.tsx",
+        "shared/spec/common.ts",
+        "shared/spec/table.spec.ts",
+        "shared/tokens/scale-names.ts"
+      ],
+      "dependencies": {},
+      "registryDependencies": []
+    },
+    {
+      "name": "tabs",
+      "files": [
+        "panda/components/tabs/index.ts",
+        "panda/components/tabs/tabs-recipe.ts",
+        "panda/components/tabs/tabs.tsx",
+        "shared/spec/common.ts",
+        "shared/spec/tabs.spec.ts",
+        "shared/tokens/scale-names.ts"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3"
+      },
+      "registryDependencies": []
+    },
+    {
+      "name": "tags-input",
+      "files": [
+        "panda/components/tags-input/index.ts",
+        "panda/components/tags-input/tags-input-recipe.ts",
+        "panda/components/tags-input/tags-input.tsx",
+        "shared/spec/common.ts",
+        "shared/spec/tags-input.spec.ts",
+        "shared/tokens/scale-names.ts"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3"
+      },
+      "registryDependencies": []
+    },
+    {
+      "name": "textarea",
+      "files": [
+        "panda/components/textarea/index.ts",
+        "panda/components/textarea/textarea.tsx",
+        "shared/spec/common.ts",
+        "shared/spec/field.spec.ts",
+        "shared/tokens/scale-names.ts"
+      ],
+      "dependencies": {},
+      "registryDependencies": ["field"]
+    },
+    {
+      "name": "toast",
+      "files": [
+        "panda/components/toast/index.ts",
+        "panda/components/toast/toast-recipe.ts",
+        "panda/components/toast/toast.tsx"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3"
+      },
+      "registryDependencies": ["button"]
+    },
+    {
+      "name": "tooltip",
+      "files": [
+        "panda/components/tooltip/index.ts",
+        "panda/components/tooltip/tooltip-recipe.ts",
+        "panda/components/tooltip/tooltip.tsx"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3"
+      },
+      "registryDependencies": []
+    },
+    {
+      "name": "tree-view",
+      "files": [
+        "panda/components/tree-view/index.ts",
+        "panda/components/tree-view/tree-view-recipe.ts",
+        "panda/components/tree-view/tree-view.tsx"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3"
+      },
+      "registryDependencies": []
+    }
+  ]
+}

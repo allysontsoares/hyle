@@ -77,24 +77,25 @@
         "hyle": "./cli/bin.ts",
       },
       "dependencies": {
+        "@pandacss/preset-base": "1.12.3",
+        "@radix-ui/colors": "catalog:",
+      },
+      "devDependencies": {
         "@ark-ui/react": "catalog:",
         "@kenos-ui/react-button": "catalog:",
         "@kenos-ui/react-combobox": "catalog:",
         "@kenos-ui/react-datepicker": "file:../../vendor/kenos-ui-react-datepicker-0.5.3-3ff52e9.tgz",
         "@kenos-ui/react-select": "catalog:",
-        "@radix-ui/colors": "catalog:",
-        "react": "catalog:",
-        "react-dom": "catalog:",
-        "tailwind-merge": "catalog:",
-        "tailwind-variants": "catalog:",
-      },
-      "devDependencies": {
         "@pandacss/dev": "catalog:",
-        "@pandacss/preset-base": "1.12.3",
+        "@tailwindcss/postcss": "catalog:",
         "@types/bun": "catalog:",
         "@types/node": "catalog:",
         "@types/react": "catalog:",
         "@types/react-dom": "catalog:",
+        "react": "catalog:",
+        "react-dom": "catalog:",
+        "tailwind-merge": "catalog:",
+        "tailwind-variants": "catalog:",
         "tailwindcss": "catalog:",
         "typescript": "catalog:",
         "vitest": "catalog:",
@@ -1354,7 +1355,7 @@
 
     "tailwind-merge": ["tailwind-merge@3.7.3", "", {}, "sha512-mso1nJGehpi+6B8vjy21KqSBRiH07O2gTohSaf7TjbNTYRtT8CHqKJ+6IykDEhfE8e1UpKX7Cx5WjL3QI7jbrQ=="],
 
-    "tailwind-variants": ["tailwind-variants@4.1.0", "", {}, "sha512-oAYpaB3eFFpitkhcaVD+q9Q+evW2L2AHC6uNuIMHqa8WZGVi17OanN4j5d1l99fGDYBWq9LYg0ew/458XVXWlQ=="],
+    "tailwind-variants": ["tailwind-variants@4.2.0", "", {}, "sha512-t646tNEgcAzcn948eHKcWnNAOxxVW5mWZLMPw4R/KT3g5vqaWYXpPHw+7f+Owntxq4X4PZ5TCP2VnjylMynXsA=="],
 
     "tailwindcss": ["tailwindcss@4.3.5", "", {}, "sha512-FcQk9BuffmEHJP2G0XmB2SplU1aLTI7j07Kunk+U74Ny+XiWOtzXz9aujFZ/avntw1e2cOv/3PkgzflQ7gX2vQ=="],
 

@@ -13,12 +13,21 @@ Copy-paste React components on Park UI tokens. **Panda CSS** or **Tailwind CSS v
 
 Early development (v0.1 in progress). Planned components: accordion, alert, angle-slider, avatar, badge, button, card, checkbox, clipboard, color-picker, combobox, date-picker, dialog, drawer, field, fieldset, file-upload, input, menu, number-input, pagination, pin-input, popover, progress, radio-group, scroll-area, segment-group, select, skeleton, slider, switch, table, tabs, tags-input, textarea, toast, tooltip, tree-view.
 
-## Usage (planned)
+## Usage
+
+Not on npm yet: until then, these commands work only from a local build of the package.
 
 ```bash
 bunx @hyle-ui/react init --engine tailwind   # or --engine panda
-bunx @hyle-ui/react add button
+bunx @hyle-ui/react add button               # or --all
 ```
+
+- Works in Next.js and Vite apps, through PostCSS. The CLI runs on Bun; your app can use npm, pnpm, yarn or Bun.
+- `init` takes the theme: `--accent teal --gray slate --radius md`. Run it again to change it.
+- `add` never replaces a file you edited, unless you pass `--overwrite`.
+- Dark mode follows a `dark` class on `<html>`.
+- The Tailwind theme replaces Tailwind's default scales (text, radius, shadow…) with Park UI's, and keeps its colors.
+- `date-picker` waits for a Kenos UI release and cannot be added yet.
 
 ## Monorepo
 
@@ -34,6 +43,10 @@ bun install
 bun run check   # lint + types
 bun run build
 bun run test
+
+# in packages/ui
+bun run build:registry   # after changing a component's files or imports
+bun run smoke            # packed CLI in clean Next.js apps (about 2 min, uses the network)
 ```
 
 Requires Bun ≥ 1.3 (workspace `catalog:` support).

@@ -2,6 +2,6 @@ import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   test: {
-    include: ["shared/**/*.test.ts", "panda/**/*.test.ts", "tailwind/**/*.test.ts"],
+    include: ["{cli,shared,panda,tailwind}/**/*.test.ts"],
   },
 });

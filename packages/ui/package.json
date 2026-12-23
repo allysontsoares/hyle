@@ -13,9 +13,11 @@
     "panda/components",
     "panda/preset-hyle.ts",
     "tailwind/components",
+    "tailwind/create-theme-css.ts",
     "tailwind/theme.css",
-    "LICENSE",
-    "README.md"
+    "!**/*.test.ts",
+    "!**/__fixtures__",
+    "LICENSE"
   ],
   "type": "module",
   "exports": {
@@ -39,27 +41,30 @@
     "test": "vitest run --passWithNoTests",
     "codegen:panda": "cd panda && panda codegen",
     "extract:park": "bun scripts/extract-park-tokens.ts",
-    "generate:tokens": "bun scripts/generate-tokens.ts"
+    "generate:tokens": "bun scripts/generate-tokens.ts",
+    "build:registry": "bun scripts/build-registry.ts && oxfmt registry",
+    "smoke": "bun scripts/smoke.ts"
   },
   "dependencies": {
+    "@pandacss/preset-base": "1.12.3",
+    "@radix-ui/colors": "catalog:"
+  },
+  "devDependencies": {
     "@ark-ui/react": "catalog:",
     "@kenos-ui/react-button": "catalog:",
     "@kenos-ui/react-combobox": "catalog:",
     "@kenos-ui/react-datepicker": "file:../../vendor/kenos-ui-react-datepicker-0.5.3-3ff52e9.tgz",
     "@kenos-ui/react-select": "catalog:",
-    "@radix-ui/colors": "catalog:",
-    "react": "catalog:",
-    "react-dom": "catalog:",
-    "tailwind-merge": "catalog:",
-    "tailwind-variants": "catalog:"
-  },
-  "devDependencies": {
     "@pandacss/dev": "catalog:",
-    "@pandacss/preset-base": "1.12.3",
+    "@tailwindcss/postcss": "catalog:",
     "@types/bun": "catalog:",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "tailwind-merge": "catalog:",
+    "tailwind-variants": "catalog:",
     "tailwindcss": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"

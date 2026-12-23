@@ -1,0 +1,626 @@
+{
+  "engine": "tailwind",
+  "foundation": {
+    "files": [],
+    "devDependencies": {
+      "@tailwindcss/postcss": "^4.3.5",
+      "tailwindcss": "^4.3.5"
+    }
+  },
+  "components": [
+    {
+      "name": "accordion",
+      "files": [
+        "shared/spec/accordion.spec.ts",
+        "shared/spec/common.ts",
+        "shared/tokens/scale-names.ts",
+        "tailwind/components/accordion/accordion-variants.ts",
+        "tailwind/components/accordion/accordion.tsx",
+        "tailwind/components/accordion/index.ts",
+        "tailwind/components/utils/tv.ts"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3",
+        "tailwind-merge": "^3.7.3",
+        "tailwind-variants": "^4.2.0"
+      },
+      "registryDependencies": []
+    },
+    {
+      "name": "alert",
+      "files": [
+        "tailwind/components/alert/alert-variants.ts",
+        "tailwind/components/alert/alert.tsx",
+        "tailwind/components/alert/index.ts"
+      ],
+      "dependencies": {
+        "tailwind-merge": "^3.7.3",
+        "tailwind-variants": "^4.2.0"
+      },
+      "registryDependencies": []
+    },
+    {
+      "name": "angle-slider",
+      "files": [
+        "tailwind/components/angle-slider/angle-slider-variants.ts",
+        "tailwind/components/angle-slider/angle-slider.tsx",
+        "tailwind/components/angle-slider/index.ts"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3",
+        "tailwind-merge": "^3.7.3",
+        "tailwind-variants": "^4.2.0"
+      },
+      "registryDependencies": []
+    },
+    {
+      "name": "avatar",
+      "files": [
+        "shared/spec/avatar.spec.ts",
+        "shared/spec/common.ts",
+        "shared/tokens/scale-names.ts",
+        "tailwind/components/avatar/avatar-variants.ts",
+        "tailwind/components/avatar/avatar.tsx",
+        "tailwind/components/avatar/index.ts",
+        "tailwind/components/utils/tv.ts"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3",
+        "tailwind-merge": "^3.7.3",
+        "tailwind-variants": "^4.2.0"
+      },
+      "registryDependencies": []
+    },
+    {
+      "name": "badge",
+      "files": [
+        "shared/spec/badge.spec.ts",
+        "shared/spec/common.ts",
+        "shared/tokens/scale-names.ts",
+        "tailwind/components/badge/badge-variants.ts",
+        "tailwind/components/badge/badge.tsx",
+        "tailwind/components/badge/index.ts",
+        "tailwind/components/utils/tv.ts"
+      ],
+      "dependencies": {
+        "tailwind-merge": "^3.7.3",
+        "tailwind-variants": "^4.2.0"
+      },
+      "registryDependencies": []
+    },
+    {
+      "name": "button",
+      "files": [
+        "shared/spec/button.spec.ts",
+        "shared/spec/common.ts",
+        "shared/tokens/scale-names.ts",
+        "tailwind/components/button/button-variants.ts",
+        "tailwind/components/button/button.tsx",
+        "tailwind/components/button/index.ts",
+        "tailwind/components/utils/tv.ts"
+      ],
+      "dependencies": {
+        "@kenos-ui/react-button": "^0.5.1",
+        "tailwind-merge": "^3.7.3",
+        "tailwind-variants": "^4.2.0"
+      },
+      "registryDependencies": []
+    },
+    {
+      "name": "card",
+      "files": [
+        "shared/spec/card.spec.ts",
+        "shared/spec/common.ts",
+        "shared/tokens/scale-names.ts",
+        "tailwind/components/card/card-variants.ts",
+        "tailwind/components/card/card.tsx",
+        "tailwind/components/card/index.ts"
+      ],
+      "dependencies": {
+        "tailwind-merge": "^3.7.3",
+        "tailwind-variants": "^4.2.0"
+      },
+      "registryDependencies": []
+    },
+    {
+      "name": "checkbox",
+      "files": [
+        "shared/spec/checkbox.spec.ts",
+        "shared/spec/common.ts",
+        "shared/tokens/scale-names.ts",
+        "tailwind/components/checkbox/checkbox-variants.ts",
+        "tailwind/components/checkbox/checkbox.tsx",
+        "tailwind/components/checkbox/index.ts",
+        "tailwind/components/utils/tv.ts"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3",
+        "tailwind-merge": "^3.7.3",
+        "tailwind-variants": "^4.2.0"
+      },
+      "registryDependencies": []
+    },
+    {
+      "name": "clipboard",
+      "files": [
+        "tailwind/components/clipboard/clipboard-variants.ts",
+        "tailwind/components/clipboard/clipboard.tsx",
+        "tailwind/components/clipboard/index.ts"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3",
+        "tailwind-merge": "^3.7.3",
+        "tailwind-variants": "^4.2.0"
+      },
+      "registryDependencies": ["button", "field", "input"]
+    },
+    {
+      "name": "color-picker",
+      "files": [
+        "tailwind/components/color-picker/color-picker-variants.ts",
+        "tailwind/components/color-picker/color-picker.tsx",
+        "tailwind/components/color-picker/index.ts"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3",
+        "tailwind-merge": "^3.7.3",
+        "tailwind-variants": "^4.2.0"
+      },
+      "registryDependencies": ["button", "input"]
+    },
+    {
+      "name": "combobox",
+      "files": [
+        "shared/spec/combobox.spec.ts",
+        "shared/spec/common.ts",
+        "shared/tokens/scale-names.ts",
+        "tailwind/components/combobox/combobox-variants.ts",
+        "tailwind/components/combobox/combobox.tsx",
+        "tailwind/components/combobox/index.ts",
+        "tailwind/components/utils/tv.ts"
+      ],
+      "dependencies": {
+        "@kenos-ui/react-combobox": "^0.3.2",
+        "tailwind-merge": "^3.7.3",
+        "tailwind-variants": "^4.2.0"
+      },
+      "registryDependencies": ["button", "input"]
+    },
+    {
+      "name": "date-picker",
+      "files": [
+        "tailwind/components/date-picker/date-picker-variants.ts",
+        "tailwind/components/date-picker/date-picker.tsx",
+        "tailwind/components/date-picker/index.ts"
+      ],
+      "dependencies": {
+        "@kenos-ui/react-datepicker": "^0.5.3",
+        "tailwind-merge": "^3.7.3",
+        "tailwind-variants": "^4.2.0"
+      },
+      "registryDependencies": ["button", "input"],
+      "unavailable": "it needs a version of @kenos-ui/react-datepicker that is not on npm yet."
+    },
+    {
+      "name": "dialog",
+      "files": [
+        "tailwind/components/dialog/dialog-variants.ts",
+        "tailwind/components/dialog/dialog.tsx",
+        "tailwind/components/dialog/index.ts"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3",
+        "tailwind-merge": "^3.7.3",
+        "tailwind-variants": "^4.2.0"
+      },
+      "registryDependencies": ["button"]
+    },
+    {
+      "name": "drawer",
+      "files": [
+        "shared/spec/common.ts",
+        "shared/spec/drawer.spec.ts",
+        "shared/tokens/scale-names.ts",
+        "tailwind/components/drawer/drawer-variants.ts",
+        "tailwind/components/drawer/drawer.tsx",
+        "tailwind/components/drawer/index.ts",
+        "tailwind/components/utils/tv.ts"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3",
+        "tailwind-merge": "^3.7.3",
+        "tailwind-variants": "^4.2.0"
+      },
+      "registryDependencies": ["button", "scroll-area"]
+    },
+    {
+      "name": "field",
+      "files": [
+        "shared/spec/common.ts",
+        "shared/spec/field.spec.ts",
+        "shared/spec/input.spec.ts",
+        "shared/tokens/scale-names.ts",
+        "tailwind/components/field/field-variants.ts",
+        "tailwind/components/field/field.tsx",
+        "tailwind/components/field/index.ts",
+        "tailwind/components/utils/tv.ts"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3",
+        "tailwind-merge": "^3.7.3",
+        "tailwind-variants": "^4.2.0"
+      },
+      "registryDependencies": ["input"]
+    },
+    {
+      "name": "fieldset",
+      "files": [
+        "tailwind/components/fieldset/fieldset-variants.ts",
+        "tailwind/components/fieldset/fieldset.tsx",
+        "tailwind/components/fieldset/index.ts"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3",
+        "tailwind-merge": "^3.7.3",
+        "tailwind-variants": "^4.2.0"
+      },
+      "registryDependencies": []
+    },
+    {
+      "name": "file-upload",
+      "files": [
+        "tailwind/components/file-upload/file-upload-variants.ts",
+        "tailwind/components/file-upload/file-upload.tsx",
+        "tailwind/components/file-upload/index.ts"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3",
+        "tailwind-merge": "^3.7.3",
+        "tailwind-variants": "^4.2.0"
+      },
+      "registryDependencies": ["button"]
+    },
+    {
+      "name": "input",
+      "files": [
+        "shared/spec/common.ts",
+        "shared/spec/input.spec.ts",
+        "shared/tokens/scale-names.ts",
+        "tailwind/components/input/index.ts",
+        "tailwind/components/input/input-variants.ts",
+        "tailwind/components/input/input.tsx",
+        "tailwind/components/utils/tv.ts"
+      ],
+      "dependencies": {
+        "tailwind-merge": "^3.7.3",
+        "tailwind-variants": "^4.2.0"
+      },
+      "registryDependencies": []
+    },
+    {
+      "name": "menu",
+      "files": [
+        "shared/spec/common.ts",
+        "shared/spec/menu.spec.ts",
+        "shared/tokens/scale-names.ts",
+        "tailwind/components/menu/index.ts",
+        "tailwind/components/menu/menu-variants.ts",
+        "tailwind/components/menu/menu.tsx",
+        "tailwind/components/utils/tv.ts"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3",
+        "tailwind-merge": "^3.7.3",
+        "tailwind-variants": "^4.2.0"
+      },
+      "registryDependencies": ["button", "scroll-area"]
+    },
+    {
+      "name": "number-input",
+      "files": [
+        "shared/spec/common.ts",
+        "shared/spec/number-input.spec.ts",
+        "shared/tokens/scale-names.ts",
+        "tailwind/components/number-input/index.ts",
+        "tailwind/components/number-input/number-input-variants.ts",
+        "tailwind/components/number-input/number-input.tsx",
+        "tailwind/components/utils/tv.ts"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3",
+        "tailwind-merge": "^3.7.3",
+        "tailwind-variants": "^4.2.0"
+      },
+      "registryDependencies": []
+    },
+    {
+      "name": "pagination",
+      "files": [
+        "tailwind/components/pagination/index.ts",
+        "tailwind/components/pagination/pagination-variants.ts",
+        "tailwind/components/pagination/pagination.tsx"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3",
+        "tailwind-merge": "^3.7.3",
+        "tailwind-variants": "^4.2.0"
+      },
+      "registryDependencies": ["button"]
+    },
+    {
+      "name": "pin-input",
+      "files": [
+        "shared/spec/common.ts",
+        "shared/spec/pin-input.spec.ts",
+        "shared/tokens/scale-names.ts",
+        "tailwind/components/pin-input/index.ts",
+        "tailwind/components/pin-input/pin-input-variants.ts",
+        "tailwind/components/pin-input/pin-input.tsx",
+        "tailwind/components/utils/tv.ts"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3",
+        "tailwind-merge": "^3.7.3",
+        "tailwind-variants": "^4.2.0"
+      },
+      "registryDependencies": ["input"]
+    },
+    {
+      "name": "popover",
+      "files": [
+        "tailwind/components/popover/index.ts",
+        "tailwind/components/popover/popover-variants.ts",
+        "tailwind/components/popover/popover.tsx"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3",
+        "tailwind-merge": "^3.7.3",
+        "tailwind-variants": "^4.2.0"
+      },
+      "registryDependencies": ["button"]
+    },
+    {
+      "name": "progress",
+      "files": [
+        "shared/spec/common.ts",
+        "shared/spec/progress.spec.ts",
+        "shared/tokens/scale-names.ts",
+        "tailwind/components/progress/index.ts",
+        "tailwind/components/progress/progress-variants.ts",
+        "tailwind/components/progress/progress.tsx",
+        "tailwind/components/utils/tv.ts"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3",
+        "tailwind-merge": "^3.7.3",
+        "tailwind-variants": "^4.2.0"
+      },
+      "registryDependencies": []
+    },
+    {
+      "name": "radio-group",
+      "files": [
+        "shared/spec/common.ts",
+        "shared/spec/radio-group.spec.ts",
+        "shared/tokens/scale-names.ts",
+        "tailwind/components/radio-group/index.ts",
+        "tailwind/components/radio-group/radio-group-variants.ts",
+        "tailwind/components/radio-group/radio-group.tsx",
+        "tailwind/components/utils/tv.ts"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3",
+        "tailwind-merge": "^3.7.3",
+        "tailwind-variants": "^4.2.0"
+      },
+      "registryDependencies": []
+    },
+    {
+      "name": "scroll-area",
+      "files": [
+        "tailwind/components/scroll-area/index.ts",
+        "tailwind/components/scroll-area/scroll-area-variants.ts",
+        "tailwind/components/scroll-area/scroll-area.tsx"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3",
+        "tailwind-merge": "^3.7.3",
+        "tailwind-variants": "^4.2.0"
+      },
+      "registryDependencies": []
+    },
+    {
+      "name": "segment-group",
+      "files": [
+        "shared/spec/common.ts",
+        "shared/spec/segment-group.spec.ts",
+        "shared/tokens/scale-names.ts",
+        "tailwind/components/segment-group/index.ts",
+        "tailwind/components/segment-group/segment-group-variants.ts",
+        "tailwind/components/segment-group/segment-group.tsx",
+        "tailwind/components/utils/tv.ts"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3",
+        "tailwind-merge": "^3.7.3",
+        "tailwind-variants": "^4.2.0"
+      },
+      "registryDependencies": []
+    },
+    {
+      "name": "select",
+      "files": [
+        "shared/spec/common.ts",
+        "shared/spec/select.spec.ts",
+        "shared/tokens/scale-names.ts",
+        "tailwind/components/select/index.ts",
+        "tailwind/components/select/select-variants.ts",
+        "tailwind/components/select/select.tsx",
+        "tailwind/components/utils/tv.ts"
+      ],
+      "dependencies": {
+        "@kenos-ui/react-select": "^0.3.1",
+        "tailwind-merge": "^3.7.3",
+        "tailwind-variants": "^4.2.0"
+      },
+      "registryDependencies": []
+    },
+    {
+      "name": "skeleton",
+      "files": [
+        "tailwind/components/skeleton/index.ts",
+        "tailwind/components/skeleton/skeleton-variants.ts",
+        "tailwind/components/skeleton/skeleton.tsx"
+      ],
+      "dependencies": {
+        "tailwind-merge": "^3.7.3",
+        "tailwind-variants": "^4.2.0"
+      },
+      "registryDependencies": []
+    },
+    {
+      "name": "slider",
+      "files": [
+        "shared/spec/common.ts",
+        "shared/spec/slider.spec.ts",
+        "shared/tokens/scale-names.ts",
+        "tailwind/components/slider/index.ts",
+        "tailwind/components/slider/slider-variants.ts",
+        "tailwind/components/slider/slider.tsx",
+        "tailwind/components/utils/tv.ts"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3",
+        "tailwind-merge": "^3.7.3",
+        "tailwind-variants": "^4.2.0"
+      },
+      "registryDependencies": []
+    },
+    {
+      "name": "switch",
+      "files": [
+        "shared/spec/common.ts",
+        "shared/spec/switch.spec.ts",
+        "shared/tokens/scale-names.ts",
+        "tailwind/components/switch/index.ts",
+        "tailwind/components/switch/switch-variants.ts",
+        "tailwind/components/switch/switch.tsx",
+        "tailwind/components/utils/tv.ts"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3",
+        "tailwind-merge": "^3.7.3",
+        "tailwind-variants": "^4.2.0"
+      },
+      "registryDependencies": []
+    },
+    {
+      "name": "table",
+      "files": [
+        "shared/spec/common.ts",
+        "shared/spec/table.spec.ts",
+        "shared/tokens/scale-names.ts",
+        "tailwind/components/table/index.ts",
+        "tailwind/components/table/table-variants.ts",
+        "tailwind/components/table/table.tsx",
+        "tailwind/components/utils/tv.ts"
+      ],
+      "dependencies": {
+        "tailwind-merge": "^3.7.3",
+        "tailwind-variants": "^4.2.0"
+      },
+      "registryDependencies": []
+    },
+    {
+      "name": "tabs",
+      "files": [
+        "shared/spec/common.ts",
+        "shared/spec/tabs.spec.ts",
+        "shared/tokens/scale-names.ts",
+        "tailwind/components/tabs/index.ts",
+        "tailwind/components/tabs/tabs-variants.ts",
+        "tailwind/components/tabs/tabs.tsx",
+        "tailwind/components/utils/tv.ts"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3",
+        "tailwind-merge": "^3.7.3",
+        "tailwind-variants": "^4.2.0"
+      },
+      "registryDependencies": []
+    },
+    {
+      "name": "tags-input",
+      "files": [
+        "shared/spec/common.ts",
+        "shared/spec/tags-input.spec.ts",
+        "shared/tokens/scale-names.ts",
+        "tailwind/components/tags-input/index.ts",
+        "tailwind/components/tags-input/tags-input-variants.ts",
+        "tailwind/components/tags-input/tags-input.tsx",
+        "tailwind/components/utils/tv.ts"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3",
+        "tailwind-merge": "^3.7.3",
+        "tailwind-variants": "^4.2.0"
+      },
+      "registryDependencies": []
+    },
+    {
+      "name": "textarea",
+      "files": [
+        "shared/spec/common.ts",
+        "shared/spec/field.spec.ts",
+        "shared/tokens/scale-names.ts",
+        "tailwind/components/textarea/index.ts",
+        "tailwind/components/textarea/textarea.tsx"
+      ],
+      "dependencies": {
+        "tailwind-merge": "^3.7.3",
+        "tailwind-variants": "^4.2.0"
+      },
+      "registryDependencies": ["field"]
+    },
+    {
+      "name": "toast",
+      "files": [
+        "tailwind/components/toast/index.ts",
+        "tailwind/components/toast/toast-variants.ts",
+        "tailwind/components/toast/toast.tsx"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3"
+      },
+      "registryDependencies": ["button"]
+    },
+    {
+      "name": "tooltip",
+      "files": [
+        "tailwind/components/tooltip/index.ts",
+        "tailwind/components/tooltip/tooltip-variants.ts",
+        "tailwind/components/tooltip/tooltip.tsx"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3",
+        "tailwind-merge": "^3.7.3",
+        "tailwind-variants": "^4.2.0"
+      },
+      "registryDependencies": []
+    },
+    {
+      "name": "tree-view",
+      "files": [
+        "tailwind/components/tree-view/index.ts",
+        "tailwind/components/tree-view/tree-view-variants.ts",
+        "tailwind/components/tree-view/tree-view.tsx"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3",
+        "tailwind-merge": "^3.7.3",
+        "tailwind-variants": "^4.2.0"
+      },
+      "registryDependencies": []
+    }
+  ]
+}
