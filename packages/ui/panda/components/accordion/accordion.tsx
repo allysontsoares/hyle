@@ -45,6 +45,14 @@ export function AccordionTrigger({
   );
 }
 
-export function AccordionContent({ className, ...props }: ComponentProps<typeof Ark.ItemContent>) {
-  return <Ark.ItemContent className={cx(classes.itemContent, className)} {...props} />;
+export function AccordionContent({
+  className,
+  children,
+  ...props
+}: ComponentProps<typeof Ark.ItemContent>) {
+  return (
+    <Ark.ItemContent className={cx(classes.itemContent, className)} {...props}>
+      <div className={classes.itemBody}>{children}</div>
+    </Ark.ItemContent>
+  );
 }

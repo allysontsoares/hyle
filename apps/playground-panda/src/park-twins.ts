@@ -60,6 +60,18 @@ const CHANGES: [part: RegExp, props: string[], state?: RegExp][] = [
   // Icons get a size; the close button sits in the corner; layers get a z-index.
   [/^(accordion|tagsInput)\//, SVG],
   [/^accordion\/item-indicator\//, BOX],
+  // The padding is on an element inside, so that the height does not jump.
+  [
+    /^accordion\/item-content\//,
+    [
+      ...BOX,
+      ...PADDING,
+      "transition-property",
+      "transition-duration",
+      "transition-timing-function",
+    ],
+  ],
+  [/^accordion\/(root|item)\//, ["height"]],
   [/^fileUpload\//, ["svg color"]],
   [/^fileUpload\/item-preview\//, COLOR],
   [/^popover\/(positioner|content)\//, ["height", "width", "padding-right"]],

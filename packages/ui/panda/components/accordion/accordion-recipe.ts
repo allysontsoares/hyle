@@ -6,7 +6,7 @@ import type { AccordionSize } from "../../../shared/spec/accordion.spec";
 export type { AccordionSize };
 
 export const accordionRecipe = sva({
-  slots: ["root", "itemTrigger", "itemIndicator", "itemContent"],
+  slots: ["root", "itemTrigger", "itemIndicator", "itemContent", "itemBody"],
   base: {
     root: {
       // Park leaves the color to the page, which may have it as the text's.
@@ -53,9 +53,6 @@ export const accordionRecipe = sva({
     itemContent: {
       color: "fg.muted",
       overflow: "hidden",
-      transitionDuration: "normal",
-      transitionTimingFunction: "default",
-      transitionProperty: "padding-bottom",
       _open: { animation: "collapse-in" },
       _closed: { animation: "collapse-out" },
     },
@@ -64,7 +61,8 @@ export const accordionRecipe = sva({
     size: {
       md: {
         itemTrigger: { paddingBlock: "4" },
-        itemContent: { paddingBottom: "6", paddingRight: "8", _closed: { paddingBottom: "0" } },
+        // Park pads `itemContent`: there, the padding shows at once and the height jumps.
+        itemBody: { paddingBottom: "6", paddingRight: "8" },
       },
     },
   },

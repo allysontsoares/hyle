@@ -4,7 +4,7 @@ import { defineSpec } from "./common";
 export const accordionSpec = defineSpec({
   name: "accordion",
   parkRecipe: "accordion",
-  slots: ["root", "itemTrigger", "itemIndicator", "itemContent"],
+  slots: ["root", "itemTrigger", "itemIndicator", "itemContent", "itemBody"],
   variants: { size: ["md"] },
   defaultVariants: { size: "md" },
   colorPalette: null,

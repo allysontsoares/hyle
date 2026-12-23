@@ -28,13 +28,14 @@ export const accordionVariants = tv({
       "[&_svg]:size-5",
     ],
     itemContent: [
-      "text-fg-muted overflow-hidden duration-(--durations-normal) ease-default",
-      "[transition-property:padding-bottom]",
+      "text-fg-muted overflow-hidden",
       "open:animate-collapse-in",
       "closed:animate-collapse-out",
     ],
+    itemBody: "",
   },
-  variants: { size: { md: { itemTrigger: "py-4", itemContent: ["pb-6 pr-8", "closed:pb-0"] } } },
+  // Park pads `itemContent`: there, the padding shows at once and the height jumps.
+  variants: { size: { md: { itemTrigger: "py-4", itemBody: "pb-6 pr-8" } } },
   defaultVariants: { size: "md" },
 });
 
@@ -46,5 +47,6 @@ export function accordionClasses(props: { size?: AccordionSize | undefined } = {
     itemTrigger: s.itemTrigger(),
     itemIndicator: s.itemIndicator(),
     itemContent: s.itemContent(),
+    itemBody: s.itemBody(),
   };
 }
