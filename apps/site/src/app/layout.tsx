@@ -14,10 +14,10 @@ const commissioner = Commissioner({
 export const metadata: Metadata = {
   title: {
     template: "%s | Hylē",
-    default: "Hylē — Copy-paste React components on Park UI tokens",
+    default: "Hylē — Copy-paste React components for Panda CSS and Tailwind CSS",
   },
   description:
-    "Copy-paste React components with Park UI tokens and Radix Colors, styled with Panda CSS or Tailwind CSS.",
+    "Copy-paste React components you own, styled with Panda CSS or Tailwind CSS. Identical in both.",
 };
 
 export default function Layout({ children }: LayoutProps<"/">) {

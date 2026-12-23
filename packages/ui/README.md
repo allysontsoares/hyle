@@ -1,6 +1,6 @@
 # Hylē
 
-Copy-paste React components on Park UI tokens, for **Panda CSS** or **Tailwind CSS v4**. Same API, same pixels.
+Copy-paste React components for **Panda CSS** or **Tailwind CSS v4**. Same API, same pixels.
 
 This package is the CLI. It copies the source of the components into your app, where it is yours to change.
 
@@ -24,7 +24,7 @@ export default function Page() {
 - `init` takes the theme: `--accent teal --gray slate --radius md`. Run it again to change it.
 - `add` never replaces a file you edited, unless you pass `--overwrite`.
 - Dark mode follows a `dark` class on `<html>`.
-- The Tailwind theme replaces Tailwind's default scales (text, radius, shadow…) with Park UI's, and keeps its colors.
+- The Tailwind theme replaces Tailwind's default scales (text, radius, shadow…) with Hylē's, and keeps its colors.
 - `date-picker` waits for a Kenos UI release and cannot be added yet.
 
 Run `bunx @hyle-ui/react --help` for every option.

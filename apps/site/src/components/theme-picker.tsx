@@ -61,8 +61,7 @@ export function ThemeChoices() {
           {(value) => <span className="size-6 rounded-l2" style={dot(value)} />}
         </Choices>
         <p className="mt-2 hidden text-xs text-fg-muted dark:block">
-          In dark mode the accent is always the neutral scale, as in Park UI. Switch to light to see
-          it.
+          In dark mode the accent is always the neutral scale. Switch to light to see it.
         </p>
       </div>
       <Choices name="gray" label="Gray" values={GRAY_COLORS}>

@@ -20,11 +20,6 @@ const TOKENS = [
 
 const FOUNDATIONS = [
   {
-    name: "Park UI",
-    href: "https://park-ui.com/",
-    text: "The look: its tokens and component recipes.",
-  },
-  {
     name: "Radix Colors",
     href: "https://www.radix-ui.com/colors",
     text: "Every scale, light and dark, as your accent or gray.",
@@ -175,7 +170,7 @@ export default function HomePage() {
       </section>
 
       <section className="border-t border-border-subtle bg-bg-subtle">
-        <dl className={`${container} grid gap-x-10 gap-y-8 py-14 sm:grid-cols-2 lg:grid-cols-4`}>
+        <dl className={`${container} grid gap-x-10 gap-y-8 py-14 sm:grid-cols-3`}>
           {FOUNDATIONS.map(({ name, href, text }) => (
             <div key={name}>
               <dt>
@@ -199,7 +194,13 @@ export default function HomePage() {
             </span>
             , matter: what a form is made from.
           </p>
-          <p>MIT license</p>
+          <p>
+            MIT license. Design tokens from{" "}
+            <a href="https://park-ui.com/" className="underline-offset-4 hover:underline">
+              Park UI
+            </a>
+            .
+          </p>
         </div>
       </footer>
     </>
