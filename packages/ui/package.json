@@ -1,8 +1,26 @@
 {
   "name": "@hyle-ui/react",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Hylē — copy-paste React components on Park UI tokens. Panda CSS or Tailwind CSS.",
+  "keywords": [
+    "ark-ui",
+    "cli",
+    "components",
+    "design-system",
+    "kenos-ui",
+    "panda-css",
+    "park-ui",
+    "react",
+    "tailwindcss"
+  ],
+  "homepage": "https://github.com/allysontsoares/hyle#readme",
+  "bugs": "https://github.com/allysontsoares/hyle/issues",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/allysontsoares/hyle.git",
+    "directory": "packages/ui"
+  },
   "bin": {
     "hyle": "./cli/bin.ts"
   },
@@ -43,7 +61,8 @@
     "extract:park": "bun scripts/extract-park-tokens.ts",
     "generate:tokens": "bun scripts/generate-tokens.ts",
     "build:registry": "bun scripts/build-registry.ts && oxfmt registry",
-    "smoke": "bun scripts/smoke.ts"
+    "smoke": "bun scripts/smoke.ts",
+    "prepublishOnly": "bun run check-types && bun run lint && bun run test"
   },
   "dependencies": {
     "@pandacss/preset-base": "1.12.3",
