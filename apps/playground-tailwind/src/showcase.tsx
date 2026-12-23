@@ -18,6 +18,8 @@ import { INPUT_SIZES } from "@hyle-ui/react/shared/spec/input.spec";
 import { MENU_SIZES } from "@hyle-ui/react/shared/spec/menu.spec";
 import { SELECT_SIZES } from "@hyle-ui/react/shared/spec/select.spec";
 
+import { cloneParkTwins, isDeliberate, PRESSABLE_TWINS, tagParkParts } from "./park-twins";
+
 type ButtonLike = ComponentType<ButtonSpecProps & { children?: ReactNode; "aria-label"?: string }>;
 
 const Icon = () => (
@@ -1386,7 +1388,7 @@ function expectedHyle(key: string, prop: string, state: string, park: string): s
       if (/^(cursor|background-color|svg color|border-top-color|outline-color)$/.test(prop))
         return null;
   }
-  if (SKIP[key]?.includes(prop)) return null;
+  if (isDeliberate(key, prop, state) || SKIP[key]?.includes(prop)) return null;
   if (DRAWER_CHANGES.some(([re, props]) => re.test(key) && props.includes(prop))) return null;
   // Computed `min-width` reads `auto` only for flex items: the reference image is one.
   if (/^avatar-.*-image$/.test(key) && prop === "min-width") return null;
@@ -1399,7 +1401,7 @@ function expectedHyle(key: string, prop: string, state: string, park: string): s
   if (/^select-.*-root$/.test(key) && (prop === "position" || prop === "height")) return null;
   // The date picker reference has other contents (one input, a short month name).
   if (prop === "width" && key.startsWith("dp-")) return null;
-  if (!PRESSABLE.test(key)) return park;
+  if (!PRESSABLE.test(key) && !PRESSABLE_TWINS.test(key)) return park;
   if (prop === "transition-property") return `${park}, scale`;
   if (prop === "scale" && state === "pressed") return "0.95";
   return park;
@@ -1570,12 +1572,18 @@ function setStateAttributes(el: Element, attrs: string[]): (() => void)[] {
 
 function styleOf(el: Element): Record<string, string> {
   // Read end values, not the first frame of a running transition.
-  for (const animation of el.getAnimations({ subtree: true })) animation.finish();
+  for (const animation of el.getAnimations({ subtree: true }))
+    if (animation.effect?.getComputedTiming().endTime !== Infinity) animation.finish();
   const own = getComputedStyle(el);
   const svg = el.querySelector("svg");
   const svgStyle = svg ? getComputedStyle(svg) : null;
+  // Panda spells `background` out.
+  const read = (p: string) =>
+    own
+      .getPropertyValue(p)
+      .replace("background, background-color, background-image, background-position", "background");
   return {
-    ...Object.fromEntries(PROPS.map((p) => [p, own.getPropertyValue(p)])),
+    ...Object.fromEntries(PROPS.map((p) => [p, read(p)])),
     ...(svgStyle && {
       "svg width": svgStyle.width,
       "svg height": svgStyle.height,
@@ -1587,6 +1595,7 @@ function styleOf(el: Element): Record<string, string> {
 /** Diff each Hylē button against its Park twin, in every state. Empty array = identical. */
 function compareWithPark() {
   tagHyleTargets();
+  const removeTwins = cloneParkTwins();
   const diffs: string[] = [];
   for (const park of document.querySelectorAll('[data-engine="park"][data-compare]')) {
     const key = park.getAttribute("data-compare");
@@ -1607,12 +1616,14 @@ function compareWithPark() {
       undo.forEach((fn) => fn());
     }
   }
+  removeTwins();
   return diffs;
 }
 
 /** Computed styles of every Hylē button in every state, to diff one engine against the other. */
 function snapshotHyle() {
   tagHyleTargets();
+  tagParkParts();
   const out: Record<string, Record<string, string>> = {};
   for (const el of document.querySelectorAll('[data-engine="hyle"][data-compare]')) {
     for (const [state, attrs] of Object.entries(STATES)) {
