@@ -1,0 +1,36 @@
+---
+title: Action Bar
+description: "Actions for the selected items, at the bottom of the window."
+---
+
+<Demo name="action-bar/basic" controls />
+
+## Installation
+
+<Install name="action-bar" />
+
+The exit animation, Escape and stacking come from Ark UI's [Popover](https://ark-ui.com/docs/components/popover).
+
+## Opening and closing
+
+The selection decides: pass `open` while something is selected, and clear the selection in `onOpenChange`. Escape and the close button call it. Clicks on the page don't, so people can go on selecting.
+
+The bar never takes focus from the list. It renders at the end of the page, so that is where Tab finds it. With `portal={false}`, it comes right after the list instead.
+
+## With a dialog
+
+A dialog opened from the bar covers it. `placement` moves the bar to `bottom-start` or `bottom-end`.
+
+<Demo name="action-bar/dialog" />
+
+## Options
+
+<Options name="action-bar" />
+
+## Parts
+
+<Parts name="action-bar" />
+
+## Source
+
+<Source name="action-bar" />

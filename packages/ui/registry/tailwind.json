@@ -27,6 +27,24 @@
       "registryDependencies": []
     },
     {
+      "name": "action-bar",
+      "files": [
+        "shared/spec/action-bar.spec.ts",
+        "shared/spec/common.ts",
+        "shared/tokens/scale-names.ts",
+        "tailwind/components/action-bar/action-bar-variants.ts",
+        "tailwind/components/action-bar/action-bar.tsx",
+        "tailwind/components/action-bar/index.ts",
+        "tailwind/components/utils/tv.ts"
+      ],
+      "dependencies": {
+        "@ark-ui/react": "^5.40.3",
+        "tailwind-merge": "^3.7.3",
+        "tailwind-variants": "^4.2.0"
+      },
+      "registryDependencies": ["button"]
+    },
+    {
       "name": "alert",
       "files": [
         "tailwind/components/alert/alert-variants.ts",

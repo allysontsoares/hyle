@@ -51,6 +51,19 @@ const AccentLine = (props: SVGProps<SVGPathElement>) => (
 const Backdrop = () => <rect width={200} height={112} fill="var(--colors-gray-a4)" />;
 
 const DRAWINGS: Record<string, ReactNode> = {
+  "action-bar": (
+    <>
+      <Text x={40} y={20} w={120} />
+      <Text x={40} y={32} w={96} />
+      <Text x={40} y={44} w={108} />
+      <Box x={34} y={66} w={132} h={26} />
+      <Strong x={44} y={76.5} w={30} />
+      <Fill x={83} y={72} w={1} h={14} />
+      <Text x={93} y={76.5} w={22} />
+      <Text x={122} y={76.5} w={18} fill="var(--colors-red-9)" />
+      <Line d="m152 76.5 5 5m0-5-5 5" strokeWidth={1.5} />
+    </>
+  ),
   accordion: (
     <>
       <Strong x={45} y={24} w={50} />
@@ -73,15 +86,17 @@ const DRAWINGS: Record<string, ReactNode> = {
   ),
   "angle-slider": (
     <>
+      <circle cx={100} cy={56} r={30} fill="none" stroke="var(--colors-gray-5)" strokeWidth={7} />
+      <AccentLine d="M100 26a30 30 0 0 1 21.2 8.8" strokeWidth={7} />
       <circle
-        cx={100}
-        cy={56}
-        r={28}
+        cx={121.2}
+        cy={34.8}
+        r={5.5}
         fill="var(--colors-bg-default)"
-        stroke="var(--colors-border-default)"
+        stroke="var(--colors-accent-default)"
+        strokeWidth={2}
       />
-      <AccentLine d="m108 48 12-12" strokeWidth={3} />
-      <Dot cx={100} cy={56} r={2.5} />
+      <Strong x={90} y={53.5} w={20} />
     </>
   ),
   avatar: (

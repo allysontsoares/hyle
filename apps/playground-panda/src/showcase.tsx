@@ -982,13 +982,50 @@ export function DrawerShowcase({
   );
 }
 
+type ButtonModule = typeof import("@hyle-ui/react/panda/components/button/button");
+type ActionBarModule = typeof import("@hyle-ui/react/panda/components/action-bar/action-bar");
+
+/** Opened by a button, so that it does not cover the other showcases. */
+export function ActionBarShowcase({
+  actionBar: a,
+  Button,
+}: {
+  actionBar: ActionBarModule;
+  Button: ButtonModule["Button"];
+}) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div data-showcase="action-bar" style={{ ...row, marginTop: 32 }}>
+      <Button variant="outline" onClick={() => setOpen(true)}>
+        Action bar
+      </Button>
+      <a.ActionBar open={open} onOpenChange={(details) => setOpen(details.open)}>
+        <a.ActionBarContent>
+          <a.ActionBarSelection>2 selected</a.ActionBarSelection>
+          <a.ActionBarSeparator />
+          <Button size="sm" variant="ghost">
+            Share
+          </Button>
+          <a.ActionBarSeparator />
+          <a.ActionBarCloseTrigger />
+        </a.ActionBarContent>
+      </a.ActionBar>
+    </div>
+  );
+}
+
 type AngleSliderModule = typeof import("@hyle-ui/react/panda/components/angle-slider/angle-slider");
 
 export function AngleSliderShowcase({ angleSlider: a }: { angleSlider: AngleSliderModule }) {
   return (
     <div data-showcase="angle-slider" style={{ ...row, gap: 32, marginTop: 32 }}>
       <a.AngleSlider label="Rotation" name="rotation" defaultValue={45} />
-      <a.AngleSlider label="Steps of 15" step={15} defaultValue={90} />
+      <a.AngleSlider
+        label="Steps of 45"
+        step={45}
+        markers={[0, 45, 90, 135, 180, 225, 270, 315]}
+        defaultValue={90}
+      />
       <a.AngleSlider label="Invalid" invalid defaultValue={200} />
       <a.AngleSlider label="Read-only" readOnly defaultValue={270} />
       <a.AngleSlider label="Disabled" disabled defaultValue={135} />

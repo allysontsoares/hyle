@@ -3,6 +3,7 @@
  */
 export * from "./common";
 export * from "./accordion.spec";
+export * from "./action-bar.spec";
 export * from "./alert.spec";
 export * from "./angle-slider.spec";
 export * from "./avatar.spec";

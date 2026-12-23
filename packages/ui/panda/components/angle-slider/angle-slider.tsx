@@ -62,26 +62,26 @@ export function AngleSliderValueText({
   );
 }
 
-const MARKERS = [0, 45, 90, 135, 180, 225, 270, 315];
-
 export type AngleSliderProps = Omit<AngleSliderRootProps, "children"> & {
   /** Without it, pass an `aria-label`. */
   label?: ReactNode;
-  /** Angles to mark on the dial. Default: every 45°. */
+  /** Angles to mark inside the ring. */
   markers?: readonly number[];
 };
 
-/** Label, dial with markers and thumb, and the value at its center. */
-export function AngleSlider({ label, markers = MARKERS, ...props }: AngleSliderProps) {
+/** Label, ring with its thumb, and the value at its center. */
+export function AngleSlider({ label, markers, ...props }: AngleSliderProps) {
   return (
     <AngleSliderRoot {...props}>
       {label ? <AngleSliderLabel>{label}</AngleSliderLabel> : null}
       <AngleSliderControl>
-        <AngleSliderMarkerGroup>
-          {markers.map((angle) => (
-            <AngleSliderMarker key={angle} value={angle} />
-          ))}
-        </AngleSliderMarkerGroup>
+        {markers ? (
+          <AngleSliderMarkerGroup>
+            {markers.map((angle) => (
+              <AngleSliderMarker key={angle} value={angle} />
+            ))}
+          </AngleSliderMarkerGroup>
+        ) : null}
         <AngleSliderThumb />
         <AngleSliderValueText />
       </AngleSliderControl>

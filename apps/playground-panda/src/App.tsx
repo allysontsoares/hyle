@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 
 import * as accordion from "@hyle-ui/react/panda/components/accordion";
 import * as alert from "@hyle-ui/react/panda/components/alert";
+import * as actionBar from "@hyle-ui/react/panda/components/action-bar";
 import * as angleSlider from "@hyle-ui/react/panda/components/angle-slider";
 import * as avatar from "@hyle-ui/react/panda/components/avatar";
 import { Badge } from "@hyle-ui/react/panda/components/badge";
@@ -43,6 +44,7 @@ import * as tooltip from "@hyle-ui/react/panda/components/tooltip";
 import * as treeView from "@hyle-ui/react/panda/components/tree-view";
 
 import {
+  ActionBarShowcase,
   AngleSliderShowcase,
   AvatarShowcase,
   BadgeShowcase,
@@ -125,6 +127,7 @@ export default function App() {
       <MenuShowcase menu={menu} IconButton={IconButton} />
       <DrawerShowcase drawer={drawer} Button={Button} />
       <AvatarShowcase avatar={avatar} />
+      <ActionBarShowcase actionBar={actionBar} Button={Button} />
       <AngleSliderShowcase angleSlider={angleSlider} />
       <ClipboardShowcase clipboard={clipboard} />
       <FieldShowcase field={field} />
