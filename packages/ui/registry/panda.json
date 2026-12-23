@@ -8,6 +8,7 @@
       "shared/tokens/park.generated.ts",
       "shared/tokens/scale-names.ts",
       "shared/tokens/scales.ts",
+      "shared/tokens/theme-options.ts",
       "shared/tokens/theme.ts",
       "shared/tokens/types.ts"
     ],

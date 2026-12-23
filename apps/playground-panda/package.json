@@ -6,9 +6,9 @@
   "scripts": {
     "codegen": "cd ../../packages/ui/panda && panda codegen",
     "dev": "bun run codegen && vite",
-    "build": "bun run codegen && tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "check-types": "bun run codegen && tsc --noEmit",
+    "check-types": "tsc --noEmit",
     "lint": "oxlint -c ../../.oxlintrc.json src"
   },
   "dependencies": {

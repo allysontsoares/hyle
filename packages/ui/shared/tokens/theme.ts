@@ -14,57 +14,10 @@
  */
 import { parkAccentDark, parkColors, parkKeyframes, parkTokens } from "./park.generated";
 import { modeScaleVars, rawScaleVars, STEP_KEYS, type Scale } from "./scales";
+import type { AccentColor, BorderRadius, ThemeConfig } from "./theme-options";
 import type { Keyframes, ModeVars, VarMap } from "./types";
 
-export const ACCENT_COLORS = [
-  "neutral",
-  "amber",
-  "blue",
-  "bronze",
-  "brown",
-  "crimson",
-  "cyan",
-  "gold",
-  "grass",
-  "green",
-  "indigo",
-  "iris",
-  "jade",
-  "lime",
-  "mint",
-  "orange",
-  "pink",
-  "plum",
-  "purple",
-  "red",
-  "ruby",
-  "sky",
-  "teal",
-  "tomato",
-  "violet",
-  "yellow",
-] as const satisfies readonly Scale[];
-
-export const GRAY_COLORS = [
-  "neutral",
-  "mauve",
-  "olive",
-  "sage",
-  "sand",
-  "slate",
-] as const satisfies readonly Scale[];
-
-export const BORDER_RADII = ["none", "xs", "sm", "md", "lg", "xl", "2xl"] as const;
-
-export type AccentColor = (typeof ACCENT_COLORS)[number];
-export type GrayColor = (typeof GRAY_COLORS)[number];
-export type BorderRadius = (typeof BORDER_RADII)[number];
-
-export interface ThemeConfig {
-  accentColor: AccentColor;
-  grayColor: GrayColor;
-  borderRadius: BorderRadius;
-}
+export * from "./theme-options";
 
 /** Hylē's default theme. */
 export const DEFAULT_THEME: ThemeConfig = {
