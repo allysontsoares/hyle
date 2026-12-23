@@ -89,18 +89,19 @@ function Comment({ children }: { children: string }) {
 export async function Parts({ name }: { name: string }) {
   const { parts } = await getComponentData(name);
   return (
-    <ul>
+    <dl className="not-prose my-6 border-t border-border-subtle">
       {parts.map((part) => (
-        <li key={part.name}>
-          <code>{part.name}</code>
-          {part.description ? (
-            <>
-              : <Comment>{part.description}</Comment>
-            </>
-          ) : null}
-        </li>
+        <div
+          key={part.name}
+          className="grid gap-x-6 gap-y-1 border-b border-border-subtle py-3 sm:grid-cols-[14rem_1fr]"
+        >
+          <dt className={`${code} wrap-anywhere`}>{part.name}</dt>
+          <dd className="text-sm text-fg-muted [&_code]:font-mono [&_code]:text-[0.8125rem] [&_code]:text-fg-default">
+            {part.description ? <Comment>{part.description}</Comment> : null}
+          </dd>
+        </div>
       ))}
-    </ul>
+    </dl>
   );
 }
 
@@ -108,7 +109,10 @@ export async function Parts({ name }: { name: string }) {
 export async function Source({ name }: { name: string }) {
   const { sources } = await getComponentData(name);
   const files = (engine: Engine) => (
-    <Tabs items={sources[engine].map((file) => file.path.split("/").at(-1) ?? "")}>
+    <Tabs
+      className="rounded-l3"
+      items={sources[engine].map((file) => file.path.split("/").at(-1) ?? "")}
+    >
       {sources[engine].map((file) => (
         <Tab key={file.path} value={file.path.split("/").at(-1) ?? ""}>
           <ServerCodeBlock

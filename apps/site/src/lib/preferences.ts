@@ -18,7 +18,7 @@ export const ENGINE_LABELS: Record<Engine, string> = {
 };
 
 const KEY = "hyle-preferences";
-const DEFAULTS: Preferences = {
+export const DEFAULTS: Preferences = {
   engine: "tailwind",
   accent: "indigo",
   gray: "neutral",

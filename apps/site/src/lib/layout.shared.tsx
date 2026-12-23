@@ -11,7 +11,7 @@ export function baseOptions(): BaseLayoutProps {
     githubUrl: "https://github.com/allysontsoares/hyle",
     links: [
       { type: "main", on: "nav", url: "/docs", text: "Docs" },
-      { type: "main", on: "nav", url: "/docs/components/button", text: "Components" },
+      { type: "main", on: "nav", url: "/docs/components", text: "Components" },
       { type: "custom", on: "nav", secondary: true, children: <ThemePicker /> },
     ],
   };

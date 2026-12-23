@@ -1,22 +1,20 @@
 "use client";
 
 import { Clipboard } from "@/components/ui/clipboard";
-import { usePreferences } from "@/lib/preferences";
-import { EngineSwitch } from "../engine-switch";
+import { DEFAULTS, usePreferences, type Preferences } from "@/lib/preferences";
 
-/** The command that starts everything, for the engine the reader picks. */
-export function InstallCommand() {
-  const { engine } = usePreferences();
+const THEME_FLAGS = ["accent", "gray", "radius"] as const satisfies (keyof Preferences)[];
+
+/** The command that sets up the engine and theme the reader picked. */
+export function InitCommand() {
+  const preferences = usePreferences();
+  const flags = THEME_FLAGS.filter((name) => preferences[name] !== DEFAULTS[name]).map(
+    (name) => ` --${name} ${preferences[name]}`,
+  );
   return (
-    <div className="grid content-start gap-4">
-      <div className="justify-self-start">
-        <EngineSwitch />
-      </div>
-      <Clipboard
-        className="[&_input]:font-mono"
-        value={`bunx @hyle-ui/react init --engine ${engine}`}
-      />
-      <Clipboard className="[&_input]:font-mono" value="bunx @hyle-ui/react add button" />
-    </div>
+    <Clipboard
+      className="[&_input]:font-mono [&_input]:text-sm"
+      value={`bunx @hyle-ui/react init --engine ${preferences.engine}${flags.join("")}`}
+    />
   );
 }

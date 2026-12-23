@@ -31,15 +31,42 @@
   --color-fd-ring: var(--colors-accent-default);
 }
 
-.dark #nd-sidebar {
-  --color-fd-muted: var(--colors-bg-muted);
-  --color-fd-secondary: var(--colors-bg-emphasized);
-  --color-fd-muted-foreground: var(--colors-fg-muted);
+/* One family for the site: plain Commissioner for text, its flared cut for titles. */
+:root {
+  --fonts-sans: var(--font-commissioner), ui-sans-serif, system-ui, sans-serif;
+  --fd-layout-width: 84rem;
+}
+
+#nd-home-layout {
+  --fd-layout-width: 84rem;
+}
+
+/* The docs bar reaches both edges of the window; what is inside keeps to the layout's width. */
+#nd-subnav {
+  grid-column: 1 / -1;
+  /* Its width must not size the columns it crosses. */
+  contain: inline-size;
+}
+
+#nd-subnav > div {
+  border-color: var(--colors-border-subtle);
+  padding-inline: max(1.5rem, calc((100% - var(--fd-layout-width)) / 2 + 1.5rem));
+}
+
+#nd-nav nav {
+  padding-inline: 1.5rem;
+}
+
+/* Fumadocs' code blocks, with Hylē's corners. */
+figure.shiki:not(.rounded-none) {
+  border-radius: var(--radii-l3);
+  box-shadow: none;
 }
 
 @layer base {
   body {
     background: var(--colors-bg-canvas);
+    font-family: var(--fonts-sans);
     color: var(--colors-fg-default);
   }
 }
