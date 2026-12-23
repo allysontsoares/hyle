@@ -9,7 +9,7 @@
  * recipes at chakra-ui/park-ui@40f8451 plugins/panda/src/theme/recipes, which also give
  * the default variants). The token tests' fixture `park-recipes.css` holds those rules.
  */
-import { SCALES } from "../tokens/scales";
+import { SCALES } from "../tokens/scale-names";
 
 /**
  * Component states and the selectors Park's recipes use for them. Implementations style

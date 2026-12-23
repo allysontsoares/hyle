@@ -4,7 +4,8 @@
  * - `:where(:root, :host)` and `.dark` declare the same variables, with the same values,
  *   as the Panda preset's tokens layer (Park UI names: `--colors-*`, `--radii-*`…).
  * - `@theme inline` maps Tailwind's namespaces onto them (`bg-accent-default`,
- *   `rounded-l2`, `shadow-md`…). The default theme is reset so the vocabulary is Park's.
+ *   `rounded-l2`, `shadow-md`…). Tailwind's default theme is reset, so the vocabulary is
+ *   Park's, except its colors: apps that already use `bg-zinc-50` keep working.
  * - Spacing uses Tailwind's multiplier: every Park spacing step is a multiple of 0.25rem.
  * - State variants (`hover:`, `disabled:`, `selected:`…) use Panda's condition selectors,
  *   read from `@pandacss/preset-base`, so both engines match the same elements.
@@ -39,6 +40,26 @@ const NAMESPACES: [park: string, tailwind: string][] = [
 ];
 
 const SPACING_UNIT = "0.25rem";
+
+/** Tailwind's default namespaces that Hylē replaces: all of them but `--color-*`. */
+const RESET_NAMESPACES = [
+  "animate",
+  "aspect",
+  "blur",
+  "breakpoint",
+  "container",
+  "default",
+  "drop-shadow",
+  "ease",
+  "font",
+  "inset-shadow",
+  "leading",
+  "perspective",
+  "radius",
+  "shadow",
+  "text",
+  "tracking",
+];
 
 function themeMapping(base: VarMap): string[] {
   const lines: string[] = [];
@@ -119,8 +140,9 @@ export function createTailwindThemeCss(config: ThemeConfig = DEFAULT_THEME): str
 
   return [
     "/**",
-    " * Hylē theme for Tailwind CSS v4 — generated from packages/ui/shared/tokens.",
-    " * Do not edit by hand: run `bun run generate:tokens` in packages/ui.",
+    " * Hylē theme for Tailwind CSS v4 — generated, do not edit by hand.",
+    " * Change it with `hyle init --accent <scale> --gray <scale> --radius <size>`",
+    " * (in Hylē's own repository: `bun run generate:tokens` in packages/ui).",
     " * Tokens derived from Park UI and Radix Colors (MIT).",
     " */",
     "",
@@ -129,7 +151,11 @@ export function createTailwindThemeCss(config: ThemeConfig = DEFAULT_THEME): str
     "",
     `@source inline("palette-{${COLOR_PALETTES.join(",")}}");`,
     "",
-    block("@theme", ["--*: initial;", `--spacing: ${SPACING_UNIT};`, ...breakpoints]),
+    block("@theme", [
+      ...RESET_NAMESPACES.map((namespace) => `--${namespace}-*: initial;`),
+      `--spacing: ${SPACING_UNIT};`,
+      ...breakpoints,
+    ]),
     "",
     block("@theme inline", [
       ...themeMapping(base),

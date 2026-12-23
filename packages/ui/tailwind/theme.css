@@ -1,6 +1,7 @@
 /**
- * Hylē theme for Tailwind CSS v4 — generated from packages/ui/shared/tokens.
- * Do not edit by hand: run `bun run generate:tokens` in packages/ui.
+ * Hylē theme for Tailwind CSS v4 — generated, do not edit by hand.
+ * Change it with `hyle init --accent <scale> --gray <scale> --radius <size>`
+ * (in Hylē's own repository: `bun run generate:tokens` in packages/ui).
  * Tokens derived from Park UI and Radix Colors (MIT).
  */
 
@@ -23,7 +24,22 @@
 @source inline("palette-{accent,gray,amber,blue,bronze,brown,crimson,cyan,gold,grass,green,indigo,iris,jade,lime,mauve,mint,olive,orange,pink,plum,purple,red,ruby,sage,sand,sky,slate,teal,tomato,violet,yellow,neutral}");
 
 @theme {
-  --*: initial;
+  --animate-*: initial;
+  --aspect-*: initial;
+  --blur-*: initial;
+  --breakpoint-*: initial;
+  --container-*: initial;
+  --default-*: initial;
+  --drop-shadow-*: initial;
+  --ease-*: initial;
+  --font-*: initial;
+  --inset-shadow-*: initial;
+  --leading-*: initial;
+  --perspective-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --text-*: initial;
+  --tracking-*: initial;
   --spacing: 0.25rem;
   --breakpoint-sm: 640px;
   --breakpoint-md: 768px;
