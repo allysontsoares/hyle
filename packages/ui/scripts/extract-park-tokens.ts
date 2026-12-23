@@ -128,6 +128,12 @@ const RECIPES = [
   "radioGroup",
   "switchRecipe",
   "numberInput",
+  "toast",
+  "tooltip",
+  "popover",
+  "alert",
+  "progress",
+  "skeleton",
 ];
 const recipeClass = new RegExp(`\\.(${RECIPES.join("|")})(?![a-zA-Z])`);
 
