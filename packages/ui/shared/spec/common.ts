@@ -25,6 +25,13 @@ export const STATE_SELECTORS = {
   placeholderShown: [":placeholder-shown", "[data-placeholder-shown]"],
   open: ["[open]", "[data-state=open]"],
   closed: ["[data-state=closed]"],
+  checked: [":checked", "[data-checked]", "[aria-checked=true]", "[data-state=checked]"],
+  indeterminate: [
+    ":indeterminate",
+    "[data-indeterminate]",
+    "[aria-checked=mixed]",
+    "[data-state=indeterminate]",
+  ],
   inRange: ["[data-in-range]"],
   today: ["[data-today]"],
   hidden: ["[hidden]"],

@@ -14,6 +14,8 @@
 @custom-variant placeholder-shown (&:is(:placeholder-shown, [data-placeholder-shown]));
 @custom-variant open (&:is([open], [data-open], [data-state="open"], :popover-open));
 @custom-variant closed (&:is([closed], [data-closed], [data-state="closed"]));
+@custom-variant checked (&:is(:checked, [data-checked], [aria-checked=true], [data-state="checked"]));
+@custom-variant indeterminate (&:is(:indeterminate, [data-indeterminate], [aria-checked=mixed], [data-state="indeterminate"]));
 @custom-variant in-range (&:is(:in-range, [data-in-range]));
 @custom-variant today (&[data-today]);
 @custom-variant hidden (&:is([hidden], [data-hidden]));

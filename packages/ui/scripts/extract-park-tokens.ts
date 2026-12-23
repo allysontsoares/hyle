@@ -124,6 +124,10 @@ const RECIPES = [
   "drawer",
   "avatar",
   "clipboard",
+  "checkbox",
+  "radioGroup",
+  "switchRecipe",
+  "numberInput",
 ];
 const recipeClass = new RegExp(`\\.(${RECIPES.join("|")})(?![a-zA-Z])`);
 

@@ -100,6 +100,7 @@ describe("specs follow Park UI recipes", () => {
         "badge",
         "button",
         "card",
+        "checkbox",
         "clipboard",
         "combobox",
         "datePicker",
@@ -109,7 +110,10 @@ describe("specs follow Park UI recipes", () => {
         "iconButton",
         "input",
         "menu",
+        "numberInput",
+        "radioGroup",
         "select",
+        "switchRecipe",
         "textarea",
       ].sort(),
     );
