@@ -2,7 +2,7 @@
   "name": "hyle-monorepo",
   "version": "0.0.0",
   "private": true,
-  "description": "Hylē monorepo — copy-paste React components on Park UI tokens. Panda CSS or Tailwind CSS.",
+  "description": "Hylē monorepo — copy-paste React components for Panda CSS or Tailwind CSS.",
   "license": "MIT",
   "workspaces": [
     "apps/*",

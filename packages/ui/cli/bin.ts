@@ -8,7 +8,7 @@ import { init } from "./init";
 import { Project } from "./project";
 import { ENGINES } from "./registry";
 
-const HELP = `hyle — copy-paste React components on Park UI tokens
+const HELP = `hyle — copy-paste React components for Panda CSS or Tailwind CSS
 
 Usage:
   hyle init [--engine panda|tailwind]   Set up the engine and the tokens

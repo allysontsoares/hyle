@@ -1,7 +1,7 @@
 {
   "name": "@hyle-ui/react",
   "version": "0.1.0",
-  "description": "Hylē — copy-paste React components on Park UI tokens. Panda CSS or Tailwind CSS.",
+  "description": "Hylē — copy-paste React components for Panda CSS or Tailwind CSS.",
   "keywords": [
     "ark-ui",
     "cli",
